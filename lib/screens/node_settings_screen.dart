@@ -348,6 +348,15 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                 onChanged: (value) => _apply({'stationary': value}, settings.copyWith(stationary: value)),
               ),
             ),
+            if (settings.powerSave != null)
+              Card(
+                child: SwitchListTile(
+                  title: Text(l10n.powerSave),
+                  subtitle: Text(settings.stationary ? l10n.powerSaveBackbone : l10n.powerSaveHint),
+                  value: settings.powerSave!,
+                  onChanged: (value) => _apply({'powerSave': value}, settings.copyWith(powerSave: value)),
+                ),
+              ),
             if (settings.encryptDirect != null)
               Card(
                 child: SwitchListTile(

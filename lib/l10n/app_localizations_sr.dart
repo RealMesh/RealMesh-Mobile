@@ -649,4 +649,13 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get notifyPublic => 'И јавне поруке (svet)';
+
+  @override
+  String get powerSave => 'Штеди батерију';
+
+  @override
+  String get powerSaveHint => 'Спорији процесор, Bluetooth се ређе оглашава, ЛЕД не трепери. Поруке стижу као и пре.';
+
+  @override
+  String get powerSaveBackbone => 'Магистрални чвор увек ради пуном снагом. Ово важи кад је клијентски чвор.';
 }

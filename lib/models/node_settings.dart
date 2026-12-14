@@ -19,6 +19,11 @@ class NodeSettings {
   /// Direct messages are end-to-end encrypted (null: firmware too old)
   final bool? encryptDirect;
 
+  /// Power saving setting (null: firmware too old) and whether it is in
+  /// effect now (only client nodes save power)
+  final bool? powerSave;
+  final bool powerSaveActive;
+
   /// This node's key fingerprint and how many other nodes' keys it knows
   final String keyFingerprint;
   final int knownKeys;
@@ -36,6 +41,8 @@ class NodeSettings {
     this.blePin = 0,
     this.pairedPhones = 0,
     this.encryptDirect,
+    this.powerSave,
+    this.powerSaveActive = false,
     this.keyFingerprint = '',
     this.knownKeys = 0,
   });
@@ -64,12 +71,15 @@ class NodeSettings {
       blePin: i('blePin', 0),
       pairedPhones: i('pairedPhones', 0),
       encryptDirect: json['encryptDirect'] is bool ? json['encryptDirect'] as bool : null,
+      powerSave: json['powerSave'] is bool ? json['powerSave'] as bool : null,
+      powerSaveActive: json['powerSaveActive'] == true,
       keyFingerprint: json['keyFingerprint']?.toString() ?? '',
       knownKeys: i('knownKeys', 0),
     );
   }
 
-  NodeSettings copyWith({bool? stationary, int? txPower, String? radioProfile, bool? encryptDirect}) =>
+  NodeSettings copyWith(
+          {bool? stationary, int? txPower, String? radioProfile, bool? encryptDirect, bool? powerSave}) =>
       NodeSettings(
         name: name,
         subdomain: subdomain,
@@ -83,6 +93,8 @@ class NodeSettings {
         blePin: blePin,
         pairedPhones: pairedPhones,
         encryptDirect: encryptDirect ?? this.encryptDirect,
+        powerSave: powerSave ?? this.powerSave,
+        powerSaveActive: (powerSave ?? this.powerSave ?? false) && !(stationary ?? this.stationary),
         keyFingerprint: keyFingerprint,
         knownKeys: knownKeys,
       );

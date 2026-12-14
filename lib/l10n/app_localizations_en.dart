@@ -649,4 +649,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifyPublic => 'Also public messages (svet)';
+
+  @override
+  String get powerSave => 'Save battery';
+
+  @override
+  String get powerSaveHint => 'Slower processor, Bluetooth advertises less often, the LED doesn\'t blink. Messages arrive as before.';
+
+  @override
+  String get powerSaveBackbone => 'A backbone node always runs at full power. This applies when it is a client node.';
 }

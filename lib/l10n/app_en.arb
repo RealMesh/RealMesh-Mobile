@@ -848,5 +848,17 @@
     "notifyPublic": "Also public messages (svet)",
     "@notifyPublic": {
         "description": "Settings switch"
+    },
+    "powerSave": "Save battery",
+    "@powerSave": {
+        "description": "Settings switch"
+    },
+    "powerSaveHint": "Slower processor, Bluetooth advertises less often, the LED doesn't blink. Messages arrive as before.",
+    "@powerSaveHint": {
+        "description": "Hint under the power switch"
+    },
+    "powerSaveBackbone": "A backbone node always runs at full power. This applies when it is a client node.",
+    "@powerSaveBackbone": {
+        "description": "Hint for backbone nodes"
     }
 }

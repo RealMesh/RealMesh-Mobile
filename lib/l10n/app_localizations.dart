@@ -1363,6 +1363,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Also public messages (svet)'**
   String get notifyPublic;
+
+  /// Settings switch
+  ///
+  /// In en, this message translates to:
+  /// **'Save battery'**
+  String get powerSave;
+
+  /// Hint under the power switch
+  ///
+  /// In en, this message translates to:
+  /// **'Slower processor, Bluetooth advertises less often, the LED doesn't blink. Messages arrive as before.'**
+  String get powerSaveHint;
+
+  /// Hint for backbone nodes
+  ///
+  /// In en, this message translates to:
+  /// **'A backbone node always runs at full power. This applies when it is a client node.'**
+  String get powerSaveBackbone;
 }
 
 class _AppLocalizationsDelegate

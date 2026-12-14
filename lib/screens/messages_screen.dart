@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -418,6 +421,30 @@ class MessageBubble extends StatelessWidget {
   }
 }
 
+/// Refuses edits that would make the text longer than [maxBytes] in UTF-8.
+class Utf8LengthLimitingTextInputFormatter extends TextInputFormatter {
+  final int maxBytes;
+
+  Utf8LengthLimitingTextInputFormatter(this.maxBytes);
+
+  static int byteLength(String text) => utf8.encode(text).length;
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    if (byteLength(newValue.text) <= maxBytes) return newValue;
+    // Pasted text: keep as much of it as fits
+    final runes = newValue.text.runes.toList();
+    var kept = '';
+    for (final r in runes) {
+      final next = kept + String.fromCharCode(r);
+      if (byteLength(next) > maxBytes) break;
+      kept = next;
+    }
+    if (byteLength(oldValue.text) <= maxBytes && kept.length < oldValue.text.length) return oldValue;
+    return TextEditingValue(text: kept, selection: TextSelection.collapsed(offset: kept.length));
+  }
+}
+
 /// Text field with a send button.
 class MessageInput extends StatelessWidget {
   final TextEditingController controller;
@@ -455,9 +482,11 @@ class MessageInput extends StatelessWidget {
             Expanded(
               child: TextField(
                 controller: controller,
-                // The node counts bytes; Cyrillic letters take two, so this
-                // limit is a hint and the node has the final word.
-                maxLength: maxLength,
+                // The node counts bytes, and Cyrillic letters take two, so
+                // the limit is on UTF-8 bytes, not on letters
+                inputFormatters: [
+                  if (maxLength != null) Utf8LengthLimitingTextInputFormatter(maxLength!),
+                ],
                 decoration: InputDecoration(
                   hintText: hintText,
                   counterText: '',
@@ -583,6 +612,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 MessageInput(
                   controller: _messageController,
                   hintText: l10n.typeMessage,
+                  // Long texts go out in parts; the limit is the same as on svet
+                  maxLength: provider.nodeStatus?.maxPublicLength,
                   sending: _sending,
                   onSend: (text) => _send(provider, text),
                 )

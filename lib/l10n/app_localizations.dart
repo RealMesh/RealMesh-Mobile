@@ -1117,6 +1117,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done. Phones must pair again with the PIN.'**
   String get forgetPhonesDone;
+
+  /// Screen title and button
+  ///
+  /// In en, this message translates to:
+  /// **'Range test'**
+  String get rangeTest;
+
+  /// Help text
+  ///
+  /// In en, this message translates to:
+  /// **'Your node sends probes to this node and counts the answers. Leave the other node in place and carry this phone and your node around.'**
+  String get rangeTestHelp;
+
+  /// Slider label: number of probes
+  ///
+  /// In en, this message translates to:
+  /// **'Probes'**
+  String get rangeProbes;
+
+  /// Slider label: interval
+  ///
+  /// In en, this message translates to:
+  /// **'Every'**
+  String get rangeInterval;
+
+  /// Hint
+  ///
+  /// In en, this message translates to:
+  /// **'Each probe uses airtime on the shared channel, so keep tests short.'**
+  String get rangeAirtimeHint;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get rangeStart;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get rangeStop;
+
+  /// State
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get rangeRunning;
+
+  /// State
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get rangeDone;
+
+  /// State
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get rangeStopped;
+
+  /// Stat label
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get rangeAnswered;
+
+  /// Stat label
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get rangeLoss;
+
+  /// Stat word
+  ///
+  /// In en, this message translates to:
+  /// **'average'**
+  String get rangeAverage;
+
+  /// Probe lost
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get rangeLost;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy as CSV'**
+  String get rangeCopyCsv;
+
+  /// Snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Paste it into a spreadsheet.'**
+  String get rangeCsvCopied;
 }
 
 class _AppLocalizationsDelegate

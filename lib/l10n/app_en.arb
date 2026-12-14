@@ -684,5 +684,69 @@
     "forgetPhonesDone": "Done. Phones must pair again with the PIN.",
     "@forgetPhonesDone": {
         "description": "After forgetting phones"
+    },
+    "rangeTest": "Range test",
+    "@rangeTest": {
+        "description": "Screen title and button"
+    },
+    "rangeTestHelp": "Your node sends probes to this node and counts the answers. Leave the other node in place and carry this phone and your node around.",
+    "@rangeTestHelp": {
+        "description": "Help text"
+    },
+    "rangeProbes": "Probes",
+    "@rangeProbes": {
+        "description": "Slider label: number of probes"
+    },
+    "rangeInterval": "Every",
+    "@rangeInterval": {
+        "description": "Slider label: interval"
+    },
+    "rangeAirtimeHint": "Each probe uses airtime on the shared channel, so keep tests short.",
+    "@rangeAirtimeHint": {
+        "description": "Hint"
+    },
+    "rangeStart": "Start",
+    "@rangeStart": {
+        "description": "Button"
+    },
+    "rangeStop": "Stop",
+    "@rangeStop": {
+        "description": "Button"
+    },
+    "rangeRunning": "Running",
+    "@rangeRunning": {
+        "description": "State"
+    },
+    "rangeDone": "Finished",
+    "@rangeDone": {
+        "description": "State"
+    },
+    "rangeStopped": "Stopped",
+    "@rangeStopped": {
+        "description": "State"
+    },
+    "rangeAnswered": "Answered",
+    "@rangeAnswered": {
+        "description": "Stat label"
+    },
+    "rangeLoss": "Lost",
+    "@rangeLoss": {
+        "description": "Stat label"
+    },
+    "rangeAverage": "average",
+    "@rangeAverage": {
+        "description": "Stat word"
+    },
+    "rangeLost": "No answer",
+    "@rangeLost": {
+        "description": "Probe lost"
+    },
+    "rangeCopyCsv": "Copy as CSV",
+    "@rangeCopyCsv": {
+        "description": "Button"
+    },
+    "rangeCsvCopied": "Copied. Paste it into a spreadsheet.",
+    "@rangeCsvCopied": {
+        "description": "Snackbar"
     }
 }

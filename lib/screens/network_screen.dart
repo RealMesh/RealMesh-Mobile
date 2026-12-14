@@ -5,6 +5,7 @@ import '../l10n/app_localizations.dart';
 import '../models/known_node.dart';
 import '../models/trace_result.dart';
 import '../providers/bluetooth_provider.dart';
+import 'range_test_screen.dart';
 
 /// Nodes the connected node knows, grouped by distance, with a traceroute
 /// for each one.
@@ -96,10 +97,22 @@ class _NetworkScreenState extends State<NetworkScreen> {
         title: Text(node.address),
         subtitle: Text('${node.rssi} dBm · SNR ${node.snr.toStringAsFixed(1)} dB$hops · '
             '${l10n.heardAgo} ${_ago(node.lastHeardSeconds)}'),
-        trailing: IconButton(
-          icon: const Icon(Icons.route),
-          tooltip: l10n.traceRoute,
-          onPressed: () => _trace(context, node.address),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              icon: const Icon(Icons.route),
+              tooltip: l10n.traceRoute,
+              onPressed: () => _trace(context, node.address),
+            ),
+            IconButton(
+              icon: const Icon(Icons.radar),
+              tooltip: l10n.rangeTest,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => RangeTestScreen(target: node.address)),
+              ),
+            ),
+          ],
         ),
       ),
     );

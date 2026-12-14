@@ -526,4 +526,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forgetPhonesDone => 'Done. Phones must pair again with the PIN.';
+
+  @override
+  String get rangeTest => 'Range test';
+
+  @override
+  String get rangeTestHelp => 'Your node sends probes to this node and counts the answers. Leave the other node in place and carry this phone and your node around.';
+
+  @override
+  String get rangeProbes => 'Probes';
+
+  @override
+  String get rangeInterval => 'Every';
+
+  @override
+  String get rangeAirtimeHint => 'Each probe uses airtime on the shared channel, so keep tests short.';
+
+  @override
+  String get rangeStart => 'Start';
+
+  @override
+  String get rangeStop => 'Stop';
+
+  @override
+  String get rangeRunning => 'Running';
+
+  @override
+  String get rangeDone => 'Finished';
+
+  @override
+  String get rangeStopped => 'Stopped';
+
+  @override
+  String get rangeAnswered => 'Answered';
+
+  @override
+  String get rangeLoss => 'Lost';
+
+  @override
+  String get rangeAverage => 'average';
+
+  @override
+  String get rangeLost => 'No answer';
+
+  @override
+  String get rangeCopyCsv => 'Copy as CSV';
+
+  @override
+  String get rangeCsvCopied => 'Copied. Paste it into a spreadsheet.';
 }

@@ -169,5 +169,21 @@
     "pinRules": "6 цифара, прва није 0",
     "forgetPhones": "Заборави упарене телефоне",
     "forgetPhonesConfirm": "Сваки упарени телефон, и овај, мораће поново да унесе PIN.",
-    "forgetPhonesDone": "Готово. Телефони морају поново да се упаре са PIN-ом."
+    "forgetPhonesDone": "Готово. Телефони морају поново да се упаре са PIN-ом.",
+    "rangeTest": "Проба домета",
+    "rangeTestHelp": "Твој чвор шаље пробе овом чвору и броји одговоре. Остави други чвор на месту, а носи телефон и свој чвор.",
+    "rangeProbes": "Проба",
+    "rangeInterval": "Сваких",
+    "rangeAirtimeHint": "Свака проба заузима етер који деле сви, зато нека пробе буду кратке.",
+    "rangeStart": "Почни",
+    "rangeStop": "Заустави",
+    "rangeRunning": "У току",
+    "rangeDone": "Завршено",
+    "rangeStopped": "Заустављено",
+    "rangeAnswered": "Одговорено",
+    "rangeLoss": "Изгубљено",
+    "rangeAverage": "просек",
+    "rangeLost": "Нема одговора",
+    "rangeCopyCsv": "Копирај као CSV",
+    "rangeCsvCopied": "Копирано. Налепи у табелу."
 }

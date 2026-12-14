@@ -526,4 +526,52 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get forgetPhonesDone => 'Готово. Телефони морају поново да се упаре са PIN-ом.';
+
+  @override
+  String get rangeTest => 'Проба домета';
+
+  @override
+  String get rangeTestHelp => 'Твој чвор шаље пробе овом чвору и броји одговоре. Остави други чвор на месту, а носи телефон и свој чвор.';
+
+  @override
+  String get rangeProbes => 'Проба';
+
+  @override
+  String get rangeInterval => 'Сваких';
+
+  @override
+  String get rangeAirtimeHint => 'Свака проба заузима етер који деле сви, зато нека пробе буду кратке.';
+
+  @override
+  String get rangeStart => 'Почни';
+
+  @override
+  String get rangeStop => 'Заустави';
+
+  @override
+  String get rangeRunning => 'У току';
+
+  @override
+  String get rangeDone => 'Завршено';
+
+  @override
+  String get rangeStopped => 'Заустављено';
+
+  @override
+  String get rangeAnswered => 'Одговорено';
+
+  @override
+  String get rangeLoss => 'Изгубљено';
+
+  @override
+  String get rangeAverage => 'просек';
+
+  @override
+  String get rangeLost => 'Нема одговора';
+
+  @override
+  String get rangeCopyCsv => 'Копирај као CSV';
+
+  @override
+  String get rangeCsvCopied => 'Копирано. Налепи у табелу.';
 }

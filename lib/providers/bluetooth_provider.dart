@@ -12,6 +12,7 @@ import '../models/known_node.dart';
 import '../models/mesh_message.dart';
 import '../models/realmesh_device.dart';
 import '../models/trace_result.dart';
+import '../models/range_test.dart';
 import '../models/node_settings.dart';
 import '../models/node_status.dart';
 import '../services/firmware_image.dart';
@@ -48,6 +49,10 @@ class BluetoothProvider extends ChangeNotifier {
   final List<MeshMessage> _messages = [];
   List<KnownNode> _knownNodes = [];
   final Map<int, Completer<TraceResult>> _traces = {};
+
+  /// The range test started from this phone (kept after it ends, to look at)
+  RangeTestSession? _rangeTest;
+  RangeTestSession? get rangeTest => _rangeTest;
 
   // Long answers arrive in several BLE notifications
   final FrameAssembler _frames = FrameAssembler();
@@ -447,6 +452,18 @@ class BluetoothProvider extends ChangeNotifier {
         final waiting = _traces.remove(result.id);
         if (waiting != null && !waiting.isCompleted) waiting.complete(result);
         break;
+      case 'rangeProbe':
+        _onRangeProbe(json, receivedAt: receivedAt);
+        break;
+      case 'rangeTest':
+        final session = _rangeTest;
+        if (session != null && json['target'] == session.target) {
+          session.summary = RangeTestSummary.fromJson(json);
+          session.active = false;
+          session.stopped = json['stopped'] == true;
+          notifyListeners();
+        }
+        break;
       case 'sos':
         // The node's button sent an SOS
         _addOwnSos((json['id'] as num?)?.toInt() ?? 0, json['message']?.toString() ?? 'SOS',
@@ -840,6 +857,53 @@ class BluetoothProvider extends ChangeNotifier {
   Future<String?> changeNodeName(String name, String subdomain) async {
     final response = await sendCommand('changeName', {'nodeId': name, 'subdomain': subdomain});
     return response?['success'] == true ? null : (response?['error']?.toString() ?? _lastError);
+  }
+
+  void _onRangeProbe(Map<String, dynamic> json, {DateTime? receivedAt}) {
+    final session = _rangeTest;
+    if (session == null || json['target'] != session.target) return;
+    final probe = RangeProbe.fromJson(json, at: receivedAt);
+    session.probes.add(probe);
+    session.summary = RangeTestSummary.fromJson(json);
+    notifyListeners();
+    // Note where the phone was, without asking for permission here
+    final index = session.probes.length - 1;
+    unawaited(LocationService.current().then((pos) {
+      if (pos != null && index < session.probes.length) {
+        session.probes[index] = session.probes[index].withPosition(pos.latitude, pos.longitude);
+        notifyListeners();
+      }
+    }));
+  }
+
+  /// Starts a range test on the node. Returns the error, or null.
+  Future<String?> startRangeTest(String target, int count, int intervalSeconds) async {
+    final response = await sendCommand('rangeTest', {
+      'target': target,
+      'count': count,
+      'interval': intervalSeconds,
+    });
+    if (response?['success'] != true) {
+      return response?['error']?.toString() ?? _lastError;
+    }
+    final data = response?['data'];
+    _rangeTest = RangeTestSession(
+      target: target,
+      count: data is Map ? (data['count'] as num?)?.toInt() ?? count : count,
+      intervalSeconds: data is Map ? (data['interval'] as num?)?.toInt() ?? intervalSeconds : intervalSeconds,
+    );
+    notifyListeners();
+    return null;
+  }
+
+  Future<void> stopRangeTest() async {
+    await sendCommand('rangeTest', {'stop': true});
+    final session = _rangeTest;
+    if (session != null) {
+      session.active = false;
+      session.stopped = true;
+      notifyListeners();
+    }
   }
 
   /// Every phone paired with the node, this one included, has to enter the

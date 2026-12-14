@@ -34,6 +34,9 @@ class MeshMessage {
 
   /// Sent or received end-to-end encrypted (direct messages only).
   final bool isEncrypted;
+
+  /// Private channel name (without #), null for svet and direct messages
+  final String? channel;
   final DateTime timestamp;
   MessageStatus status;
 
@@ -53,6 +56,7 @@ class MeshMessage {
     required this.status,
     this.isEmergency = false,
     this.isEncrypted = false,
+    this.channel,
     this.hops,
     this.rssi,
     this.snr,
@@ -65,10 +69,12 @@ class MeshMessage {
   factory MeshMessage.fromNotification(Map<String, dynamic> json, String ownAddress,
       {DateTime? receivedAt}) {
     final channel = json['channel']?.toString() ?? 'direct';
+    final private = channel.startsWith('#') ? channel.substring(1) : null;
     return MeshMessage(
       id: _asInt(json['id']) ?? 0,
       from: json['from']?.toString() ?? '?',
-      to: channel == 'svet' ? 'svet' : ownAddress,
+      to: channel == 'svet' ? 'svet' : (private != null ? channel : ownAddress),
+      channel: private,
       text: json['message']?.toString() ?? '',
       isPublic: channel == 'svet',
       isOutgoing: false,
@@ -91,6 +97,7 @@ class MeshMessage {
         'out': isOutgoing,
         'emergency': isEmergency,
         if (isEncrypted) 'enc': true,
+        if (channel != null) 'ch': channel,
         'ts': timestamp.millisecondsSinceEpoch,
         'status': status.name,
         if (hops != null) 'hops': hops,
@@ -117,6 +124,7 @@ class MeshMessage {
       isOutgoing: json['out'] == true,
       isEmergency: json['emergency'] == true,
       isEncrypted: json['enc'] == true,
+      channel: json['ch']?.toString(),
       timestamp: DateTime.fromMillisecondsSinceEpoch(_asInt(json['ts']) ?? 0),
       status: status,
       hops: _asInt(json['hops']),
@@ -140,7 +148,10 @@ class MeshMessage {
   }
 
   /// A direct message of this phone's that can be sent again.
-  bool get canRetry => isOutgoing && !isPublic && status == MessageStatus.failed;
+  bool get canRetry => isOutgoing && !isPublic && channel == null && status == MessageStatus.failed;
+
+  /// Part of a one-to-one conversation (not svet, not a private channel)
+  bool get isDirect => !isPublic && channel == null;
 
   static int? _asInt(dynamic v) => v is num ? v.toInt() : int.tryParse('${v ?? ''}');
 }

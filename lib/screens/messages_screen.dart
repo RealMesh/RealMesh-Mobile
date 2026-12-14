@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../models/known_node.dart';
 import '../models/mesh_message.dart';
 import '../providers/bluetooth_provider.dart';
+import 'channels_view.dart';
 
 class MessagesScreen extends StatefulWidget {
   const MessagesScreen({super.key});
@@ -26,7 +27,7 @@ class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProvid
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
   }
 
   @override
@@ -49,6 +50,7 @@ class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProvid
           tabs: [
             Tab(icon: const Icon(Icons.public), text: l10n.svet),
             Tab(icon: const Icon(Icons.person), text: l10n.direct),
+            Tab(icon: const Icon(Icons.group), text: l10n.channels),
           ],
         ),
       ),
@@ -58,6 +60,7 @@ class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProvid
         children: [
           _buildPublicChannelView(context, bluetoothProvider),
           _buildDirectMessagesView(context, bluetoothProvider),
+          const ChannelsView(),
         ],
       ),
     );

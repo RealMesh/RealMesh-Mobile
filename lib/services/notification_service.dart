@@ -18,7 +18,11 @@ class NotificationText {
     if (message.isEmergency) {
       return NotificationText('${l10n.emergency} · ${message.from}', message.text, urgent: true);
     }
-    final title = message.isPublic ? '${message.from} · svet' : message.from;
+    final title = message.isPublic
+        ? '${message.from} · svet'
+        : message.channel != null
+            ? '${message.from} · #${message.channel}'
+            : message.from;
     final body = message.text.length > 200 ? '${message.text.substring(0, 200)}…' : message.text;
     return NotificationText(title, body);
   }

@@ -888,5 +888,62 @@
                 "type": "int"
             }
         }
+    },
+    "channels": "Channels",
+    "@channels": {
+        "description": "Messages tab"
+    },
+    "noChannels": "No private channels",
+    "@noChannels": {
+        "description": "Empty channels list"
+    },
+    "channelsHint": "A private channel is a group chat only people with its key can read. Make one and share its key, or join with a key you got.",
+    "@channelsHint": {
+        "description": "Empty channels explanation"
+    },
+    "addChannel": "Add channel",
+    "@addChannel": {
+        "description": "Button"
+    },
+    "channelName": "Channel name",
+    "@channelName": {
+        "description": "Field"
+    },
+    "channelKey": "Key (empty = new channel)",
+    "@channelKey": {
+        "description": "Field"
+    },
+    "channelKeyHint": "22 characters you got from a member",
+    "@channelKeyHint": {
+        "description": "Field hint"
+    },
+    "channelNameRules": "2-16 lowercase letters, digits, _ or -",
+    "@channelNameRules": {
+        "description": "Validation"
+    },
+    "channelKeyRules": "The key has 22 characters",
+    "@channelKeyRules": {
+        "description": "Validation"
+    },
+    "privateChannel": "Private channel",
+    "@privateChannel": {
+        "description": "Subtitle"
+    },
+    "leaveChannel": "Leave channel",
+    "@leaveChannel": {
+        "description": "Menu item"
+    },
+    "leaveChannelText": "The node stops reading {channel}. You can join again with its key.",
+    "@leaveChannelText": {
+        "description": "Confirm",
+        "placeholders": {
+            "channel": {
+                "type": "String"
+            }
+        }
+    },
+    "channelEmpty": "No messages yet. Only nodes with this channel's key can read what you write here.",
+    "@channelEmpty": {
+        "description": "Empty channel"
     }
 }

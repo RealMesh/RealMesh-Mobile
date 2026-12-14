@@ -708,4 +708,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String regionLimits(int power, int percent) {
     return 'Up to $power dBm, $percent% of each hour on air';
   }
+
+  @override
+  String get channels => 'Channels';
+
+  @override
+  String get noChannels => 'No private channels';
+
+  @override
+  String get channelsHint =>
+      'A private channel is a group chat only people with its key can read. Make one and share its key, or join with a key you got.';
+
+  @override
+  String get addChannel => 'Add channel';
+
+  @override
+  String get channelName => 'Channel name';
+
+  @override
+  String get channelKey => 'Key (empty = new channel)';
+
+  @override
+  String get channelKeyHint => '22 characters you got from a member';
+
+  @override
+  String get channelNameRules => '2-16 lowercase letters, digits, _ or -';
+
+  @override
+  String get channelKeyRules => 'The key has 22 characters';
+
+  @override
+  String get privateChannel => 'Private channel';
+
+  @override
+  String get leaveChannel => 'Leave channel';
+
+  @override
+  String leaveChannelText(String channel) {
+    return 'The node stops reading $channel. You can join again with its key.';
+  }
+
+  @override
+  String get channelEmpty =>
+      'No messages yet. Only nodes with this channel\'s key can read what you write here.';
 }

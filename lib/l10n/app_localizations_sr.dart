@@ -709,4 +709,47 @@ class AppLocalizationsSr extends AppLocalizations {
   String regionLimits(int power, int percent) {
     return 'До $power dBm, $percent% сваког сата у етру';
   }
+
+  @override
+  String get channels => 'Канали';
+
+  @override
+  String get noChannels => 'Нема приватних канала';
+
+  @override
+  String get channelsHint =>
+      'Приватни канал је групни разговор који читају само они који имају његов кључ. Направи канал и подели кључ, или се придружи кључем који си добио.';
+
+  @override
+  String get addChannel => 'Додај канал';
+
+  @override
+  String get channelName => 'Име канала';
+
+  @override
+  String get channelKey => 'Кључ (празно = нови канал)';
+
+  @override
+  String get channelKeyHint => '22 знака које си добио од члана';
+
+  @override
+  String get channelNameRules => '2-16 малих латиничних слова, цифара, _ или -';
+
+  @override
+  String get channelKeyRules => 'Кључ има 22 знака';
+
+  @override
+  String get privateChannel => 'Приватни канал';
+
+  @override
+  String get leaveChannel => 'Напусти канал';
+
+  @override
+  String leaveChannelText(String channel) {
+    return 'Чвор престаје да чита $channel. Можеш се вратити помоћу кључа.';
+  }
+
+  @override
+  String get channelEmpty =>
+      'Још нема порука. Оно што овде напишеш читају само чворови са кључем овог канала.';
 }

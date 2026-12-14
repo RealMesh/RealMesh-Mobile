@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/known_node.dart';
 import '../models/mesh_message.dart';
+import '../models/private_channel.dart';
 import '../models/realmesh_device.dart';
 import '../models/trace_result.dart';
 import '../models/range_test.dart';
@@ -87,14 +88,50 @@ class BluetoothProvider extends ChangeNotifier {
 
   /// Direct messages exchanged with one address, oldest first.
   List<MeshMessage> conversationWith(String address) =>
-      _messages.where((m) => !m.isPublic && m.peer == address).toList(growable: false);
+      _messages.where((m) => m.isDirect && m.peer == address).toList(growable: false);
+
+  /// Messages of a private channel, oldest first.
+  List<MeshMessage> channelMessages(String name) =>
+      _messages.where((m) => m.channel == name).toList(growable: false);
+
+  List<PrivateChannel> _channels = [];
+  List<PrivateChannel> get channels => List.unmodifiable(_channels);
+  int channelMaxLength = 0;
+
+  /// Asks the node for its private channels. Null when it could not answer.
+  Future<List<PrivateChannel>?> refreshChannels() =>
+      _channelCommand('channels', const {});
+
+  /// Joins a channel with its key, or makes a new one when [key] is null.
+  Future<List<PrivateChannel>?> addChannel(String name, {String? key}) =>
+      _channelCommand('addChannel', {'name': name, if (key != null) 'key': key.trim()});
+
+  Future<List<PrivateChannel>?> removeChannel(String name) =>
+      _channelCommand('removeChannel', {'name': name});
+
+  Future<List<PrivateChannel>?> _channelCommand(String command, Map<String, dynamic> params) async {
+    final response = await sendCommand(command, params);
+    if (response == null || response['success'] != true) {
+      if (response != null && command != 'channels') {
+        _lastError = response['error']?.toString() ?? _lastError;
+      }
+      return null;
+    }
+    final data = response['data'];
+    if (data is! Map) return null;
+    final json = Map<String, dynamic>.from(data);
+    _channels = PrivateChannel.listFromJson(json);
+    channelMaxLength = (json['maxLength'] as num?)?.toInt() ?? 0;
+    notifyListeners();
+    return _channels;
+  }
 
   /// Addresses with a direct conversation, most recent first.
   List<String> get conversationPartners {
     final seen = <String>{};
     final result = <String>[];
     for (final m in _messages.reversed) {
-      if (!m.isPublic && seen.add(m.peer)) result.add(m.peer);
+      if (m.isDirect && seen.add(m.peer)) result.add(m.peer);
     }
     return result;
   }
@@ -279,6 +316,8 @@ class BluetoothProvider extends ChangeNotifier {
               await getNodeStatus();
               await syncInbox();
               await refreshKnownNodes();
+              // Older firmware has no channels and just says so
+              await refreshChannels();
 
               // Keep the node's idea of where we are fresh (only if location
               // permission was already given; SOS asks for it)
@@ -829,6 +868,7 @@ class BluetoothProvider extends ChangeNotifier {
     final data = response['data'];
     final id = data is Map ? (data['id'] as num?)?.toInt() ?? 0 : 0;
     final isPublic = targetAddress == 'svet' || targetAddress == '@';
+    final channel = targetAddress.startsWith('#') ? targetAddress.substring(1) : null;
     final encrypted = data is Map && data['encrypted'] == true;
 
     _messages.add(MeshMessage(
@@ -839,8 +879,10 @@ class BluetoothProvider extends ChangeNotifier {
       isPublic: isPublic,
       isOutgoing: true,
       isEncrypted: encrypted,
+      channel: channel,
       timestamp: DateTime.now(),
-      status: isPublic ? MessageStatus.broadcast : MessageStatus.queued,
+      // Messages to everyone (svet or a channel) have no receipt
+      status: isPublic || channel != null ? MessageStatus.broadcast : MessageStatus.queued,
     ));
     _trimAndSaveMessages();
     notifyListeners();

@@ -1411,6 +1411,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Up to {power} dBm, {percent}% of each hour on air'**
   String regionLimits(int power, int percent);
+
+  /// Messages tab
+  ///
+  /// In en, this message translates to:
+  /// **'Channels'**
+  String get channels;
+
+  /// Empty channels list
+  ///
+  /// In en, this message translates to:
+  /// **'No private channels'**
+  String get noChannels;
+
+  /// Empty channels explanation
+  ///
+  /// In en, this message translates to:
+  /// **'A private channel is a group chat only people with its key can read. Make one and share its key, or join with a key you got.'**
+  String get channelsHint;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Add channel'**
+  String get addChannel;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Channel name'**
+  String get channelName;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Key (empty = new channel)'**
+  String get channelKey;
+
+  /// Field hint
+  ///
+  /// In en, this message translates to:
+  /// **'22 characters you got from a member'**
+  String get channelKeyHint;
+
+  /// Validation
+  ///
+  /// In en, this message translates to:
+  /// **'2-16 lowercase letters, digits, _ or -'**
+  String get channelNameRules;
+
+  /// Validation
+  ///
+  /// In en, this message translates to:
+  /// **'The key has 22 characters'**
+  String get channelKeyRules;
+
+  /// Subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Private channel'**
+  String get privateChannel;
+
+  /// Menu item
+  ///
+  /// In en, this message translates to:
+  /// **'Leave channel'**
+  String get leaveChannel;
+
+  /// Confirm
+  ///
+  /// In en, this message translates to:
+  /// **'The node stops reading {channel}. You can join again with its key.'**
+  String leaveChannelText(String channel);
+
+  /// Empty channel
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. Only nodes with this channel\'s key can read what you write here.'**
+  String get channelEmpty;
 }
 
 class _AppLocalizationsDelegate

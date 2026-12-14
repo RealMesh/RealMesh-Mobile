@@ -752,4 +752,39 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get channelEmpty =>
       'Још нема порука. Оно што овде напишеш читају само чворови са кључем овог канала.';
+
+  @override
+  String get copy => 'Копирај';
+
+  @override
+  String get copied => 'Копирано';
+
+  @override
+  String shareChannel(String channel) {
+    return 'Подели $channel';
+  }
+
+  @override
+  String get shareChannelWarning =>
+      'Ко има овај код или кључ може да чита и пише у каналу.';
+
+  @override
+  String get shareQr => 'Подели (QR)';
+
+  @override
+  String get myQr => 'Мој QR код';
+
+  @override
+  String get scanQr => 'Скенирај QR код';
+
+  @override
+  String get scanQrHint =>
+      'Усмери камеру на RealMesh QR код канала или контакта.';
+
+  @override
+  String get notRealMeshQr => 'Ово није RealMesh код.';
+
+  @override
+  String get cameraUnavailable =>
+      'Камера није доступна. Дозволи приступ камери у подешавањима телефона.';
 }

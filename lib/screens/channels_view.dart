@@ -5,6 +5,7 @@ import '../l10n/app_localizations.dart';
 import '../models/private_channel.dart';
 import '../providers/bluetooth_provider.dart';
 import 'messages_screen.dart';
+import 'qr_screens.dart';
 
 /// Third tab of Messages: private channels of the connected node.
 class ChannelsView extends StatelessWidget {
@@ -206,9 +207,11 @@ class _ChannelScreenState extends State<ChannelScreen> {
               if (provider.isConnected)
                 PopupMenuButton<String>(
                   onSelected: (v) {
+                    if (v == 'share') showChannelQr(context, widget.channel);
                     if (v == 'leave') _leave(provider);
                   },
                   itemBuilder: (context) => [
+                    PopupMenuItem(value: 'share', child: Text(l10n.shareQr)),
                     PopupMenuItem(value: 'leave', child: Text(l10n.leaveChannel)),
                   ],
                 ),

@@ -10,6 +10,7 @@ import '../models/known_node.dart';
 import '../models/mesh_message.dart';
 import '../providers/bluetooth_provider.dart';
 import 'channels_view.dart';
+import 'qr_screens.dart';
 
 class MessagesScreen extends StatefulWidget {
   const MessagesScreen({super.key});
@@ -45,6 +46,19 @@ class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProvid
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.messages),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.qr_code_scanner),
+            tooltip: l10n.scanQr,
+            onPressed: () => scanShareQr(context),
+          ),
+          if ((bluetoothProvider.nodeStatus?.address ?? '').isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.qr_code),
+              tooltip: l10n.myQr,
+              onPressed: () => showMyAddressQr(context, bluetoothProvider.nodeStatus!.address),
+            ),
+        ],
         bottom: TabBar(
           controller: _tabController,
           tabs: [

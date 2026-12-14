@@ -945,5 +945,50 @@
     "channelEmpty": "No messages yet. Only nodes with this channel's key can read what you write here.",
     "@channelEmpty": {
         "description": "Empty channel"
+    },
+    "copy": "Copy",
+    "@copy": {
+        "description": "Copies text to the clipboard"
+    },
+    "copied": "Copied",
+    "@copied": {
+        "description": "Shown after copying"
+    },
+    "shareChannel": "Share {channel}",
+    "@shareChannel": {
+        "description": "Title of the channel QR dialog",
+        "placeholders": {
+            "channel": {
+                "type": "String"
+            }
+        }
+    },
+    "shareChannelWarning": "Anyone with this code or key can read and write in the channel.",
+    "@shareChannelWarning": {
+        "description": "Warning under the channel QR"
+    },
+    "shareQr": "Share (QR)",
+    "@shareQr": {
+        "description": "Menu item that shows a QR"
+    },
+    "myQr": "My QR code",
+    "@myQr": {
+        "description": "Shows the node's own address as QR"
+    },
+    "scanQr": "Scan QR code",
+    "@scanQr": {
+        "description": "Opens the camera to read a QR"
+    },
+    "scanQrHint": "Point the camera at a RealMesh QR code for a channel or a contact.",
+    "@scanQrHint": {
+        "description": "Hint on the scan screen"
+    },
+    "notRealMeshQr": "This is not a RealMesh code.",
+    "@notRealMeshQr": {
+        "description": "Shown for other QR codes"
+    },
+    "cameraUnavailable": "The camera is not available. Allow camera access in the phone settings.",
+    "@cameraUnavailable": {
+        "description": "Camera error on the scan screen"
     }
 }

@@ -751,4 +751,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get channelEmpty =>
       'No messages yet. Only nodes with this channel\'s key can read what you write here.';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String shareChannel(String channel) {
+    return 'Share $channel';
+  }
+
+  @override
+  String get shareChannelWarning =>
+      'Anyone with this code or key can read and write in the channel.';
+
+  @override
+  String get shareQr => 'Share (QR)';
+
+  @override
+  String get myQr => 'My QR code';
+
+  @override
+  String get scanQr => 'Scan QR code';
+
+  @override
+  String get scanQrHint =>
+      'Point the camera at a RealMesh QR code for a channel or a contact.';
+
+  @override
+  String get notRealMeshQr => 'This is not a RealMesh code.';
+
+  @override
+  String get cameraUnavailable =>
+      'The camera is not available. Allow camera access in the phone settings.';
 }

@@ -1489,6 +1489,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No messages yet. Only nodes with this channel\'s key can read what you write here.'**
   String get channelEmpty;
+
+  /// Copies text to the clipboard
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// Shown after copying
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// Title of the channel QR dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Share {channel}'**
+  String shareChannel(String channel);
+
+  /// Warning under the channel QR
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with this code or key can read and write in the channel.'**
+  String get shareChannelWarning;
+
+  /// Menu item that shows a QR
+  ///
+  /// In en, this message translates to:
+  /// **'Share (QR)'**
+  String get shareQr;
+
+  /// Shows the node's own address as QR
+  ///
+  /// In en, this message translates to:
+  /// **'My QR code'**
+  String get myQr;
+
+  /// Opens the camera to read a QR
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get scanQr;
+
+  /// Hint on the scan screen
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at a RealMesh QR code for a channel or a contact.'**
+  String get scanQrHint;
+
+  /// Shown for other QR codes
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a RealMesh code.'**
+  String get notRealMeshQr;
+
+  /// Camera error on the scan screen
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is not available. Allow camera access in the phone settings.'**
+  String get cameraUnavailable;
 }
 
 class _AppLocalizationsDelegate

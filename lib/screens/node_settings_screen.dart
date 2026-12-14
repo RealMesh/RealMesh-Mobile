@@ -172,6 +172,11 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
         'radioProfile': settings.radioProfile,
         'activeRadioProfile': settings.activeRadioProfile,
         'profiles': settings.profiles,
+        'region': settings.region,
+        'activeRegion': settings.activeRegion,
+        'regions': settings.regions,
+        'regionMaxTxPower': settings.regionMaxTxPower,
+        'dutyPercent': settings.dutyPercent,
         'pairedPhones': settings.pairedPhones,
       },
       'blePin': int.parse(pin),
@@ -422,6 +427,38 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                 ),
               ),
             ),
+            if (settings.regions.isNotEmpty)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.radioRegion, style: theme.textTheme.titleMedium),
+                      const SizedBox(height: 4),
+                      Text(l10n.radioRegionHint, style: theme.textTheme.bodySmall),
+                      const SizedBox(height: 8),
+                      DropdownButton<String>(
+                        value: settings.regions.contains(settings.region) ? settings.region : null,
+                        isExpanded: true,
+                        items: [
+                          for (final r in settings.regions)
+                            DropdownMenuItem(value: r, child: Text(regionTitle(r))),
+                        ],
+                        onChanged: (value) {
+                          if (value == null || value == settings.region) return;
+                          _apply({'region': value}, settings.copyWith(region: value), restart: true);
+                        },
+                      ),
+                      if (settings.dutyPercent > 0)
+                        Text(
+                          l10n.regionLimits(settings.regionMaxTxPower, settings.dutyPercent),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
             if (settings.blePin != 0) _pinCard(l10n, theme, settings),
             _firmwareCard(l10n, theme),
             const SizedBox(height: 8),
@@ -439,5 +476,21 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
       appBar: AppBar(title: Text(l10n.nodeSettings)),
       body: body,
     );
+  }
+}
+
+/// Region code shown with the area it covers
+String regionTitle(String code) {
+  switch (code) {
+    case 'EU_868':
+      return 'EU_868 · Европа / Europe, 869.525 MHz';
+    case 'US_915':
+      return 'US_915 · Америка / Americas, 906.875 MHz';
+    case 'ANZ_915':
+      return 'ANZ_915 · Аустралија, Н. Зеланд, 919.875 MHz';
+    case 'IN_865':
+      return 'IN_865 · Индија / India, 866.375 MHz';
+    default:
+      return code;
   }
 }

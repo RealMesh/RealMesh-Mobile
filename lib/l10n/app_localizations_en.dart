@@ -696,4 +696,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resendMessage => 'Send again';
+
+  @override
+  String get radioRegion => 'Radio region';
+
+  @override
+  String get radioRegionHint =>
+      'Frequency and the limits of your country. Every node in the network needs the same region; applied after a restart.';
+
+  @override
+  String regionLimits(int power, int percent) {
+    return 'Up to $power dBm, $percent% of each hour on air';
+  }
 }

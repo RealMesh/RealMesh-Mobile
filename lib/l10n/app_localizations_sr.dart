@@ -697,4 +697,16 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get resendMessage => 'Пошаљи поново';
+
+  @override
+  String get radioRegion => 'Регион радија';
+
+  @override
+  String get radioRegionHint =>
+      'Фреквенција и ограничења твоје земље. Сви чворови у мрежи морају имати исти регион; важи после поновног покретања.';
+
+  @override
+  String regionLimits(int power, int percent) {
+    return 'До $power dBm, $percent% сваког сата у етру';
+  }
 }

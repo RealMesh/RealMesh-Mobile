@@ -1393,6 +1393,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send again'**
   String get resendMessage;
+
+  /// Settings card title
+  ///
+  /// In en, this message translates to:
+  /// **'Radio region'**
+  String get radioRegion;
+
+  /// Region card hint
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency and the limits of your country. Every node in the network needs the same region; applied after a restart.'**
+  String get radioRegionHint;
+
+  /// Region limits
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {power} dBm, {percent}% of each hour on air'**
+  String regionLimits(int power, int percent);
 }
 
 class _AppLocalizationsDelegate

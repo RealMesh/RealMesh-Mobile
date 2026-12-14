@@ -12,6 +12,16 @@ class NodeSettings {
   final String activeRadioProfile;
   final List<String> profiles;
 
+  /// Radio region (frequency, power limit, duty cycle): stored for the next
+  /// start and in use now. Empty [regions] means firmware too old.
+  final String region;
+  final String activeRegion;
+  final List<String> regions;
+
+  /// Highest power and share of each hour the region allows
+  final int regionMaxTxPower;
+  final int dutyPercent;
+
   /// Pairing PIN the node asks of a new phone (0 = node too old to say)
   final int blePin;
   final int pairedPhones;
@@ -38,6 +48,11 @@ class NodeSettings {
     required this.radioProfile,
     required this.activeRadioProfile,
     required this.profiles,
+    this.region = '',
+    this.activeRegion = '',
+    this.regions = const [],
+    this.regionMaxTxPower = 22,
+    this.dutyPercent = 0,
     this.blePin = 0,
     this.pairedPhones = 0,
     this.encryptDirect,
@@ -52,7 +67,7 @@ class NodeSettings {
 
   String get blePinText => blePin == 0 ? '' : blePin.toString().padLeft(6, '0');
 
-  bool get restartNeeded => radioProfile != activeRadioProfile;
+  bool get restartNeeded => radioProfile != activeRadioProfile || region != activeRegion;
 
   factory NodeSettings.fromJson(Map<String, dynamic> json) {
     int i(String key, int fallback) => (json[key] as num?)?.toInt() ?? fallback;
@@ -68,6 +83,11 @@ class NodeSettings {
       profiles: (json['profiles'] as List<dynamic>? ?? const ['long', 'medium', 'fast'])
           .map((e) => e.toString())
           .toList(),
+      region: json['region']?.toString() ?? '',
+      activeRegion: json['activeRegion']?.toString() ?? json['region']?.toString() ?? '',
+      regions: (json['regions'] as List<dynamic>? ?? const []).map((e) => e.toString()).toList(),
+      regionMaxTxPower: i('regionMaxTxPower', 22),
+      dutyPercent: i('dutyPercent', 0),
       blePin: i('blePin', 0),
       pairedPhones: i('pairedPhones', 0),
       encryptDirect: json['encryptDirect'] is bool ? json['encryptDirect'] as bool : null,
@@ -79,7 +99,12 @@ class NodeSettings {
   }
 
   NodeSettings copyWith(
-          {bool? stationary, int? txPower, String? radioProfile, bool? encryptDirect, bool? powerSave}) =>
+          {bool? stationary,
+          int? txPower,
+          String? radioProfile,
+          String? region,
+          bool? encryptDirect,
+          bool? powerSave}) =>
       NodeSettings(
         name: name,
         subdomain: subdomain,
@@ -90,6 +115,11 @@ class NodeSettings {
         radioProfile: radioProfile ?? this.radioProfile,
         activeRadioProfile: activeRadioProfile,
         profiles: profiles,
+        region: region ?? this.region,
+        activeRegion: activeRegion,
+        regions: regions,
+        regionMaxTxPower: regionMaxTxPower,
+        dutyPercent: dutyPercent,
         blePin: blePin,
         pairedPhones: pairedPhones,
         encryptDirect: encryptDirect ?? this.encryptDirect,

@@ -868,5 +868,25 @@
     "resendMessage": "Send again",
     "@resendMessage": {
         "description": "Button on a failed message"
+    },
+    "radioRegion": "Radio region",
+    "@radioRegion": {
+        "description": "Settings card title"
+    },
+    "radioRegionHint": "Frequency and the limits of your country. Every node in the network needs the same region; applied after a restart.",
+    "@radioRegionHint": {
+        "description": "Region card hint"
+    },
+    "regionLimits": "Up to {power} dBm, {percent}% of each hour on air",
+    "@regionLimits": {
+        "description": "Region limits",
+        "placeholders": {
+            "power": {
+                "type": "int"
+            },
+            "percent": {
+                "type": "int"
+            }
+        }
     }
 }

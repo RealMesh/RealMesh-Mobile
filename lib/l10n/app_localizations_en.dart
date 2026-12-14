@@ -321,7 +321,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sosTitle => 'Send SOS?';
 
   @override
-  String get sosBody => 'Everyone in the mesh gets an emergency message with your phone\'s position. It goes out 3 times, 30 seconds apart.';
+  String get sosBody =>
+      'Everyone in the mesh gets an emergency message with your phone\'s position. It goes out 3 times, 30 seconds apart.';
 
   @override
   String get sosSend => 'Send SOS';
@@ -330,19 +331,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sosSent => 'SOS sent';
 
   @override
-  String get sosSentNoPosition => 'SOS sent without a position: the phone\'s location is not available';
+  String get sosSentNoPosition =>
+      'SOS sent without a position: the phone\'s location is not available';
 
   @override
   String get sosFailed => 'SOS was not sent';
 
   @override
-  String get sosHint => 'Without the phone: hold the node\'s button for 3 seconds.';
+  String get sosHint =>
+      'Without the phone: hold the node\'s button for 3 seconds.';
 
   @override
   String get openMap => 'Open map';
 
   @override
-  String get nodeSettingsNotConnected => 'Connect to a node to change its settings.';
+  String get nodeSettingsNotConnected =>
+      'Connect to a node to change its settings.';
 
   @override
   String get nodeName => 'Name';
@@ -360,13 +364,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleStationary => 'Backbone node';
 
   @override
-  String get roleStationaryHint => 'Always on and powered, in a fixed place (a roof, at home). It carries messages for others, so phones' nodes nearby can rest. Off: client node.';
+  String get roleStationaryHint =>
+      'Always on and powered, in a fixed place (a roof, at home). It carries messages for others, so phones\' nodes nearby can rest. Off: client node.';
 
   @override
   String get transmitPower => 'Transmit power';
 
   @override
-  String get transmitPowerHint => 'Lower power saves battery, higher power reaches further.';
+  String get transmitPowerHint =>
+      'Lower power saves battery, higher power reaches further.';
 
   @override
   String get radioProfile => 'Radio profile';
@@ -390,7 +396,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileFastHint => 'About 8 times faster, shorter range.';
 
   @override
-  String get profileWarning => 'Every node in your network must use the same profile, or they won\'t hear each other. The change applies after a restart.';
+  String get profileWarning =>
+      'Every node in your network must use the same profile, or they won\'t hear each other. The change applies after a restart.';
 
   @override
   String get restartNode => 'Restart node';
@@ -402,10 +409,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSaved => 'Saved';
 
   @override
-  String get nodeRestarting => 'The node is restarting. Connect again in a few seconds.';
+  String get nodeRestarting =>
+      'The node is restarting. Connect again in a few seconds.';
 
   @override
-  String get openNodeSettings => 'Name, role, power and radio of the connected node';
+  String get openNodeSettings =>
+      'Name, role, power and radio of the connected node';
 
   @override
   String get batteryUsb => 'USB power, no battery';
@@ -417,7 +426,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get batteryCriticalTitle => 'Node battery is almost empty';
 
   @override
-  String get batteryChargeHint => 'Charge the node so it keeps relaying messages.';
+  String get batteryChargeHint =>
+      'Charge the node so it keeps relaying messages.';
 
   @override
   String get networkTab => 'Network';
@@ -426,7 +436,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get networkNotConnected => 'Connect to a node to see who it hears.';
 
   @override
-  String get networkEmpty => 'The node hasn\'t heard anyone yet. Nodes show up when they send something or relay a message.';
+  String get networkEmpty =>
+      'The node hasn\'t heard anyone yet. Nodes show up when they send something or relay a message.';
 
   @override
   String get directNeighbours => 'In direct range';
@@ -465,7 +476,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firmwareCurrent => 'Installed version';
 
   @override
-  String get firmwareUpdateHint => 'Choose realmesh-ota.bin. The node keeps its name and settings, checks the file and restarts into the new version.';
+  String get firmwareUpdateHint =>
+      'Choose realmesh-ota.bin. The node keeps its name and settings, checks the file and restarts into the new version.';
 
   @override
   String get firmwareChoose => 'Choose file and update';
@@ -474,7 +486,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firmwareConfirmTitle => 'Update the node?';
 
   @override
-  String get firmwareConfirmBody => 'Keep the phone close to the node until it finishes. All nodes in the network should run the same version.';
+  String get firmwareConfirmBody =>
+      'Keep the phone close to the node until it finishes. All nodes in the network should run the same version.';
 
   @override
   String get firmwareUpdateStart => 'Update';
@@ -483,31 +496,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firmwareSending => 'Sending firmware';
 
   @override
-  String get firmwareDone => 'Firmware sent and checked. The node is restarting with the new version.';
+  String get firmwareDone =>
+      'Firmware sent and checked. The node is restarting with the new version.';
 
   @override
-  String get firmwareNotSupported => 'This node\'s firmware is too old for updates over Bluetooth. Install 0.3.0 or newer once over USB.';
+  String get firmwareNotSupported =>
+      'This node\'s firmware is too old for updates over Bluetooth. Install 0.3.0 or newer once over USB.';
 
   @override
-  String get firmwareNotApp => 'This is not a RealMesh app image. Choose realmesh-ota.bin, not realmesh-full.bin.';
+  String get firmwareNotApp =>
+      'This is not a RealMesh app image. Choose realmesh-ota.bin, not realmesh-full.bin.';
 
   @override
   String get save => 'Save';
 
   @override
-  String get pairingHint => 'The first time, your phone asks for a PIN. It is on the node\'s info screen (press the USR button).';
+  String get pairingHint =>
+      'The first time, your phone asks for a PIN. It is on the node\'s info screen (press the USR button).';
 
   @override
-  String get pairingFailed => 'Pairing failed. Check the PIN on the node\'s info screen and try again.';
+  String get pairingFailed =>
+      'Pairing failed. Check the PIN on the node\'s info screen and try again.';
 
   @override
-  String get pairingResetHint => 'If the node was reflashed or forgot this phone, remove it in the phone\'s Bluetooth settings and connect again.';
+  String get pairingResetHint =>
+      'If the node was reflashed or forgot this phone, remove it in the phone\'s Bluetooth settings and connect again.';
 
   @override
   String get blePinTitle => 'Pairing PIN';
 
   @override
-  String get blePinHelp => 'A new phone must enter this PIN once. Phones already paired keep working when you change it.';
+  String get blePinHelp =>
+      'A new phone must enter this PIN once. Phones already paired keep working when you change it.';
 
   @override
   String get changePin => 'Change PIN';
@@ -522,7 +542,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgetPhones => 'Forget paired phones';
 
   @override
-  String get forgetPhonesConfirm => 'Every paired phone, this one included, will have to enter the PIN again.';
+  String get forgetPhonesConfirm =>
+      'Every paired phone, this one included, will have to enter the PIN again.';
 
   @override
   String get forgetPhonesDone => 'Done. Phones must pair again with the PIN.';
@@ -531,7 +552,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rangeTest => 'Range test';
 
   @override
-  String get rangeTestHelp => 'Your node sends probes to this node and counts the answers. Leave the other node in place and carry this phone and your node around.';
+  String get rangeTestHelp =>
+      'Your node sends probes to this node and counts the answers. Leave the other node in place and carry this phone and your node around.';
 
   @override
   String get rangeProbes => 'Probes';
@@ -540,7 +562,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rangeInterval => 'Every';
 
   @override
-  String get rangeAirtimeHint => 'Each probe uses airtime on the shared channel, so keep tests short.';
+  String get rangeAirtimeHint =>
+      'Each probe uses airtime on the shared channel, so keep tests short.';
 
   @override
   String get rangeStart => 'Start';
@@ -588,7 +611,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get encryptDirect => 'Encrypt direct messages';
 
   @override
-  String get encryptDirectHint => 'Only the other node can read them. Public messages on svet stay open.';
+  String get encryptDirectHint =>
+      'Only the other node can read them. Public messages on svet stay open.';
 
   @override
   String get ownKeyFingerprint => 'This node\'s key';
@@ -597,10 +621,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get securityCode => 'Security code';
 
   @override
-  String get securityCodeHelp => 'Compare this code with the other person, in person or on a call. If both phones show the same code, nobody is reading in between.';
+  String get securityCodeHelp =>
+      'Compare this code with the other person, in person or on a call. If both phones show the same code, nobody is reading in between.';
 
   @override
-  String get noKeyYet => 'The node doesn\'t have this node\'s key yet. It asks for it with the first message.';
+  String get noKeyYet =>
+      'The node doesn\'t have this node\'s key yet. It asks for it with the first message.';
 
   @override
   String get requestKey => 'Ask for key';
@@ -612,16 +638,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acceptNewKey => 'Accept new key';
 
   @override
-  String get keyChangedWarning => 'This node\'s key changed. Its messages are blocked until you compare the security code and accept the new key.';
+  String get keyChangedWarning =>
+      'This node\'s key changed. Its messages are blocked until you compare the security code and accept the new key.';
 
   @override
   String get checkSecurityCode => 'Check code';
 
   @override
-  String get keyNoAnswer => 'The other node didn\'t send its key, so encrypted messages can\'t go out yet.';
+  String get keyNoAnswer =>
+      'The other node didn\'t send its key, so encrypted messages can\'t go out yet.';
 
   @override
-  String get waitingForKey => 'Encrypted. The first message takes a little longer while the nodes swap keys.';
+  String get waitingForKey =>
+      'Encrypted. The first message takes a little longer while the nodes swap keys.';
 
   @override
   String get yes => 'Yes';
@@ -645,7 +674,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifications => 'Notifications';
 
   @override
-  String get notificationsHint => 'New messages while the app is in the background. An SOS always comes through.';
+  String get notificationsHint =>
+      'New messages while the app is in the background. An SOS always comes through.';
 
   @override
   String get notifyPublic => 'Also public messages (svet)';
@@ -654,8 +684,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get powerSave => 'Save battery';
 
   @override
-  String get powerSaveHint => 'Slower processor, Bluetooth advertises less often, the LED doesn\'t blink. Messages arrive as before.';
+  String get powerSaveHint =>
+      'Slower processor, Bluetooth advertises less often, the LED doesn\'t blink. Messages arrive as before.';
 
   @override
-  String get powerSaveBackbone => 'A backbone node always runs at full power. This applies when it is a client node.';
+  String get powerSaveBackbone =>
+      'A backbone node always runs at full power. This applies when it is a client node.';
 }

@@ -458,7 +458,7 @@ abstract class AppLocalizations {
   /// **'Type'**
   String get type;
 
-  /// Stationary node type
+  /// Backbone node type
   ///
   /// In en, this message translates to:
   /// **'Stationary'**
@@ -707,7 +707,7 @@ abstract class AppLocalizations {
   /// Body of the SOS confirmation dialog
   ///
   /// In en, this message translates to:
-  /// **'Everyone in the mesh gets an emergency message with your phone's position. It goes out 3 times, 30 seconds apart.'**
+  /// **'Everyone in the mesh gets an emergency message with your phone\'s position. It goes out 3 times, 30 seconds apart.'**
   String get sosBody;
 
   /// Confirm button of the SOS dialog
@@ -725,7 +725,7 @@ abstract class AppLocalizations {
   /// SOS sent but no position could be read
   ///
   /// In en, this message translates to:
-  /// **'SOS sent without a position: the phone's location is not available'**
+  /// **'SOS sent without a position: the phone\'s location is not available'**
   String get sosSentNoPosition;
 
   /// SOS could not be sent
@@ -737,7 +737,7 @@ abstract class AppLocalizations {
   /// Hint under the SOS button
   ///
   /// In en, this message translates to:
-  /// **'Without the phone: hold the node's button for 3 seconds.'**
+  /// **'Without the phone: hold the node\'s button for 3 seconds.'**
   String get sosHint;
 
   /// Opens the position from an SOS in a map app
@@ -779,13 +779,13 @@ abstract class AppLocalizations {
   /// Switch for the stationary role
   ///
   /// In en, this message translates to:
-  /// **'Stationary node'**
+  /// **'Backbone node'**
   String get roleStationary;
 
   /// Explains the stationary role
   ///
   /// In en, this message translates to:
-  /// **'Always on, in a fixed place (a roof, at home). Other nodes send through it.'**
+  /// **'Always on and powered, in a fixed place (a roof, at home). It carries messages for others, so phones\' nodes nearby can rest. Off: client node.'**
   String get roleStationaryHint;
 
   /// Transmit power setting
@@ -845,7 +845,7 @@ abstract class AppLocalizations {
   /// Warning about changing the radio profile
   ///
   /// In en, this message translates to:
-  /// **'Every node in your network must use the same profile, or they won't hear each other. The change applies after a restart.'**
+  /// **'Every node in your network must use the same profile, or they won\'t hear each other. The change applies after a restart.'**
   String get profileWarning;
 
   /// Button that restarts the node
@@ -917,7 +917,7 @@ abstract class AppLocalizations {
   /// No known nodes yet
   ///
   /// In en, this message translates to:
-  /// **'The node hasn't heard anyone yet. Nodes show up when they send something or relay a message.'**
+  /// **'The node hasn\'t heard anyone yet. Nodes show up when they send something or relay a message.'**
   String get networkEmpty;
 
   /// Group of 1-hop nodes
@@ -1037,7 +1037,7 @@ abstract class AppLocalizations {
   /// Node without OTA support
   ///
   /// In en, this message translates to:
-  /// **'This node's firmware is too old for updates over Bluetooth. Install 0.3.0 or newer once over USB.'**
+  /// **'This node\'s firmware is too old for updates over Bluetooth. Install 0.3.0 or newer once over USB.'**
   String get firmwareNotSupported;
 
   /// Wrong file picked
@@ -1055,19 +1055,19 @@ abstract class AppLocalizations {
   /// Shown while connecting
   ///
   /// In en, this message translates to:
-  /// **'The first time, your phone asks for a PIN. It is on the node's info screen (press the USR button).'**
+  /// **'The first time, your phone asks for a PIN. It is on the node\'s info screen (press the USR button).'**
   String get pairingHint;
 
   /// Pairing was cancelled or the PIN was wrong
   ///
   /// In en, this message translates to:
-  /// **'Pairing failed. Check the PIN on the node's info screen and try again.'**
+  /// **'Pairing failed. Check the PIN on the node\'s info screen and try again.'**
   String get pairingFailed;
 
   /// Extra hint after a failed connection
   ///
   /// In en, this message translates to:
-  /// **'If the node was reflashed or forgot this phone, remove it in the phone's Bluetooth settings and connect again.'**
+  /// **'If the node was reflashed or forgot this phone, remove it in the phone\'s Bluetooth settings and connect again.'**
   String get pairingResetHint;
 
   /// Card title
@@ -1247,7 +1247,7 @@ abstract class AppLocalizations {
   /// Label before the node's key fingerprint
   ///
   /// In en, this message translates to:
-  /// **'This node's key'**
+  /// **'This node\'s key'**
   String get ownKeyFingerprint;
 
   /// Title of the security code dialog
@@ -1265,7 +1265,7 @@ abstract class AppLocalizations {
   /// Shown when no key is known
   ///
   /// In en, this message translates to:
-  /// **'The node doesn't have this node's key yet. It asks for it with the first message.'**
+  /// **'The node doesn\'t have this node\'s key yet. It asks for it with the first message.'**
   String get noKeyYet;
 
   /// Button that asks the other node for its key
@@ -1289,7 +1289,7 @@ abstract class AppLocalizations {
   /// Warning after a key change
   ///
   /// In en, this message translates to:
-  /// **'This node's key changed. Its messages are blocked until you compare the security code and accept the new key.'**
+  /// **'This node\'s key changed. Its messages are blocked until you compare the security code and accept the new key.'**
   String get keyChangedWarning;
 
   /// Button in the key change banner
@@ -1301,7 +1301,7 @@ abstract class AppLocalizations {
   /// Banner when the key request got no answer
   ///
   /// In en, this message translates to:
-  /// **'The other node didn't send its key, so encrypted messages can't go out yet.'**
+  /// **'The other node didn\'t send its key, so encrypted messages can\'t go out yet.'**
   String get keyNoAnswer;
 
   /// Snackbar after sending the first encrypted message
@@ -1373,7 +1373,7 @@ abstract class AppLocalizations {
   /// Hint under the power switch
   ///
   /// In en, this message translates to:
-  /// **'Slower processor, Bluetooth advertises less often, the LED doesn't blink. Messages arrive as before.'**
+  /// **'Slower processor, Bluetooth advertises less often, the LED doesn\'t blink. Messages arrive as before.'**
   String get powerSaveHint;
 
   /// Hint for backbone nodes

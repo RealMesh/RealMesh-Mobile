@@ -321,7 +321,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get sosTitle => 'Послати SOS?';
 
   @override
-  String get sosBody => 'Сви у мрежи добијају хитну поруку са положајем твог телефона. Шаље се 3 пута, на 30 секунди.';
+  String get sosBody =>
+      'Сви у мрежи добијају хитну поруку са положајем твог телефона. Шаље се 3 пута, на 30 секунди.';
 
   @override
   String get sosSend => 'Пошаљи SOS';
@@ -330,7 +331,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get sosSent => 'SOS је послат';
 
   @override
-  String get sosSentNoPosition => 'SOS је послат без положаја: локација телефона није доступна';
+  String get sosSentNoPosition =>
+      'SOS је послат без положаја: локација телефона није доступна';
 
   @override
   String get sosFailed => 'SOS није послат';
@@ -342,7 +344,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get openMap => 'Отвори мапу';
 
   @override
-  String get nodeSettingsNotConnected => 'Повежи се са чвором да би мењао његова подешавања.';
+  String get nodeSettingsNotConnected =>
+      'Повежи се са чвором да би мењао његова подешавања.';
 
   @override
   String get nodeName => 'Име';
@@ -360,13 +363,15 @@ class AppLocalizationsSr extends AppLocalizations {
   String get roleStationary => 'Магистрални чвор';
 
   @override
-  String get roleStationaryHint => 'Увек укључен и на струји, на сталном месту (кров, кућа). Преноси поруке за друге, па клијентски чворови у близини штеде батерију. Искључено: клијентски чвор.';
+  String get roleStationaryHint =>
+      'Увек укључен и на струји, на сталном месту (кров, кућа). Преноси поруке за друге, па клијентски чворови у близини штеде батерију. Искључено: клијентски чвор.';
 
   @override
   String get transmitPower => 'Снага предајника';
 
   @override
-  String get transmitPowerHint => 'Мања снага штеди батерију, већа даље досеже.';
+  String get transmitPowerHint =>
+      'Мања снага штеди батерију, већа даље досеже.';
 
   @override
   String get radioProfile => 'Радио профил';
@@ -390,19 +395,22 @@ class AppLocalizationsSr extends AppLocalizations {
   String get profileFastHint => 'Око 8 пута брже, мањи домет.';
 
   @override
-  String get profileWarning => 'Сви чворови у мрежи морају да користе исти профил, иначе се неће чути. Промена важи после рестарта.';
+  String get profileWarning =>
+      'Сви чворови у мрежи морају да користе исти профил, иначе се неће чути. Промена важи после рестарта.';
 
   @override
   String get restartNode => 'Рестартуј чвор';
 
   @override
-  String get restartRequired => 'Рестартуј чвор да би нова подешавања почела да важе.';
+  String get restartRequired =>
+      'Рестартуј чвор да би нова подешавања почела да важе.';
 
   @override
   String get settingsSaved => 'Сачувано';
 
   @override
-  String get nodeRestarting => 'Чвор се рестартује. Повежи се поново за неколико секунди.';
+  String get nodeRestarting =>
+      'Чвор се рестартује. Повежи се поново за неколико секунди.';
 
   @override
   String get openNodeSettings => 'Име, улога, снага и радио повезаног чвора';
@@ -417,7 +425,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get batteryCriticalTitle => 'Батерија чвора је скоро празна';
 
   @override
-  String get batteryChargeHint => 'Напуни чвор да би наставио да преноси поруке.';
+  String get batteryChargeHint =>
+      'Напуни чвор да би наставио да преноси поруке.';
 
   @override
   String get networkTab => 'Мрежа';
@@ -426,7 +435,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get networkNotConnected => 'Повежи се са чвором да видиш кога чује.';
 
   @override
-  String get networkEmpty => 'Чвор још никога није чуо. Чворови се појављују када нешто пошаљу или пренесу поруку.';
+  String get networkEmpty =>
+      'Чвор још никога није чуо. Чворови се појављују када нешто пошаљу или пренесу поруку.';
 
   @override
   String get directNeighbours => 'У директном домету';
@@ -441,7 +451,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get tracing => 'Тражим путању...';
 
   @override
-  String get traceNoAnswer => 'Нема одговора. Чвор је можда искључен или ван домета.';
+  String get traceNoAnswer =>
+      'Нема одговора. Чвор је можда искључен или ван домета.';
 
   @override
   String get traceThere => 'Путања до чвора';
@@ -465,7 +476,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get firmwareCurrent => 'Инсталирана верзија';
 
   @override
-  String get firmwareUpdateHint => 'Изабери realmesh-ota.bin. Чвор задржава име и подешавања, проверава фајл и рестартује се у нову верзију.';
+  String get firmwareUpdateHint =>
+      'Изабери realmesh-ota.bin. Чвор задржава име и подешавања, проверава фајл и рестартује се у нову верзију.';
 
   @override
   String get firmwareChoose => 'Изабери фајл и ажурирај';
@@ -474,7 +486,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get firmwareConfirmTitle => 'Ажурирати чвор?';
 
   @override
-  String get firmwareConfirmBody => 'Држи телефон близу чвора док се не заврши. Сви чворови у мрежи треба да имају исту верзију.';
+  String get firmwareConfirmBody =>
+      'Држи телефон близу чвора док се не заврши. Сви чворови у мрежи треба да имају исту верзију.';
 
   @override
   String get firmwareUpdateStart => 'Ажурирај';
@@ -483,31 +496,38 @@ class AppLocalizationsSr extends AppLocalizations {
   String get firmwareSending => 'Шаљем фирмвер';
 
   @override
-  String get firmwareDone => 'Фирмвер је послат и проверен. Чвор се рестартује у нову верзију.';
+  String get firmwareDone =>
+      'Фирмвер је послат и проверен. Чвор се рестартује у нову верзију.';
 
   @override
-  String get firmwareNotSupported => 'Фирмвер овог чвора је престар за ажурирање преко Bluetooth-а. Једном инсталирај 0.3.0 или новији преко USB-а.';
+  String get firmwareNotSupported =>
+      'Фирмвер овог чвора је престар за ажурирање преко Bluetooth-а. Једном инсталирај 0.3.0 или новији преко USB-а.';
 
   @override
-  String get firmwareNotApp => 'Ово није слика апликације. Изабери realmesh-ota.bin, а не realmesh-full.bin.';
+  String get firmwareNotApp =>
+      'Ово није слика апликације. Изабери realmesh-ota.bin, а не realmesh-full.bin.';
 
   @override
   String get save => 'Сачувај';
 
   @override
-  String get pairingHint => 'Први пут телефон тражи PIN. Види га на инфо екрану чвора (притисни дугме USR).';
+  String get pairingHint =>
+      'Први пут телефон тражи PIN. Види га на инфо екрану чвора (притисни дугме USR).';
 
   @override
-  String get pairingFailed => 'Упаривање није успело. Провери PIN на инфо екрану чвора и пробај поново.';
+  String get pairingFailed =>
+      'Упаривање није успело. Провери PIN на инфо екрану чвора и пробај поново.';
 
   @override
-  String get pairingResetHint => 'Ако је чвор поново флешован или је заборавио овај телефон, обриши га у Bluetooth подешавањима телефона и повежи се поново.';
+  String get pairingResetHint =>
+      'Ако је чвор поново флешован или је заборавио овај телефон, обриши га у Bluetooth подешавањима телефона и повежи се поново.';
 
   @override
   String get blePinTitle => 'PIN за упаривање';
 
   @override
-  String get blePinHelp => 'Нови телефон мора једном да унесе овај PIN. Већ упарени телефони раде и кад га промениш.';
+  String get blePinHelp =>
+      'Нови телефон мора једном да унесе овај PIN. Већ упарени телефони раде и кад га промениш.';
 
   @override
   String get changePin => 'Промени PIN';
@@ -522,16 +542,19 @@ class AppLocalizationsSr extends AppLocalizations {
   String get forgetPhones => 'Заборави упарене телефоне';
 
   @override
-  String get forgetPhonesConfirm => 'Сваки упарени телефон, и овај, мораће поново да унесе PIN.';
+  String get forgetPhonesConfirm =>
+      'Сваки упарени телефон, и овај, мораће поново да унесе PIN.';
 
   @override
-  String get forgetPhonesDone => 'Готово. Телефони морају поново да се упаре са PIN-ом.';
+  String get forgetPhonesDone =>
+      'Готово. Телефони морају поново да се упаре са PIN-ом.';
 
   @override
   String get rangeTest => 'Проба домета';
 
   @override
-  String get rangeTestHelp => 'Твој чвор шаље пробе овом чвору и броји одговоре. Остави други чвор на месту, а носи телефон и свој чвор.';
+  String get rangeTestHelp =>
+      'Твој чвор шаље пробе овом чвору и броји одговоре. Остави други чвор на месту, а носи телефон и свој чвор.';
 
   @override
   String get rangeProbes => 'Проба';
@@ -540,7 +563,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get rangeInterval => 'Сваких';
 
   @override
-  String get rangeAirtimeHint => 'Свака проба заузима етер који деле сви, зато нека пробе буду кратке.';
+  String get rangeAirtimeHint =>
+      'Свака проба заузима етер који деле сви, зато нека пробе буду кратке.';
 
   @override
   String get rangeStart => 'Почни';
@@ -588,7 +612,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get encryptDirect => 'Шифруј директне поруке';
 
   @override
-  String get encryptDirectHint => 'Само други чвор може да их прочита. Јавне поруке на svet остају отворене.';
+  String get encryptDirectHint =>
+      'Само други чвор може да их прочита. Јавне поруке на svet остају отворене.';
 
   @override
   String get ownKeyFingerprint => 'Кључ овог чвора';
@@ -597,10 +622,12 @@ class AppLocalizationsSr extends AppLocalizations {
   String get securityCode => 'Безбедносни код';
 
   @override
-  String get securityCodeHelp => 'Упореди овај код са другом особом, уживо или телефоном. Ако оба телефона показују исти код, нико не чита између.';
+  String get securityCodeHelp =>
+      'Упореди овај код са другом особом, уживо или телефоном. Ако оба телефона показују исти код, нико не чита између.';
 
   @override
-  String get noKeyYet => 'Чвор још нема кључ овог чвора. Тражи га уз прву поруку.';
+  String get noKeyYet =>
+      'Чвор још нема кључ овог чвора. Тражи га уз прву поруку.';
 
   @override
   String get requestKey => 'Тражи кључ';
@@ -612,16 +639,19 @@ class AppLocalizationsSr extends AppLocalizations {
   String get acceptNewKey => 'Прихвати нови кључ';
 
   @override
-  String get keyChangedWarning => 'Кључ овог чвора се променио. Његове поруке су блокиране док не упоредиш безбедносни код и прихватиш нови кључ.';
+  String get keyChangedWarning =>
+      'Кључ овог чвора се променио. Његове поруке су блокиране док не упоредиш безбедносни код и прихватиш нови кључ.';
 
   @override
   String get checkSecurityCode => 'Провери код';
 
   @override
-  String get keyNoAnswer => 'Други чвор није послао свој кључ, па шифроване поруке још не могу да оду.';
+  String get keyNoAnswer =>
+      'Други чвор није послао свој кључ, па шифроване поруке још не могу да оду.';
 
   @override
-  String get waitingForKey => 'Шифровано. Прва порука иде мало дуже док чворови размене кључеве.';
+  String get waitingForKey =>
+      'Шифровано. Прва порука иде мало дуже док чворови размене кључеве.';
 
   @override
   String get yes => 'Да';
@@ -645,7 +675,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get notifications => 'Обавештења';
 
   @override
-  String get notificationsHint => 'Нове поруке док је апликација у позадини. SOS увек стиже.';
+  String get notificationsHint =>
+      'Нове поруке док је апликација у позадини. SOS увек стиже.';
 
   @override
   String get notifyPublic => 'И јавне поруке (svet)';
@@ -654,8 +685,10 @@ class AppLocalizationsSr extends AppLocalizations {
   String get powerSave => 'Штеди батерију';
 
   @override
-  String get powerSaveHint => 'Спорији процесор, Bluetooth се ређе оглашава, ЛЕД не трепери. Поруке стижу као и пре.';
+  String get powerSaveHint =>
+      'Спорији процесор, Bluetooth се ређе оглашава, ЛЕД не трепери. Поруке стижу као и пре.';
 
   @override
-  String get powerSaveBackbone => 'Магистрални чвор увек ради пуном снагом. Ово важи кад је клијентски чвор.';
+  String get powerSaveBackbone =>
+      'Магистрални чвор увек ради пуном снагом. Ово важи кад је клијентски чвор.';
 }

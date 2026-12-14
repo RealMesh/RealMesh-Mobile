@@ -1029,4 +1029,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get missedAskFailed =>
       'No backbone node nearby, or asked less than 30 s ago';
+
+  @override
+  String get blockedNodes => 'Blocked nodes';
+
+  @override
+  String get blockedHint =>
+      'Their messages are not shown. Your node still passes their packets on for others, and an SOS always gets through.';
+
+  @override
+  String get noBlocked => 'Nobody is blocked';
+
+  @override
+  String get blockNode => 'Block';
+
+  @override
+  String get unblockNode => 'Unblock';
+
+  @override
+  String blockConfirm(String address) {
+    return 'Block $address? Its messages will no longer show on this node.';
+  }
+
+  @override
+  String blockedCount(int count) {
+    return '$count messages hidden since the node started';
+  }
+
+  @override
+  String get nodeBlocked => 'Blocked';
+
+  @override
+  String get remoteAir => 'Air';
+
+  @override
+  String get adminNoise => 'Noise floor';
+
+  @override
+  String get adminRssi => 'Average signal';
+
+  @override
+  String get adminReceived => 'Packets received';
+
+  @override
+  String get adminRxErrors => 'Receive errors';
+
+  @override
+  String get adminBusy => 'Channel busy';
+
+  @override
+  String get adminSent => 'Packets sent';
+
+  @override
+  String get adminSendErrors => 'Send errors';
+
+  @override
+  String get adminAirtimeHour => 'Airtime, last hour';
+
+  @override
+  String get adminForwarded => 'Passed on';
+
+  @override
+  String get adminSkipped => 'Skipped (others passed it on)';
+
+  @override
+  String get adminAgain => 'Sent again on a hop';
+
+  @override
+  String get adminDuplicates => 'Duplicates';
+
+  @override
+  String get noisyHere =>
+      'The background is loud here; something nearby may be interfering';
 }

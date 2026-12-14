@@ -109,6 +109,30 @@ class _RemoteAdminScreenState extends State<RemoteAdminScreen> {
         return l10n.adminAirtime;
       case 'held':
         return l10n.adminHeld;
+      case 'nf':
+        return l10n.adminNoise;
+      case 'rssi':
+        return l10n.adminRssi;
+      case 'airS':
+        return l10n.adminAirtimeHour;
+      case 'rx':
+        return l10n.adminReceived;
+      case 'rxErr':
+        return l10n.adminRxErrors;
+      case 'busy':
+        return l10n.adminBusy;
+      case 'sent':
+        return l10n.adminSent;
+      case 'sendErr':
+        return l10n.adminSendErrors;
+      case 'fwd':
+        return l10n.adminForwarded;
+      case 'skip':
+        return l10n.adminSkipped;
+      case 'again':
+        return l10n.adminAgain;
+      case 'dup':
+        return l10n.adminDuplicates;
       case 'reboot':
         return l10n.restartRequired;
       default:
@@ -147,6 +171,11 @@ class _RemoteAdminScreenState extends State<RemoteAdminScreen> {
                 onPressed: canSend ? () => _run('status') : null,
                 icon: const Icon(Icons.monitor_heart_outlined),
                 label: Text(l10n.remoteStatus),
+              ),
+              OutlinedButton.icon(
+                onPressed: canSend ? () => _run('air') : null,
+                icon: const Icon(Icons.cell_tower),
+                label: Text(l10n.remoteAir),
               ),
               OutlinedButton.icon(
                 onPressed: canSend ? () => _run('get') : null,

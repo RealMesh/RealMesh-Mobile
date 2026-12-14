@@ -22,7 +22,11 @@ class AdminAnswer {
 
   /// The values to show, in a fixed order, without the command name.
   List<MapEntry<String, String>> get fields {
-    const order = ['v', 'role', 'region', 'tx', 'power', 'encrypt', 'bat', 'mv', 'up', 'nodes', 'queue', 'duty', 'held', 'key', 'reboot'];
+    const order = [
+      'v', 'role', 'region', 'tx', 'power', 'encrypt', 'bat', 'mv', 'up', //
+      'nf', 'rssi', 'airS', 'duty', 'rx', 'rxErr', 'busy', 'sent', 'sendErr', 'fwd', 'skip', 'again', 'dup', //
+      'nodes', 'queue', 'held', 'key', 'reboot',
+    ];
     final keys = [...order.where(reply.containsKey), ...reply.keys.where((k) => !order.contains(k) && k != 'c' && k != 'ok' && k != 'err')];
     return [for (final k in keys) MapEntry(k, _format(k, reply[k]))];
   }
@@ -35,7 +39,11 @@ class AdminAnswer {
         if (s < 86400) return '${s ~/ 3600} h ${(s % 3600) ~/ 60} min';
         return '${s ~/ 86400} d ${(s % 86400) ~/ 3600} h';
       case 'tx':
+      case 'nf':
+      case 'rssi':
         return '$value dBm';
+      case 'airS':
+        return '$value s';
       case 'bat':
       case 'duty':
         return '$value%';

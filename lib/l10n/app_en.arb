@@ -1308,5 +1308,103 @@
     "missedAskFailed": "No backbone node nearby, or asked less than 30 s ago",
     "@missedAskFailed": {
         "description": "Asking for missed messages was refused"
+    },
+    "blockedNodes": "Blocked nodes",
+    "@blockedNodes": {
+        "description": "Card title in node settings"
+    },
+    "blockedHint": "Their messages are not shown. Your node still passes their packets on for others, and an SOS always gets through.",
+    "@blockedHint": {
+        "description": "Explains blocking"
+    },
+    "noBlocked": "Nobody is blocked",
+    "@noBlocked": {
+        "description": "Empty block list"
+    },
+    "blockNode": "Block",
+    "@blockNode": {
+        "description": "Button: block a node"
+    },
+    "unblockNode": "Unblock",
+    "@unblockNode": {
+        "description": "Button: unblock a node"
+    },
+    "blockConfirm": "Block {address}? Its messages will no longer show on this node.",
+    "@blockConfirm": {
+        "description": "Confirm blocking",
+        "placeholders": {
+            "address": {
+                "type": "String"
+            }
+        }
+    },
+    "blockedCount": "{count} messages hidden since the node started",
+    "@blockedCount": {
+        "description": "How many messages from blocked nodes were hidden",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "nodeBlocked": "Blocked",
+    "@nodeBlocked": {
+        "description": "Snackbar after blocking"
+    },
+    "remoteAir": "Air",
+    "@remoteAir": {
+        "description": "Remote admin button: radio neighbourhood stats"
+    },
+    "adminNoise": "Noise floor",
+    "@adminNoise": {
+        "description": "Background radio level, dBm"
+    },
+    "adminRssi": "Average signal",
+    "@adminRssi": {
+        "description": "Average RSSI of received packets"
+    },
+    "adminReceived": "Packets received",
+    "@adminReceived": {
+        "description": "Counter"
+    },
+    "adminRxErrors": "Receive errors",
+    "@adminRxErrors": {
+        "description": "Counter"
+    },
+    "adminBusy": "Channel busy",
+    "@adminBusy": {
+        "description": "How often a send waited because someone else was on air"
+    },
+    "adminSent": "Packets sent",
+    "@adminSent": {
+        "description": "Counter"
+    },
+    "adminSendErrors": "Send errors",
+    "@adminSendErrors": {
+        "description": "Counter"
+    },
+    "adminAirtimeHour": "Airtime, last hour",
+    "@adminAirtimeHour": {
+        "description": "Seconds on air in the last hour"
+    },
+    "adminForwarded": "Passed on",
+    "@adminForwarded": {
+        "description": "Relayed packets"
+    },
+    "adminSkipped": "Skipped (others passed it on)",
+    "@adminSkipped": {
+        "description": "Relays cancelled"
+    },
+    "adminAgain": "Sent again on a hop",
+    "@adminAgain": {
+        "description": "Hop-by-hop resends"
+    },
+    "adminDuplicates": "Duplicates",
+    "@adminDuplicates": {
+        "description": "Copies heard again"
+    },
+    "noisyHere": "The background is loud here; something nearby may be interfering",
+    "@noisyHere": {
+        "description": "Warning when the noise floor is high"
     }
 }

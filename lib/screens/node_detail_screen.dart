@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/bluetooth_provider.dart';
+import '../widgets/network_stats_view.dart';
 import '../models/node_status.dart';
 
 class NodeDetailScreen extends StatefulWidget {
@@ -286,7 +287,18 @@ class _NodeDetailScreenState extends State<NodeDetailScreen> {
               width: double.infinity,
               child: ElevatedButton.icon(
                 onPressed: () async {
-                  await bluetoothProvider.getNetworkStats();
+                  final stats = await bluetoothProvider.getNetworkStats();
+                  if (!context.mounted || stats == null) return;
+                  showModalBottomSheet(
+                    context: context,
+                    showDragHandle: true,
+                    builder: (context) => SafeArea(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                        child: NetworkStatsView(stats: stats),
+                      ),
+                    ),
+                  );
                 },
                 icon: const Icon(Icons.analytics),
                 label: Text(l10n.networkStatistics),

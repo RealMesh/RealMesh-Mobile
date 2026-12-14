@@ -20,4 +20,19 @@ void main() {
     expect(AdminAnswer.fromEvent({'text': 'garbage'}).ok, isFalse);
     expect(const AdminAnswer(error: 'timeout').ok, isFalse);
   });
+
+  test('air answer: noise and signal in dBm, airtime in seconds, sent is a count', () {
+    final a = AdminAnswer.fromEvent({
+      'reply': {'c': 'air', 'nf': -118, 'rssi': -97, 'rx': 420, 'rxErr': 3, 'busy': 12, 'sent': 88,
+        'sendErr': 0, 'airS': 41, 'duty': 11, 'fwd': 60, 'skip': 25, 'again': 2, 'dup': 300, 'nodes': 9},
+    });
+    final f = Map.fromEntries(a.fields);
+    expect(a.fields.first.key, 'nf');
+    expect(f['nf'], '-118 dBm');
+    expect(f['rssi'], '-97 dBm');
+    expect(f['airS'], '41 s');
+    expect(f['duty'], '11%');
+    expect(f['sent'], '88');
+    expect(a.fields.map((e) => e.key), containsAllInOrder(['nf', 'rssi', 'airS', 'duty', 'rx', 'sent', 'nodes']));
+  });
 }

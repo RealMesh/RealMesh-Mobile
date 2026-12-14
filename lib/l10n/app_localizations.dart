@@ -1981,6 +1981,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No backbone node nearby, or asked less than 30 s ago'**
   String get missedAskFailed;
+
+  /// Card title in node settings
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked nodes'**
+  String get blockedNodes;
+
+  /// Explains blocking
+  ///
+  /// In en, this message translates to:
+  /// **'Their messages are not shown. Your node still passes their packets on for others, and an SOS always gets through.'**
+  String get blockedHint;
+
+  /// Empty block list
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is blocked'**
+  String get noBlocked;
+
+  /// Button: block a node
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockNode;
+
+  /// Button: unblock a node
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblockNode;
+
+  /// Confirm blocking
+  ///
+  /// In en, this message translates to:
+  /// **'Block {address}? Its messages will no longer show on this node.'**
+  String blockConfirm(String address);
+
+  /// How many messages from blocked nodes were hidden
+  ///
+  /// In en, this message translates to:
+  /// **'{count} messages hidden since the node started'**
+  String blockedCount(int count);
+
+  /// Snackbar after blocking
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get nodeBlocked;
+
+  /// Remote admin button: radio neighbourhood stats
+  ///
+  /// In en, this message translates to:
+  /// **'Air'**
+  String get remoteAir;
+
+  /// Background radio level, dBm
+  ///
+  /// In en, this message translates to:
+  /// **'Noise floor'**
+  String get adminNoise;
+
+  /// Average RSSI of received packets
+  ///
+  /// In en, this message translates to:
+  /// **'Average signal'**
+  String get adminRssi;
+
+  /// Counter
+  ///
+  /// In en, this message translates to:
+  /// **'Packets received'**
+  String get adminReceived;
+
+  /// Counter
+  ///
+  /// In en, this message translates to:
+  /// **'Receive errors'**
+  String get adminRxErrors;
+
+  /// How often a send waited because someone else was on air
+  ///
+  /// In en, this message translates to:
+  /// **'Channel busy'**
+  String get adminBusy;
+
+  /// Counter
+  ///
+  /// In en, this message translates to:
+  /// **'Packets sent'**
+  String get adminSent;
+
+  /// Counter
+  ///
+  /// In en, this message translates to:
+  /// **'Send errors'**
+  String get adminSendErrors;
+
+  /// Seconds on air in the last hour
+  ///
+  /// In en, this message translates to:
+  /// **'Airtime, last hour'**
+  String get adminAirtimeHour;
+
+  /// Relayed packets
+  ///
+  /// In en, this message translates to:
+  /// **'Passed on'**
+  String get adminForwarded;
+
+  /// Relays cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped (others passed it on)'**
+  String get adminSkipped;
+
+  /// Hop-by-hop resends
+  ///
+  /// In en, this message translates to:
+  /// **'Sent again on a hop'**
+  String get adminAgain;
+
+  /// Copies heard again
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicates'**
+  String get adminDuplicates;
+
+  /// Warning when the noise floor is high
+  ///
+  /// In en, this message translates to:
+  /// **'The background is loud here; something nearby may be interfering'**
+  String get noisyHere;
 }
 
 class _AppLocalizationsDelegate

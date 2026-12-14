@@ -18,6 +18,7 @@ import '../models/range_test.dart';
 import '../models/map_point.dart';
 import '../models/mqtt_settings.dart';
 import '../models/node_settings.dart';
+import '../models/network_stats.dart';
 import '../models/node_status.dart';
 import '../services/firmware_image.dart';
 import '../services/frame_assembler.dart';
@@ -1169,10 +1170,37 @@ class BluetoothProvider extends ChangeNotifier {
     return response?['success'] == true;
   }
 
-  Future<Map<String, dynamic>?> getNetworkStats() async {
+  Future<NetworkStats?> getNetworkStats() async {
     final response = await sendCommand('stats');
     final data = response?['data'];
-    return data is Map<String, dynamic> ? data : null;
+    return data is Map<String, dynamic> ? NetworkStats.fromJson(data) : null;
+  }
+
+  // Nodes whose messages the connected node hides
+  List<String> _blocked = [];
+  int _blockedHidden = 0;
+  List<String> get blocked => List.unmodifiable(_blocked);
+  int get blockedHidden => _blockedHidden;
+  bool isBlocked(String address) => _blocked.contains(address.trim().toLowerCase());
+
+  Future<List<String>?> refreshBlocked() => _blockListCommand('blocked', const {});
+  Future<List<String>?> blockNode(String address) =>
+      _blockListCommand('block', {'address': address.trim().toLowerCase()});
+  Future<List<String>?> unblockNode(String address) => _blockListCommand('unblock', {'address': address});
+
+  Future<List<String>?> _blockListCommand(String command, Map<String, dynamic> params) async {
+    final response = await sendCommand(command, params);
+    if (response == null || response['success'] != true) {
+      if (response != null) _lastError = response['error']?.toString() ?? _lastError;
+      notifyListeners();
+      return null;
+    }
+    final data = response['data'];
+    final list = data is Map ? data['blocked'] : null;
+    _blocked = list is List ? list.map((e) => e.toString()).toList() : [];
+    _blockedHidden = data is Map ? ((data['hidden'] as num?)?.toInt() ?? 0) : 0;
+    notifyListeners();
+    return _blocked;
   }
 
   @override

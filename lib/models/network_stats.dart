@@ -1,0 +1,67 @@
+/// The node's own counters, from the "stats" command.
+class NetworkStats {
+  final int sent;
+  final int received;
+  final int forwarded;
+  final int relaysSkipped;
+  final int hopResends;
+  final int delivered;
+  final int failed;
+  final int duplicates;
+  final int routes;
+  final int airtimeSeconds; // in the last hour
+  final int dutyPercent; // share of the hourly airtime budget
+  final double? averageRssi;
+  final int? noiseFloor; // dBm, null until the node has measured it
+  final int receiveErrors;
+  final int channelBusy;
+
+  const NetworkStats({
+    this.sent = 0,
+    this.received = 0,
+    this.forwarded = 0,
+    this.relaysSkipped = 0,
+    this.hopResends = 0,
+    this.delivered = 0,
+    this.failed = 0,
+    this.duplicates = 0,
+    this.routes = 0,
+    this.airtimeSeconds = 0,
+    this.dutyPercent = 0,
+    this.averageRssi,
+    this.noiseFloor,
+    this.receiveErrors = 0,
+    this.channelBusy = 0,
+  });
+
+  factory NetworkStats.fromJson(Map<String, dynamic> json) {
+    int n(String key) => (json[key] as num?)?.toInt() ?? 0;
+    final rssi = (json['avgRSSI'] as num?)?.toDouble();
+    return NetworkStats(
+      sent: n('messagesSent'),
+      received: n('messagesReceived'),
+      forwarded: n('messagesForwarded'),
+      relaysSkipped: n('relaysCancelled'),
+      hopResends: n('hopResends'),
+      delivered: n('messagesDelivered'),
+      failed: n('messagesFailed'),
+      duplicates: n('messagesDropped'),
+      routes: n('routingTableSize'),
+      airtimeSeconds: n('airtimeUsedMs') ~/ 1000,
+      dutyPercent: n('dutyCycleUsed'),
+      // 0 means nothing received yet
+      averageRssi: rssi == null || rssi == 0 ? null : rssi,
+      noiseFloor: (json['noiseFloor'] as num?)?.toInt(),
+      receiveErrors: n('receiveErrors'),
+      channelBusy: n('channelBusy'),
+    );
+  }
+
+  /// How much louder an average packet is than the background, in dB.
+  /// LoRa decodes well below the noise, so a negative margin is normal far
+  /// away; a noise floor well above -110 dBm points to local interference.
+  int? get margin => averageRssi == null || noiseFloor == null ? null : (averageRssi! - noiseFloor!).round();
+
+  /// A noise floor this high usually means something nearby is interfering
+  bool get noisy => noiseFloor != null && noiseFloor! > -100;
+}

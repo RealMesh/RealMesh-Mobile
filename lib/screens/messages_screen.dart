@@ -614,6 +614,38 @@ class _ConversationScreenState extends State<ConversationScreen> {
   bool _sending = false;
 
   @override
+  void initState() {
+    super.initState();
+    // To show Block or Unblock in the menu
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final provider = context.read<BluetoothProvider>();
+      if (mounted && provider.isConnected) provider.refreshBlocked();
+    });
+  }
+
+  Future<void> _toggleBlock(BuildContext context, BluetoothProvider provider) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    if (provider.isBlocked(widget.nodeAddress)) {
+      await provider.unblockNode(widget.nodeAddress);
+      return;
+    }
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(l10n.blockConfirm(widget.nodeAddress)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
+          TextButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.blockNode)),
+        ],
+      ),
+    );
+    if (yes != true) return;
+    final result = await provider.blockNode(widget.nodeAddress);
+    messenger.showSnackBar(SnackBar(content: Text(result == null ? provider.lastError : l10n.nodeBlocked)));
+  }
+
+  @override
   void dispose() {
     _messageController.dispose();
     super.dispose();
@@ -661,6 +693,16 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   color: provider.keyChanged(widget.nodeAddress) ? Colors.orange[300] : null,
                   tooltip: l10n.securityCode,
                   onPressed: () => showSecurityDialog(context, widget.nodeAddress),
+                ),
+              if (provider.isConnected)
+                PopupMenuButton<String>(
+                  onSelected: (_) => _toggleBlock(context, provider),
+                  itemBuilder: (context) => [
+                    PopupMenuItem(
+                      value: 'block',
+                      child: Text(provider.isBlocked(widget.nodeAddress) ? l10n.unblockNode : l10n.blockNode),
+                    ),
+                  ],
                 ),
             ],
           ),

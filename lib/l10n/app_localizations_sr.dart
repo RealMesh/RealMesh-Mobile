@@ -1030,4 +1030,76 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get missedAskFailed =>
       'Нема магистралног чвора у близини, или је питано пре мање од 30 с';
+
+  @override
+  String get blockedNodes => 'Блокирани чворови';
+
+  @override
+  String get blockedHint =>
+      'Њихове поруке се не приказују. Твој чвор и даље преноси њихове пакете другима, а СОС увек пролази.';
+
+  @override
+  String get noBlocked => 'Нико није блокиран';
+
+  @override
+  String get blockNode => 'Блокирај';
+
+  @override
+  String get unblockNode => 'Одблокирај';
+
+  @override
+  String blockConfirm(String address) {
+    return 'Блокирати $address? Његове поруке се више неће приказивати на овом чвору.';
+  }
+
+  @override
+  String blockedCount(int count) {
+    return '$count порука сакривено од покретања чвора';
+  }
+
+  @override
+  String get nodeBlocked => 'Блокиран';
+
+  @override
+  String get remoteAir => 'Етер';
+
+  @override
+  String get adminNoise => 'Ниво шума';
+
+  @override
+  String get adminRssi => 'Просечан сигнал';
+
+  @override
+  String get adminReceived => 'Примљено пакета';
+
+  @override
+  String get adminRxErrors => 'Грешке при пријему';
+
+  @override
+  String get adminBusy => 'Етер заузет';
+
+  @override
+  String get adminSent => 'Послато пакета';
+
+  @override
+  String get adminSendErrors => 'Грешке при слању';
+
+  @override
+  String get adminAirtimeHour => 'Време у етеру, последњи сат';
+
+  @override
+  String get adminForwarded => 'Пренето даље';
+
+  @override
+  String get adminSkipped => 'Прескочено (други пренели)';
+
+  @override
+  String get adminAgain => 'Поново послато по скоку';
+
+  @override
+  String get adminDuplicates => 'Дупликати';
+
+  @override
+  String get noisyHere =>
+      'Позадина је овде гласна; можда нешто у близини омета';
 }

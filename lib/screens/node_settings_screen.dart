@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../models/node_settings.dart';
 import '../providers/bluetooth_provider.dart';
+import '../widgets/blocked_nodes_card.dart';
 import '../services/firmware_image.dart';
 import 'map_screen.dart';
 import 'mqtt_screen.dart';
@@ -48,6 +49,7 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
     }
     final settings = await provider.getNodeSettings();
     await provider.refreshAdmins();
+    await provider.refreshBlocked();
     if (!mounted) return;
     setState(() {
       _settings = settings;
@@ -323,6 +325,32 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
     }
   }
 
+  Future<void> _addBlocked(AppLocalizations l10n, BluetoothProvider provider) async {
+    final controller = TextEditingController();
+    final address = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.blockNode),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          autocorrect: false,
+          decoration: InputDecoration(labelText: l10n.adminAddress),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
+          TextButton(onPressed: () => Navigator.pop(context, controller.text), child: Text(l10n.blockNode)),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (address == null || address.trim().isEmpty) return;
+    final result = await provider.blockNode(address);
+    if (result == null && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(provider.lastError)));
+    }
+  }
+
   Widget _pinCard(AppLocalizations l10n, ThemeData theme, NodeSettings settings) {
     return Card(
       child: Padding(
@@ -581,6 +609,12 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
               ),
             if (settings.sharePosition != null) _mapCard(l10n, theme, settings),
             _adminsCard(l10n, theme),
+            BlockedNodesCard(
+              blocked: context.watch<BluetoothProvider>().blocked,
+              hidden: context.watch<BluetoothProvider>().blockedHidden,
+              onUnblock: (a) => context.read<BluetoothProvider>().unblockNode(a),
+              onAdd: () => _addBlocked(l10n, context.read<BluetoothProvider>()),
+            ),
             Card(
               child: ListTile(
                 leading: const Icon(Icons.home_outlined),

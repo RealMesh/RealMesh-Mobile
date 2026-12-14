@@ -357,10 +357,10 @@ class AppLocalizationsSr extends AppLocalizations {
   String get nameRebootHint => 'Ново име важи после рестарта.';
 
   @override
-  String get roleStationary => 'Стационарни чвор';
+  String get roleStationary => 'Магистрални чвор';
 
   @override
-  String get roleStationaryHint => 'Увек укључен, на сталном месту (кров, кућа). Други чворови шаљу преко њега.';
+  String get roleStationaryHint => 'Увек укључен и на струји, на сталном месту (кров, кућа). Преноси поруке за друге, па клијентски чворови у близини штеде батерију. Искључено: клијентски чвор.';
 
   @override
   String get transmitPower => 'Снага предајника';
@@ -622,4 +622,22 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get waitingForKey => 'Шифровано. Прва порука иде мало дуже док чворови размене кључеве.';
+
+  @override
+  String get yes => 'Да';
+
+  @override
+  String get no => 'Не';
+
+  @override
+  String get nodeRole => 'Улога';
+
+  @override
+  String get roleBackbone => 'Магистрални';
+
+  @override
+  String get roleClient => 'Клијент';
+
+  @override
+  String get backboneNearby => 'Магистрални чвор у близини';
 }

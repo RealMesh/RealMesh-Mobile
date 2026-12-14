@@ -353,6 +353,10 @@ class _NodeHomeScreenState extends State<NodeHomeScreen> {
             Icons.network_check,
             [
               _buildInfoRow(l10n.knownNodes, status?.knownNodes?.toString() ?? '—'),
+              if (status != null)
+                _buildInfoRow(l10n.nodeRole, status.stationary ? l10n.roleBackbone : l10n.roleClient),
+              if (status?.backboneNearby != null && !status!.stationary)
+                _buildInfoRow(l10n.backboneNearby, status.backboneNearby! ? l10n.yes : l10n.no),
               _buildInfoRow(l10n.uptime, _formatUptime(status?.uptimeSeconds ?? 0)),
               _buildInfoRow(l10n.battery, _batteryText(l10n, status)),
             ],

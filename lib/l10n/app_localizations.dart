@@ -1309,6 +1309,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Encrypted. The first message takes a little longer while the nodes swap keys.'**
   String get waitingForKey;
+
+  /// Yes
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// Row label: node role
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get nodeRole;
+
+  /// Role name
+  ///
+  /// In en, this message translates to:
+  /// **'Backbone'**
+  String get roleBackbone;
+
+  /// Role name
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get roleClient;
+
+  /// Row label
+  ///
+  /// In en, this message translates to:
+  /// **'Backbone node near'**
+  String get backboneNearby;
 }
 
 class _AppLocalizationsDelegate

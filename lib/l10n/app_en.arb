@@ -247,7 +247,7 @@
     },
     "stationary": "Stationary",
     "@stationary": {
-        "description": "Stationary node type"
+        "description": "Backbone node type"
     },
     "mobile": "Mobile",
     "@mobile": {
@@ -457,11 +457,11 @@
     "@nameRebootHint": {
         "description": "Hint under the name fields"
     },
-    "roleStationary": "Stationary node",
+    "roleStationary": "Backbone node",
     "@roleStationary": {
         "description": "Switch for the stationary role"
     },
-    "roleStationaryHint": "Always on, in a fixed place (a roof, at home). Other nodes send through it.",
+    "roleStationaryHint": "Always on and powered, in a fixed place (a roof, at home). It carries messages for others, so phones' nodes nearby can rest. Off: client node.",
     "@roleStationaryHint": {
         "description": "Explains the stationary role"
     },
@@ -812,5 +812,29 @@
     "waitingForKey": "Encrypted. The first message takes a little longer while the nodes swap keys.",
     "@waitingForKey": {
         "description": "Snackbar after sending the first encrypted message"
+    },
+    "yes": "Yes",
+    "@yes": {
+        "description": "Yes"
+    },
+    "no": "No",
+    "@no": {
+        "description": "No"
+    },
+    "nodeRole": "Role",
+    "@nodeRole": {
+        "description": "Row label: node role"
+    },
+    "roleBackbone": "Backbone",
+    "@roleBackbone": {
+        "description": "Role name"
+    },
+    "roleClient": "Client",
+    "@roleClient": {
+        "description": "Role name"
+    },
+    "backboneNearby": "Backbone node near",
+    "@backboneNearby": {
+        "description": "Row label"
     }
 }

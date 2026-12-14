@@ -8,6 +8,9 @@ class NodeStatus {
   final int uptime;
   final bool stationary;
 
+  /// The node heard a backbone node recently (null: firmware too old)
+  final bool? backboneNearby;
+
   final int? knownNodes;
   final int? batteryPercentage;
 
@@ -42,6 +45,7 @@ class NodeStatus {
     required this.state,
     required this.uptime,
     required this.stationary,
+    this.backboneNearby,
     this.knownNodes,
     this.batteryPercentage,
     this.batteryMv,
@@ -76,7 +80,8 @@ class NodeStatus {
       address: json['address']?.toString() ?? '',
       state: i(['state']) ?? 0,
       uptime: i(['uptime']) ?? 0,
-      stationary: json['stationary'] == true,
+      stationary: json['stationary'] == true || json['role'] == 'backbone',
+      backboneNearby: json['backboneNearby'] is bool ? json['backboneNearby'] as bool : null,
       knownNodes: i(['knownNodes', 'known_nodes']),
       batteryPercentage: (battery?['percent'] as num?)?.toInt() ?? i(['batteryPercent', 'battery_percent']),
       batteryMv: (battery?['mv'] as num?)?.toInt(),
@@ -112,7 +117,7 @@ class NodeStatus {
     return parts.length > 1 ? parts[1] : 'unknown';
   }
 
-  String get nodeType => stationary ? 'Stationary' : 'Mobile';
+  String get nodeType => stationary ? 'Backbone' : 'Client';
 
   int get uptimeSeconds => uptime;
 

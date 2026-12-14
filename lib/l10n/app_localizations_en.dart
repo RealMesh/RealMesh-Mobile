@@ -357,10 +357,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nameRebootHint => 'The new name is used after a restart.';
 
   @override
-  String get roleStationary => 'Stationary node';
+  String get roleStationary => 'Backbone node';
 
   @override
-  String get roleStationaryHint => 'Always on, in a fixed place (a roof, at home). Other nodes send through it.';
+  String get roleStationaryHint => 'Always on and powered, in a fixed place (a roof, at home). It carries messages for others, so phones' nodes nearby can rest. Off: client node.';
 
   @override
   String get transmitPower => 'Transmit power';
@@ -622,4 +622,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get waitingForKey => 'Encrypted. The first message takes a little longer while the nodes swap keys.';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get nodeRole => 'Role';
+
+  @override
+  String get roleBackbone => 'Backbone';
+
+  @override
+  String get roleClient => 'Client';
+
+  @override
+  String get backboneNearby => 'Backbone node near';
 }

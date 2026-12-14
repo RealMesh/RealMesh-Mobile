@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/app_localizations.dart';
 import '../models/known_node.dart';
@@ -347,6 +348,17 @@ class MessageBubble extends StatelessWidget {
                     ),
                   const SizedBox(height: 2),
                   Text(message.text, style: TextStyle(color: textColor)),
+                  if (message.isEmergency && positionInText(message.text) != null)
+                    TextButton.icon(
+                      onPressed: () => openPositionInMap(positionInText(message.text)!),
+                      icon: const Icon(Icons.map, size: 18),
+                      label: Text(l10n.openMap),
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.red[800],
+                        padding: EdgeInsets.zero,
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    ),
                   const SizedBox(height: 2),
                   Row(
                     mainAxisSize: MainAxisSize.min,
@@ -587,4 +599,11 @@ class _ConversationScreenState extends State<ConversationScreen> {
       },
     );
   }
+}
+
+/// Opens a position in the phone's map app (or the browser).
+Future<void> openPositionInMap(({double lat, double lon}) position) async {
+  final uri = Uri.parse(
+      'https://www.google.com/maps/search/?api=1&query=${position.lat},${position.lon}');
+  await launchUrl(uri, mode: LaunchMode.externalApplication);
 }

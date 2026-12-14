@@ -315,6 +315,10 @@ class _NodeHomeScreenState extends State<NodeHomeScreen> {
 
           const SizedBox(height: 16),
 
+          _buildSosCard(context, provider),
+
+          const SizedBox(height: 16),
+
           // Node identity
           _buildInfoCard(
             context,
@@ -371,6 +375,72 @@ class _NodeHomeScreenState extends State<NodeHomeScreen> {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildSosCard(BuildContext context, BluetoothProvider provider) {
+    final l10n = AppLocalizations.of(context)!;
+    return Card(
+      color: Colors.red[50],
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: Colors.red[700],
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              ),
+              onPressed: () => _confirmSos(context, provider),
+              icon: const Icon(Icons.sos),
+              label: Text(l10n.sosButton, style: const TextStyle(fontSize: 18)),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Text(
+                l10n.sosHint,
+                style: TextStyle(color: Colors.red[900], fontSize: 13),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmSos(BuildContext context, BluetoothProvider provider) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.sosTitle),
+        content: Text(l10n.sosBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red[700]),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.sosSend),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+
+    final result = await provider.sendSos();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(!result.ok
+            ? '${l10n.sosFailed}: ${result.error ?? ''}'
+            : result.withPosition
+                ? l10n.sosSent
+                : l10n.sosSentNoPosition),
+        backgroundColor: result.ok ? Colors.red[700] : Colors.grey[800],
       ),
     );
   }

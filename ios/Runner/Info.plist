@@ -35,7 +35,7 @@
 	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>This app needs Bluetooth access to connect to RealMesh devices.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs location access for Bluetooth scanning.</string>
+	<string>Your position is stored on your RealMesh node so an SOS can tell others where you are.</string>
 	
 	<key>UISupportedInterfaceOrientations</key>
 	<array>

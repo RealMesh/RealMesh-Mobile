@@ -129,3 +129,22 @@ class SendResult {
       : ok = false,
         id = 0;
 }
+
+/// What happened to an SOS sent from the app.
+class SosResult {
+  final bool ok;
+  final bool withPosition;
+  final String? error;
+
+  const SosResult({required this.ok, required this.withPosition, this.error});
+}
+
+/// Finds "lat,lon" in an SOS text, e.g. "Pozicija 44.81234,20.45678".
+({double lat, double lon})? positionInText(String text) {
+  final match = RegExp(r'(-?\d{1,2}\.\d{3,}),\s*(-?\d{1,3}\.\d{3,})').firstMatch(text);
+  if (match == null) return null;
+  final lat = double.tryParse(match.group(1)!);
+  final lon = double.tryParse(match.group(2)!);
+  if (lat == null || lon == null || lat.abs() > 90 || lon.abs() > 180) return null;
+  return (lat: lat, lon: lon);
+}

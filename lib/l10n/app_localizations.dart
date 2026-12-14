@@ -691,6 +691,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'hops'**
   String get hopsAway;
+
+  /// Label of the emergency button
+  ///
+  /// In en, this message translates to:
+  /// **'SOS'**
+  String get sosButton;
+
+  /// Title of the SOS confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Send SOS?'**
+  String get sosTitle;
+
+  /// Body of the SOS confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the mesh gets an emergency message with your phone's position. It goes out 3 times, 30 seconds apart.'**
+  String get sosBody;
+
+  /// Confirm button of the SOS dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Send SOS'**
+  String get sosSend;
+
+  /// Shown after the SOS was queued
+  ///
+  /// In en, this message translates to:
+  /// **'SOS sent'**
+  String get sosSent;
+
+  /// SOS sent but no position could be read
+  ///
+  /// In en, this message translates to:
+  /// **'SOS sent without a position: the phone's location is not available'**
+  String get sosSentNoPosition;
+
+  /// SOS could not be sent
+  ///
+  /// In en, this message translates to:
+  /// **'SOS was not sent'**
+  String get sosFailed;
+
+  /// Hint under the SOS button
+  ///
+  /// In en, this message translates to:
+  /// **'Without the phone: hold the node's button for 3 seconds.'**
+  String get sosHint;
+
+  /// Opens the position from an SOS in a map app
+  ///
+  /// In en, this message translates to:
+  /// **'Open map'**
+  String get openMap;
 }
 
 class _AppLocalizationsDelegate

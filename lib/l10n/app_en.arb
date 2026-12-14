@@ -400,5 +400,41 @@
     "hopsAway": "hops",
     "@hopsAway": {
         "description": "Suffix after a hop count, e.g. 2 hops"
+    },
+    "sosButton": "SOS",
+    "@sosButton": {
+        "description": "Label of the emergency button"
+    },
+    "sosTitle": "Send SOS?",
+    "@sosTitle": {
+        "description": "Title of the SOS confirmation dialog"
+    },
+    "sosBody": "Everyone in the mesh gets an emergency message with your phone's position. It goes out 3 times, 30 seconds apart.",
+    "@sosBody": {
+        "description": "Body of the SOS confirmation dialog"
+    },
+    "sosSend": "Send SOS",
+    "@sosSend": {
+        "description": "Confirm button of the SOS dialog"
+    },
+    "sosSent": "SOS sent",
+    "@sosSent": {
+        "description": "Shown after the SOS was queued"
+    },
+    "sosSentNoPosition": "SOS sent without a position: the phone's location is not available",
+    "@sosSentNoPosition": {
+        "description": "SOS sent but no position could be read"
+    },
+    "sosFailed": "SOS was not sent",
+    "@sosFailed": {
+        "description": "SOS could not be sent"
+    },
+    "sosHint": "Without the phone: hold the node's button for 3 seconds.",
+    "@sosHint": {
+        "description": "Hint under the SOS button"
+    },
+    "openMap": "Open map",
+    "@openMap": {
+        "description": "Opens the position from an SOS in a map app"
     }
 }

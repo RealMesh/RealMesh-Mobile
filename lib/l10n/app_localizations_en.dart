@@ -313,4 +313,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hopsAway => 'hops';
+
+  @override
+  String get sosButton => 'SOS';
+
+  @override
+  String get sosTitle => 'Send SOS?';
+
+  @override
+  String get sosBody => 'Everyone in the mesh gets an emergency message with your phone\'s position. It goes out 3 times, 30 seconds apart.';
+
+  @override
+  String get sosSend => 'Send SOS';
+
+  @override
+  String get sosSent => 'SOS sent';
+
+  @override
+  String get sosSentNoPosition => 'SOS sent without a position: the phone\'s location is not available';
+
+  @override
+  String get sosFailed => 'SOS was not sent';
+
+  @override
+  String get sosHint => 'Without the phone: hold the node\'s button for 3 seconds.';
+
+  @override
+  String get openMap => 'Open map';
 }

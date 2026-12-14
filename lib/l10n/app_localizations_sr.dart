@@ -313,4 +313,31 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get hopsAway => 'скока';
+
+  @override
+  String get sosButton => 'SOS';
+
+  @override
+  String get sosTitle => 'Послати SOS?';
+
+  @override
+  String get sosBody => 'Сви у мрежи добијају хитну поруку са положајем твог телефона. Шаље се 3 пута, на 30 секунди.';
+
+  @override
+  String get sosSend => 'Пошаљи SOS';
+
+  @override
+  String get sosSent => 'SOS је послат';
+
+  @override
+  String get sosSentNoPosition => 'SOS је послат без положаја: локација телефона није доступна';
+
+  @override
+  String get sosFailed => 'SOS није послат';
+
+  @override
+  String get sosHint => 'Без телефона: држи дугме на чвору 3 секунде.';
+
+  @override
+  String get openMap => 'Отвори мапу';
 }

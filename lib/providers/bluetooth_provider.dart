@@ -11,6 +11,7 @@ import '../models/mesh_message.dart';
 import '../models/realmesh_device.dart';
 import '../models/node_status.dart';
 import '../services/frame_assembler.dart';
+import '../services/location_service.dart';
 
 class BluetoothProvider extends ChangeNotifier {
   static const String serviceUuid = '12345678-1234-1234-1234-123456789abc';
@@ -47,6 +48,9 @@ class BluetoothProvider extends ChangeNotifier {
   int _inboxSeq = 0;
   bool _syncingInbox = false;
   bool _inboxMissed = false;
+
+  // The phone's position is kept on the node for an SOS from its button
+  Timer? _positionTimer;
 
   // Getters
   bool get isScanning => _isScanning;
@@ -244,6 +248,12 @@ class BluetoothProvider extends ChangeNotifier {
               await syncInbox();
               await refreshKnownNodes();
 
+              // Keep the node's idea of where we are fresh (only if location
+              // permission was already given; SOS asks for it)
+              unawaited(sharePosition());
+              _positionTimer?.cancel();
+              _positionTimer = Timer.periodic(const Duration(minutes: 10), (_) => sharePosition());
+
               return true;
             }
           }
@@ -275,6 +285,8 @@ class BluetoothProvider extends ChangeNotifier {
   }
 
   void _clearConnection() {
+    _positionTimer?.cancel();
+    _positionTimer = null;
     _valueSubscription?.cancel();
     _valueSubscription = null;
     _connectionSubscription?.cancel();
@@ -391,7 +403,58 @@ class BluetoothProvider extends ChangeNotifier {
       case 'delivery':
         _onDeliveryNotification(json);
         break;
+      case 'sos':
+        // The node's button sent an SOS
+        _addOwnSos((json['id'] as num?)?.toInt() ?? 0, json['message']?.toString() ?? 'SOS',
+            at: receivedAt);
+        break;
     }
+  }
+
+  void _addOwnSos(int id, String text, {DateTime? at}) {
+    if (id != 0 && _messages.any((m) => m.isOutgoing && m.isEmergency && m.id == id)) return;
+    _messages.add(MeshMessage(
+      id: id,
+      from: _nodeStatus?.address ?? '',
+      to: 'svet',
+      text: text,
+      isPublic: true,
+      isOutgoing: true,
+      isEmergency: true,
+      timestamp: at ?? DateTime.now(),
+      status: MessageStatus.broadcast,
+    ));
+    _trimAndSaveMessages();
+    notifyListeners();
+  }
+
+  /// Sends the phone's position to the node. With [ask] the user is asked
+  /// for location permission if needed. Returns false if no position.
+  Future<bool> sharePosition({bool ask = false}) async {
+    if (!isConnected) return false;
+    final position = await LocationService.current(ask: ask);
+    if (position == null || !isConnected) return false;
+    final response = await sendCommand('position', {
+      'lat': double.parse(position.latitude.toStringAsFixed(6)),
+      'lon': double.parse(position.longitude.toStringAsFixed(6)),
+    });
+    return response?['success'] == true;
+  }
+
+  /// Sends an SOS to everyone through the node, with the phone's position.
+  /// [SosResult.withPosition] says whether a position could be included.
+  Future<SosResult> sendSos() async {
+    final hasPosition = await sharePosition(ask: true);
+    final response = await sendCommand('sos');
+    if (response?['success'] != true) {
+      return SosResult(ok: false, withPosition: hasPosition,
+          error: response?['error']?.toString() ?? _lastError);
+    }
+    final data = response!['data'];
+    final id = data is Map ? (data['id'] as num?)?.toInt() ?? 0 : 0;
+    final text = data is Map ? data['text']?.toString() ?? 'SOS' : 'SOS';
+    _addOwnSos(id, text);
+    return SosResult(ok: true, withPosition: hasPosition);
   }
 
   void _noteInboxSeq(Map<String, dynamic> json) {

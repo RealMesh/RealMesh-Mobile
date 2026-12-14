@@ -25,7 +25,7 @@ class AdminAnswer {
     const order = [
       'v', 'role', 'region', 'tx', 'power', 'encrypt', 'bat', 'mv', 'up', //
       'nf', 'rssi', 'airS', 'duty', 'rx', 'rxErr', 'busy', 'sent', 'sendErr', 'fwd', 'skip', 'again', 'dup', //
-      'nodes', 'queue', 'held', 'key', 'reboot',
+      'nodes', 'queue', 'held', 'key', 'reboot', 's', 'run', 'n', 'more', 'r', 'used',
     ];
     final keys = [...order.where(reply.containsKey), ...reply.keys.where((k) => !order.contains(k) && k != 'c' && k != 'ok' && k != 'err')];
     return [for (final k in keys) MapEntry(k, _format(k, reply[k]))];
@@ -43,7 +43,19 @@ class AdminAnswer {
       case 'rssi':
         return '$value dBm';
       case 'airS':
+      case 's':
         return '$value s';
+      case 'n':
+        // "heard": [name, SNR there, SNR here] per neighbour
+        if (value is! List || value.isEmpty) return '—';
+        return value.map((row) {
+          if (row is List && row.length >= 3) return '${row[0]} (${row[1]}/${row[2]} dB)';
+          return '$row';
+        }).join('\n');
+      case 'r':
+        // "routes": "pattern>via"
+        if (value is! List || value.isEmpty) return '—';
+        return value.map((e) => e.toString().replaceFirst('>', ' → ')).join('\n');
       case 'bat':
       case 'duty':
         return '$value%';

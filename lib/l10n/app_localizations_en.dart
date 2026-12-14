@@ -1101,4 +1101,148 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noisyHere =>
       'The background is loud here; something nearby may be interfering';
+
+  @override
+  String get probeTitle => 'Who hears me?';
+
+  @override
+  String get probeHint =>
+      'Neighbours one hop away answer with how well they hear this node. Takes up to about three minutes.';
+
+  @override
+  String get probeWaiting => 'Waiting for the answers…';
+
+  @override
+  String probeWaitingUntil(String time) {
+    return 'Waiting for the answers, done by $time';
+  }
+
+  @override
+  String get probeNone => 'Not asked yet.';
+
+  @override
+  String get probeNobody =>
+      'Nobody answered. The node may be out of reach of others, or the neighbours run older firmware.';
+
+  @override
+  String probeSummary(int count, int backbones) {
+    return '$count heard this node, $backbones of them backbone';
+  }
+
+  @override
+  String get probeAsk => 'Ask';
+
+  @override
+  String get probeAskAgain => 'Ask again';
+
+  @override
+  String probeHearsUs(int rssi, String snr) {
+    return 'Hears us: $rssi dBm, SNR $snr dB';
+  }
+
+  @override
+  String probeWeHear(int rssi, String snr) {
+    return 'We hear it: $rssi dBm, SNR $snr dB';
+  }
+
+  @override
+  String get probeLopsided =>
+      'One way is much weaker: check the antenna or transmit power';
+
+  @override
+  String get linkGood => 'good';
+
+  @override
+  String get linkFair => 'fair';
+
+  @override
+  String get linkWeak => 'weak';
+
+  @override
+  String get probeTooltip => 'Who hears me?';
+
+  @override
+  String nameTakenTitle(String address) {
+    return 'The name $address is taken';
+  }
+
+  @override
+  String get nameTakenBody =>
+      'Another node uses this name, so messages to it would go astray. Only SOS can be sent until you pick another name.';
+
+  @override
+  String nameTakenToldBy(String node) {
+    return 'Reported by $node';
+  }
+
+  @override
+  String nameTakenFreeIn(int hours) {
+    return 'If that node stays silent, the name frees up in about $hours h';
+  }
+
+  @override
+  String get nameTakenRename => 'Change name';
+
+  @override
+  String nameTakenNotification(String address) {
+    return 'Name $address is taken by another node';
+  }
+
+  @override
+  String get staticRoutes => 'Static routes';
+
+  @override
+  String get staticRoutesHint =>
+      'Where to send messages when the node knows no route yet, e.g. everything through a backbone node on a hill. Learned routes come first.';
+
+  @override
+  String get noStaticRoutes => 'No static routes.';
+
+  @override
+  String routeVia(String node) {
+    return 'via $node';
+  }
+
+  @override
+  String get routeEverything => 'Everything else';
+
+  @override
+  String routeSubdomain(String sub) {
+    return 'Everyone in @$sub';
+  }
+
+  @override
+  String get removeRoute => 'Remove route';
+
+  @override
+  String get addRoute => 'Add route';
+
+  @override
+  String staticRoutedCount(int count) {
+    return '$count messages sent this way since the node started';
+  }
+
+  @override
+  String get routePatternLabel => 'For';
+
+  @override
+  String get routePatternHelp => '* (everything), @subdomain or name@subdomain';
+
+  @override
+  String get routeViaLabel => 'Through neighbour';
+
+  @override
+  String get statsStaticRouted => 'Sent by static route';
+
+  @override
+  String get statsNameConflicts => 'Told their name is taken';
+
+  @override
+  String get remoteProbe => 'Who hears it?';
+
+  @override
+  String get remoteHeard => 'Answers';
+
+  @override
+  String get remoteRoutes => 'Routes';
 }

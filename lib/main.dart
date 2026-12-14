@@ -30,6 +30,7 @@ class RealMeshApp extends StatelessWidget {
           final provider = BluetoothProvider();
           provider.onNewMessage = NotificationService.instance.onMessage;
           provider.onKeyEvent = NotificationService.instance.onKeyEvent;
+          provider.onNameTaken = NotificationService.instance.onNameTaken;
           return provider;
         }),
       ],

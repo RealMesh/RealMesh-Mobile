@@ -8,6 +8,7 @@ import 'remote_admin_screen.dart';
 import '../providers/bluetooth_provider.dart';
 import 'range_test_screen.dart';
 import 'map_screen.dart';
+import '../widgets/probe_results_view.dart';
 
 /// Nodes the connected node knows, grouped by distance, with a traceroute
 /// for each one.
@@ -69,6 +70,12 @@ class _NetworkScreenState extends State<NetworkScreen> {
         actions: [
           if (provider.isConnected)
             IconButton(
+              icon: const Icon(Icons.wifi_tethering),
+              tooltip: l10n.probeTooltip,
+              onPressed: () => _showProbe(context),
+            ),
+          if (provider.isConnected)
+            IconButton(
               icon: const Icon(Icons.map_outlined),
               tooltip: l10n.mapOpen,
               onPressed: () => Navigator.of(context).push(
@@ -86,6 +93,33 @@ class _NetworkScreenState extends State<NetworkScreen> {
         ],
       ),
       body: body,
+    );
+  }
+
+  void _showProbe(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Consumer<BluetoothProvider>(
+            builder: (_, provider, __) => ProbeResultsView(
+              result: provider.lastProbe,
+              running: provider.probeRunning,
+              until: provider.probeUntil,
+              onAsk: provider.isConnected
+                  ? () async {
+                      final messenger = ScaffoldMessenger.of(context);
+                      final error = await provider.startProbe();
+                      if (error != null) messenger.showSnackBar(SnackBar(content: Text(error)));
+                    }
+                  : null,
+            ),
+          ),
+        ),
+      ),
     );
   }
 

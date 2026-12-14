@@ -40,6 +40,12 @@ class NodeStatus {
   /// Messages waiting in the node's radio queue.
   final int? txQueue;
 
+  /// Another node holds this node's name (firmware 0.7.0); null when not.
+  final NameTaken? nameTaken;
+
+  /// A "who hears me?" question is running.
+  final bool probeRunning;
+
   const NodeStatus({
     required this.address,
     required this.state,
@@ -62,6 +68,8 @@ class NodeStatus {
     this.protocolVersion,
     this.maxPublicLength,
     this.txQueue,
+    this.nameTaken,
+    this.probeRunning = false,
   });
 
   factory NodeStatus.fromJson(Map<String, dynamic> json) {
@@ -98,6 +106,8 @@ class NodeStatus {
       protocolVersion: i(['protocol']),
       maxPublicLength: i(['maxPublicLength']),
       txQueue: i(['txQueue']),
+      nameTaken: json['nameTaken'] is Map ? NameTaken.fromJson(Map<String, dynamic>.from(json['nameTaken'] as Map)) : null,
+      probeRunning: json['probeRunning'] == true,
     );
   }
 
@@ -152,5 +162,34 @@ class NodeStatus {
   @override
   String toString() {
     return 'NodeStatus{address: $address, state: $state, uptime: $uptime, stationary: $stationary}';
+  }
+}
+
+/// Why the node's name can't be used: another node holds it.
+class NameTaken {
+  /// The other node's UUID.
+  final String holder;
+
+  /// When the holder was last heard, in minutes.
+  final int heardMinutesAgo;
+
+  /// Who told us (the holder itself or a backbone node).
+  final String toldBy;
+
+  const NameTaken({required this.holder, required this.heardMinutesAgo, required this.toldBy});
+
+  factory NameTaken.fromJson(Map<String, dynamic> json) => NameTaken(
+        holder: json['holder']?.toString() ?? '',
+        heardMinutesAgo: (json['heardMinutesAgo'] as num?)?.toInt() ?? 0,
+        toldBy: json['toldBy']?.toString() ?? '',
+      );
+
+  /// The holder keeps the name until it is silent this long (72 h).
+  static const holdMinutes = 72 * 60;
+
+  /// Roughly when the name frees up if the holder stays silent, in hours.
+  int get freeInHours {
+    final left = holdMinutes - heardMinutesAgo;
+    return left <= 0 ? 0 : (left + 59) ~/ 60;
   }
 }

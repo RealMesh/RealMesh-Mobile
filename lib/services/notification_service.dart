@@ -33,6 +33,10 @@ class NotificationText {
     if (event != 'changed') return null;
     return NotificationText(peer, l10n.keyChangedWarning, urgent: true);
   }
+
+  /// Another node holds the connected node's name.
+  static NotificationText forNameTaken(String address, AppLocalizations l10n) =>
+      NotificationText('RealMesh', l10n.nameTakenNotification(address), urgent: true);
 }
 
 /// Shows phone notifications for messages that arrive while the app is not
@@ -114,6 +118,8 @@ class NotificationService with WidgetsBindingObserver {
     final text = NotificationText.forKeyEvent(peer, event, lookupAppLocalizations(locale()));
     if (text != null) _show(text);
   }
+
+  void onNameTaken(String address) => _show(NotificationText.forNameTaken(address, lookupAppLocalizations(locale())));
 
   void _show(NotificationText text) {
     // On screen the app shows it already; an SOS always gets through

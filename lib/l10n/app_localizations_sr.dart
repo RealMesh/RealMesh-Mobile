@@ -1102,4 +1102,148 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get noisyHere =>
       'Позадина је овде гласна; можда нешто у близини омета';
+
+  @override
+  String get probeTitle => 'Ко ме чује?';
+
+  @override
+  String get probeHint =>
+      'Суседи на један скок одговарају колико добро чују овај чвор. Траје до око три минута.';
+
+  @override
+  String get probeWaiting => 'Чекам одговоре…';
+
+  @override
+  String probeWaitingUntil(String time) {
+    return 'Чекам одговоре, готово до $time';
+  }
+
+  @override
+  String get probeNone => 'Још није питано.';
+
+  @override
+  String get probeNobody =>
+      'Нико није одговорио. Чвор можда не досеже друге, или суседи имају старији фирмвер.';
+
+  @override
+  String probeSummary(int count, int backbones) {
+    return 'Чује га $count, од тога магистралних $backbones';
+  }
+
+  @override
+  String get probeAsk => 'Питај';
+
+  @override
+  String get probeAskAgain => 'Питај поново';
+
+  @override
+  String probeHearsUs(int rssi, String snr) {
+    return 'Чује нас: $rssi dBm, SNR $snr dB';
+  }
+
+  @override
+  String probeWeHear(int rssi, String snr) {
+    return 'Ми чујемо њега: $rssi dBm, SNR $snr dB';
+  }
+
+  @override
+  String get probeLopsided =>
+      'Један смер је много слабији: провери антену или снагу слања';
+
+  @override
+  String get linkGood => 'добро';
+
+  @override
+  String get linkFair => 'средње';
+
+  @override
+  String get linkWeak => 'слабо';
+
+  @override
+  String get probeTooltip => 'Ко ме чује?';
+
+  @override
+  String nameTakenTitle(String address) {
+    return 'Име $address је заузето';
+  }
+
+  @override
+  String get nameTakenBody =>
+      'Други чвор користи ово име, па би поруке залутале. Док не изабереш друго име може да се шаље само СОС.';
+
+  @override
+  String nameTakenToldBy(String node) {
+    return 'Јавио $node';
+  }
+
+  @override
+  String nameTakenFreeIn(int hours) {
+    return 'Ако тај чвор ћути, име се ослобађа за око $hours h';
+  }
+
+  @override
+  String get nameTakenRename => 'Промени име';
+
+  @override
+  String nameTakenNotification(String address) {
+    return 'Име $address користи други чвор';
+  }
+
+  @override
+  String get staticRoutes => 'Статичке руте';
+
+  @override
+  String get staticRoutesHint =>
+      'Куда да шаље поруке кад чвор још не зна руту, нпр. све преко магистралног чвора на брду. Научене руте имају предност.';
+
+  @override
+  String get noStaticRoutes => 'Нема статичких рута.';
+
+  @override
+  String routeVia(String node) {
+    return 'преко $node';
+  }
+
+  @override
+  String get routeEverything => 'Све остало';
+
+  @override
+  String routeSubdomain(String sub) {
+    return 'Сви у @$sub';
+  }
+
+  @override
+  String get removeRoute => 'Уклони руту';
+
+  @override
+  String get addRoute => 'Додај руту';
+
+  @override
+  String staticRoutedCount(int count) {
+    return '$count порука послато овим путем од покретања';
+  }
+
+  @override
+  String get routePatternLabel => 'За';
+
+  @override
+  String get routePatternHelp => '* (све), @подмрежа или име@подмрежа';
+
+  @override
+  String get routeViaLabel => 'Преко суседа';
+
+  @override
+  String get statsStaticRouted => 'Послато статичком рутом';
+
+  @override
+  String get statsNameConflicts => 'Обавештено да им је име заузето';
+
+  @override
+  String get remoteProbe => 'Ко га чује?';
+
+  @override
+  String get remoteHeard => 'Одговори';
+
+  @override
+  String get remoteRoutes => 'Руте';
 }

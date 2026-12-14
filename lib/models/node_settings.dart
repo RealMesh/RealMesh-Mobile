@@ -87,12 +87,12 @@ class NodeSettings {
       txPowerMax: i('txPowerMax', 22),
       radioProfile: json['radioProfile']?.toString() ?? 'long',
       activeRadioProfile: json['activeRadioProfile']?.toString() ?? 'long',
-      profiles: (json['profiles'] as List<dynamic>? ?? const ['long', 'medium', 'fast'])
+      profiles: (json['profiles'] is List ? json['profiles'] as List : const ['long', 'medium', 'fast'])
           .map((e) => e.toString())
           .toList(),
       region: json['region']?.toString() ?? '',
       activeRegion: json['activeRegion']?.toString() ?? json['region']?.toString() ?? '',
-      regions: (json['regions'] as List<dynamic>? ?? const []).map((e) => e.toString()).toList(),
+      regions: (json['regions'] is List ? json['regions'] as List : const []).map((e) => e.toString()).toList(),
       regionMaxTxPower: i('regionMaxTxPower', 22),
       dutyPercent: i('dutyPercent', 0),
       blePin: i('blePin', 0),

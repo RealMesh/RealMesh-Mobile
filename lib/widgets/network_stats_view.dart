@@ -25,6 +25,8 @@ class NetworkStatsView extends StatelessWidget {
       MapEntry(l10n.adminDuplicates, '${stats.duplicates}'),
       MapEntry(l10n.adminRxErrors, '${stats.receiveErrors}'),
       MapEntry(l10n.adminBusy, '${stats.channelBusy}'),
+      if (stats.staticRouted > 0) MapEntry(l10n.statsStaticRouted, '${stats.staticRouted}'),
+      if (stats.nameConflicts > 0) MapEntry(l10n.statsNameConflicts, '${stats.nameConflicts}'),
     ];
     return Column(
       mainAxisSize: MainAxisSize.min,

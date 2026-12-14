@@ -178,6 +178,21 @@ class _RemoteAdminScreenState extends State<RemoteAdminScreen> {
                 label: Text(l10n.remoteAir),
               ),
               OutlinedButton.icon(
+                onPressed: canSend ? () => _run('probe') : null,
+                icon: const Icon(Icons.wifi_tethering),
+                label: Text(l10n.remoteProbe),
+              ),
+              OutlinedButton.icon(
+                onPressed: canSend ? () => _run('heard') : null,
+                icon: const Icon(Icons.list_alt),
+                label: Text(l10n.remoteHeard),
+              ),
+              OutlinedButton.icon(
+                onPressed: canSend ? () => _run('routes') : null,
+                icon: const Icon(Icons.alt_route),
+                label: Text(l10n.remoteRoutes),
+              ),
+              OutlinedButton.icon(
                 onPressed: canSend ? () => _run('get') : null,
                 icon: const Icon(Icons.tune),
                 label: Text(l10n.remoteSettings),

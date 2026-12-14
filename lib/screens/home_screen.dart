@@ -4,7 +4,9 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../models/node_status.dart';
 import '../providers/bluetooth_provider.dart';
+import '../widgets/name_taken_card.dart';
 import 'messages_screen.dart';
+import 'node_settings_screen.dart';
 import 'network_screen.dart';
 import 'settings_screen.dart';
 
@@ -322,6 +324,17 @@ class _NodeHomeScreenState extends State<NodeHomeScreen> {
           ),
 
           const SizedBox(height: 16),
+
+          if (status?.nameTaken != null) ...[
+            NameTakenCard(
+              address: status!.address,
+              info: status.nameTaken!,
+              onRename: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const NodeSettingsScreen()),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
 
           if (status?.batteryLow == true) ...[
             _buildBatteryWarning(context, status!),

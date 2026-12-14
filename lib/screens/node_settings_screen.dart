@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../models/node_settings.dart';
 import '../providers/bluetooth_provider.dart';
 import '../widgets/blocked_nodes_card.dart';
+import '../widgets/static_routes_card.dart';
 import '../services/firmware_image.dart';
 import 'map_screen.dart';
 import 'mqtt_screen.dart';
@@ -50,6 +51,7 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
     final settings = await provider.getNodeSettings();
     await provider.refreshAdmins();
     await provider.refreshBlocked();
+    await provider.refreshStaticRoutes();
     if (!mounted) return;
     setState(() {
       _settings = settings;
@@ -322,6 +324,20 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
     final result = await provider.addAdmin(address);
     if (result == null && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(provider.lastError)));
+    }
+  }
+
+  Future<void> _addRoute(BluetoothProvider provider) async {
+    final neighbours = provider.knownNodes.where((n) => n.isNeighbour).map((n) => n.address).toList();
+    final route = await askStaticRoute(context, neighbours: neighbours);
+    if (route == null) return;
+    await _routeResult(provider.setStaticRoute(route.$1, route.$2));
+  }
+
+  Future<void> _routeResult(Future<String?> action) async {
+    final error = await action;
+    if (error != null && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
     }
   }
 
@@ -614,6 +630,12 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
               hidden: context.watch<BluetoothProvider>().blockedHidden,
               onUnblock: (a) => context.read<BluetoothProvider>().unblockNode(a),
               onAdd: () => _addBlocked(l10n, context.read<BluetoothProvider>()),
+            ),
+            StaticRoutesCard(
+              routes: context.watch<BluetoothProvider>().staticRoutes,
+              used: context.watch<BluetoothProvider>().staticRouted,
+              onRemove: (p) => _routeResult(context.read<BluetoothProvider>().removeStaticRoute(p)),
+              onAdd: () => _addRoute(context.read<BluetoothProvider>()),
             ),
             Card(
               child: ListTile(

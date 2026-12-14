@@ -2113,6 +2113,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The background is loud here; something nearby may be interfering'**
   String get noisyHere;
+
+  /// Probe sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Who hears me?'**
+  String get probeTitle;
+
+  /// Probe explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbours one hop away answer with how well they hear this node. Takes up to about three minutes.'**
+  String get probeHint;
+
+  /// Probe running
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the answers…'**
+  String get probeWaiting;
+
+  /// Probe running with end time
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the answers, done by {time}'**
+  String probeWaitingUntil(String time);
+
+  /// No probe yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not asked yet.'**
+  String get probeNone;
+
+  /// Probe without answers
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody answered. The node may be out of reach of others, or the neighbours run older firmware.'**
+  String get probeNobody;
+
+  /// Probe summary
+  ///
+  /// In en, this message translates to:
+  /// **'{count} heard this node, {backbones} of them backbone'**
+  String probeSummary(int count, int backbones);
+
+  /// Start probe
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get probeAsk;
+
+  /// Restart probe
+  ///
+  /// In en, this message translates to:
+  /// **'Ask again'**
+  String get probeAskAgain;
+
+  /// Signal the neighbour got
+  ///
+  /// In en, this message translates to:
+  /// **'Hears us: {rssi} dBm, SNR {snr} dB'**
+  String probeHearsUs(int rssi, String snr);
+
+  /// Signal we got
+  ///
+  /// In en, this message translates to:
+  /// **'We hear it: {rssi} dBm, SNR {snr} dB'**
+  String probeWeHear(int rssi, String snr);
+
+  /// Asymmetric link
+  ///
+  /// In en, this message translates to:
+  /// **'One way is much weaker: check the antenna or transmit power'**
+  String get probeLopsided;
+
+  /// Link quality
+  ///
+  /// In en, this message translates to:
+  /// **'good'**
+  String get linkGood;
+
+  /// Link quality
+  ///
+  /// In en, this message translates to:
+  /// **'fair'**
+  String get linkFair;
+
+  /// Link quality
+  ///
+  /// In en, this message translates to:
+  /// **'weak'**
+  String get linkWeak;
+
+  /// Network screen button
+  ///
+  /// In en, this message translates to:
+  /// **'Who hears me?'**
+  String get probeTooltip;
+
+  /// Name taken card title
+  ///
+  /// In en, this message translates to:
+  /// **'The name {address} is taken'**
+  String nameTakenTitle(String address);
+
+  /// Name taken explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Another node uses this name, so messages to it would go astray. Only SOS can be sent until you pick another name.'**
+  String get nameTakenBody;
+
+  /// Who reported the conflict
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by {node}'**
+  String nameTakenToldBy(String node);
+
+  /// When the name frees up
+  ///
+  /// In en, this message translates to:
+  /// **'If that node stays silent, the name frees up in about {hours} h'**
+  String nameTakenFreeIn(int hours);
+
+  /// Rename button
+  ///
+  /// In en, this message translates to:
+  /// **'Change name'**
+  String get nameTakenRename;
+
+  /// Notification text
+  ///
+  /// In en, this message translates to:
+  /// **'Name {address} is taken by another node'**
+  String nameTakenNotification(String address);
+
+  /// Card title
+  ///
+  /// In en, this message translates to:
+  /// **'Static routes'**
+  String get staticRoutes;
+
+  /// Card hint
+  ///
+  /// In en, this message translates to:
+  /// **'Where to send messages when the node knows no route yet, e.g. everything through a backbone node on a hill. Learned routes come first.'**
+  String get staticRoutesHint;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No static routes.'**
+  String get noStaticRoutes;
+
+  /// Route via
+  ///
+  /// In en, this message translates to:
+  /// **'via {node}'**
+  String routeVia(String node);
+
+  /// Pattern *
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else'**
+  String get routeEverything;
+
+  /// Pattern @sub
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in @{sub}'**
+  String routeSubdomain(String sub);
+
+  /// Tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Remove route'**
+  String get removeRoute;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Add route'**
+  String get addRoute;
+
+  /// Usage count
+  ///
+  /// In en, this message translates to:
+  /// **'{count} messages sent this way since the node started'**
+  String staticRoutedCount(int count);
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get routePatternLabel;
+
+  /// Field help
+  ///
+  /// In en, this message translates to:
+  /// **'* (everything), @subdomain or name@subdomain'**
+  String get routePatternHelp;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'Through neighbour'**
+  String get routeViaLabel;
+
+  /// Stats row
+  ///
+  /// In en, this message translates to:
+  /// **'Sent by static route'**
+  String get statsStaticRouted;
+
+  /// Stats row
+  ///
+  /// In en, this message translates to:
+  /// **'Told their name is taken'**
+  String get statsNameConflicts;
+
+  /// Remote admin button
+  ///
+  /// In en, this message translates to:
+  /// **'Who hears it?'**
+  String get remoteProbe;
+
+  /// Remote admin button
+  ///
+  /// In en, this message translates to:
+  /// **'Answers'**
+  String get remoteHeard;
+
+  /// Remote admin button
+  ///
+  /// In en, this message translates to:
+  /// **'Routes'**
+  String get remoteRoutes;
 }
 
 class _AppLocalizationsDelegate

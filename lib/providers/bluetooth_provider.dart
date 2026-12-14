@@ -20,6 +20,8 @@ import '../models/mqtt_settings.dart';
 import '../models/node_settings.dart';
 import '../models/network_stats.dart';
 import '../models/node_status.dart';
+import '../models/probe_result.dart';
+import '../models/static_route.dart';
 import '../services/firmware_image.dart';
 import '../services/frame_assembler.dart';
 import '../services/location_service.dart';
@@ -559,6 +561,16 @@ class BluetoothProvider extends ChangeNotifier {
         break;
       case 'key':
         _onKeyEvent(json);
+        break;
+      case 'probe':
+        _lastProbe = ProbeResult.fromJson(json, at: receivedAt);
+        _probeUntil = null;
+        notifyListeners();
+        break;
+      case 'nameTaken':
+        // Another node holds our name: the status carries the details
+        if (receivedAt == null) unawaited(getNodeStatus());
+        onNameTaken?.call(json['address']?.toString() ?? '');
         break;
       case 'sos':
         // The node's button sent an SOS
@@ -1174,6 +1186,62 @@ class BluetoothProvider extends ChangeNotifier {
     final response = await sendCommand('stats');
     final data = response?['data'];
     return data is Map<String, dynamic> ? NetworkStats.fromJson(data) : null;
+  }
+
+  // "Who hears me?"
+  ProbeResult? _lastProbe;
+  DateTime? _probeUntil;
+
+  /// The last answers to "who hears me?", null before the first.
+  ProbeResult? get lastProbe => _lastProbe;
+
+  /// When the running question ends at the latest; null when none runs.
+  DateTime? get probeUntil => _probeUntil;
+  bool get probeRunning => _probeUntil != null && DateTime.now().isBefore(_probeUntil!);
+
+  /// Called when the node learns its name is taken; the notification
+  /// service listens here.
+  void Function(String address)? onNameTaken;
+
+  /// Asks the neighbours how well they hear the node. The answers arrive as
+  /// a "probe" event within the returned time. Returns the node's error.
+  Future<String?> startProbe() async {
+    final response = await sendCommand('probe');
+    if (response == null || response['success'] != true) {
+      return response?['error']?.toString() ?? _lastError;
+    }
+    final data = response['data'];
+    final seconds = data is Map ? ((data['seconds'] as num?)?.toInt() ?? 180) : 180;
+    _probeUntil = DateTime.now().add(Duration(seconds: seconds + 5));
+    notifyListeners();
+    return null;
+  }
+
+  // Static routes on the node
+  List<StaticRoute> _staticRoutes = [];
+  int _staticRouted = 0;
+  List<StaticRoute> get staticRoutes => List.unmodifiable(_staticRoutes);
+
+  /// Messages the node sent along a static route since it started.
+  int get staticRouted => _staticRouted;
+
+  Future<String?> refreshStaticRoutes() => _routesCommand('routes', const {});
+  Future<String?> setStaticRoute(String pattern, String via) =>
+      _routesCommand('setRoute', {'pattern': StaticRoute.clean(pattern), 'via': StaticRoute.clean(via)});
+  Future<String?> removeStaticRoute(String pattern) => _routesCommand('removeRoute', {'pattern': pattern});
+
+  Future<String?> _routesCommand(String command, Map<String, dynamic> params) async {
+    final response = await sendCommand(command, params);
+    if (response == null || response['success'] != true) {
+      final error = response?['error']?.toString() ?? _lastError;
+      notifyListeners();
+      return error;
+    }
+    final data = response['data'];
+    _staticRoutes = StaticRoute.listFromJson(data);
+    _staticRouted = data is Map ? ((data['used'] as num?)?.toInt() ?? 0) : 0;
+    notifyListeners();
+    return null;
   }
 
   // Nodes whose messages the connected node hides

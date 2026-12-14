@@ -40,7 +40,7 @@ class TraceResult {
   }
 
   factory TraceResult.fromJson(Map<String, dynamic> json) {
-    List<TraceHop> hops(String key) => (json[key] as List<dynamic>? ?? const [])
+    List<TraceHop> hops(String key) => (json[key] is List ? json[key] as List : const [])
         .whereType<Map>()
         .map((e) => TraceHop.fromJson(Map<String, dynamic>.from(e)))
         .toList();

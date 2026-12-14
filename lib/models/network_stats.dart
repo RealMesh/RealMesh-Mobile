@@ -15,6 +15,8 @@ class NetworkStats {
   final int? noiseFloor; // dBm, null until the node has measured it
   final int receiveErrors;
   final int channelBusy;
+  final int staticRouted; // messages sent along a static route
+  final int nameConflicts; // nodes told their name is taken
 
   const NetworkStats({
     this.sent = 0,
@@ -32,6 +34,8 @@ class NetworkStats {
     this.noiseFloor,
     this.receiveErrors = 0,
     this.channelBusy = 0,
+    this.staticRouted = 0,
+    this.nameConflicts = 0,
   });
 
   factory NetworkStats.fromJson(Map<String, dynamic> json) {
@@ -54,6 +58,8 @@ class NetworkStats {
       noiseFloor: (json['noiseFloor'] as num?)?.toInt(),
       receiveErrors: n('receiveErrors'),
       channelBusy: n('channelBusy'),
+      staticRouted: n('staticRouted'),
+      nameConflicts: n('nameConflicts'),
     );
   }
 

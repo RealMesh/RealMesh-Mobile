@@ -1406,5 +1406,225 @@
     "noisyHere": "The background is loud here; something nearby may be interfering",
     "@noisyHere": {
         "description": "Warning when the noise floor is high"
+    },
+    "probeTitle": "Who hears me?",
+    "@probeTitle": {
+        "description": "Probe sheet title"
+    },
+    "probeHint": "Neighbours one hop away answer with how well they hear this node. Takes up to about three minutes.",
+    "@probeHint": {
+        "description": "Probe explanation"
+    },
+    "probeWaiting": "Waiting for the answers…",
+    "@probeWaiting": {
+        "description": "Probe running"
+    },
+    "probeWaitingUntil": "Waiting for the answers, done by {time}",
+    "@probeWaitingUntil": {
+        "description": "Probe running with end time",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "probeNone": "Not asked yet.",
+    "@probeNone": {
+        "description": "No probe yet"
+    },
+    "probeNobody": "Nobody answered. The node may be out of reach of others, or the neighbours run older firmware.",
+    "@probeNobody": {
+        "description": "Probe without answers"
+    },
+    "probeSummary": "{count} heard this node, {backbones} of them backbone",
+    "@probeSummary": {
+        "description": "Probe summary",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "backbones": {
+                "type": "int"
+            }
+        }
+    },
+    "probeAsk": "Ask",
+    "@probeAsk": {
+        "description": "Start probe"
+    },
+    "probeAskAgain": "Ask again",
+    "@probeAskAgain": {
+        "description": "Restart probe"
+    },
+    "probeHearsUs": "Hears us: {rssi} dBm, SNR {snr} dB",
+    "@probeHearsUs": {
+        "description": "Signal the neighbour got",
+        "placeholders": {
+            "rssi": {
+                "type": "int"
+            },
+            "snr": {
+                "type": "String"
+            }
+        }
+    },
+    "probeWeHear": "We hear it: {rssi} dBm, SNR {snr} dB",
+    "@probeWeHear": {
+        "description": "Signal we got",
+        "placeholders": {
+            "rssi": {
+                "type": "int"
+            },
+            "snr": {
+                "type": "String"
+            }
+        }
+    },
+    "probeLopsided": "One way is much weaker: check the antenna or transmit power",
+    "@probeLopsided": {
+        "description": "Asymmetric link"
+    },
+    "linkGood": "good",
+    "@linkGood": {
+        "description": "Link quality"
+    },
+    "linkFair": "fair",
+    "@linkFair": {
+        "description": "Link quality"
+    },
+    "linkWeak": "weak",
+    "@linkWeak": {
+        "description": "Link quality"
+    },
+    "probeTooltip": "Who hears me?",
+    "@probeTooltip": {
+        "description": "Network screen button"
+    },
+    "nameTakenTitle": "The name {address} is taken",
+    "@nameTakenTitle": {
+        "description": "Name taken card title",
+        "placeholders": {
+            "address": {
+                "type": "String"
+            }
+        }
+    },
+    "nameTakenBody": "Another node uses this name, so messages to it would go astray. Only SOS can be sent until you pick another name.",
+    "@nameTakenBody": {
+        "description": "Name taken explanation"
+    },
+    "nameTakenToldBy": "Reported by {node}",
+    "@nameTakenToldBy": {
+        "description": "Who reported the conflict",
+        "placeholders": {
+            "node": {
+                "type": "String"
+            }
+        }
+    },
+    "nameTakenFreeIn": "If that node stays silent, the name frees up in about {hours} h",
+    "@nameTakenFreeIn": {
+        "description": "When the name frees up",
+        "placeholders": {
+            "hours": {
+                "type": "int"
+            }
+        }
+    },
+    "nameTakenRename": "Change name",
+    "@nameTakenRename": {
+        "description": "Rename button"
+    },
+    "nameTakenNotification": "Name {address} is taken by another node",
+    "@nameTakenNotification": {
+        "description": "Notification text",
+        "placeholders": {
+            "address": {
+                "type": "String"
+            }
+        }
+    },
+    "staticRoutes": "Static routes",
+    "@staticRoutes": {
+        "description": "Card title"
+    },
+    "staticRoutesHint": "Where to send messages when the node knows no route yet, e.g. everything through a backbone node on a hill. Learned routes come first.",
+    "@staticRoutesHint": {
+        "description": "Card hint"
+    },
+    "noStaticRoutes": "No static routes.",
+    "@noStaticRoutes": {
+        "description": "Empty list"
+    },
+    "routeVia": "via {node}",
+    "@routeVia": {
+        "description": "Route via",
+        "placeholders": {
+            "node": {
+                "type": "String"
+            }
+        }
+    },
+    "routeEverything": "Everything else",
+    "@routeEverything": {
+        "description": "Pattern *"
+    },
+    "routeSubdomain": "Everyone in @{sub}",
+    "@routeSubdomain": {
+        "description": "Pattern @sub",
+        "placeholders": {
+            "sub": {
+                "type": "String"
+            }
+        }
+    },
+    "removeRoute": "Remove route",
+    "@removeRoute": {
+        "description": "Tooltip"
+    },
+    "addRoute": "Add route",
+    "@addRoute": {
+        "description": "Button"
+    },
+    "staticRoutedCount": "{count} messages sent this way since the node started",
+    "@staticRoutedCount": {
+        "description": "Usage count",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "routePatternLabel": "For",
+    "@routePatternLabel": {
+        "description": "Field label"
+    },
+    "routePatternHelp": "* (everything), @subdomain or name@subdomain",
+    "@routePatternHelp": {
+        "description": "Field help"
+    },
+    "routeViaLabel": "Through neighbour",
+    "@routeViaLabel": {
+        "description": "Field label"
+    },
+    "statsStaticRouted": "Sent by static route",
+    "@statsStaticRouted": {
+        "description": "Stats row"
+    },
+    "statsNameConflicts": "Told their name is taken",
+    "@statsNameConflicts": {
+        "description": "Stats row"
+    },
+    "remoteProbe": "Who hears it?",
+    "@remoteProbe": {
+        "description": "Remote admin button"
+    },
+    "remoteHeard": "Answers",
+    "@remoteHeard": {
+        "description": "Remote admin button"
+    },
+    "remoteRoutes": "Routes",
+    "@remoteRoutes": {
+        "description": "Remote admin button"
     }
 }

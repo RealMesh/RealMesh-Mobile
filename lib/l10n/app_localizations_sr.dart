@@ -691,4 +691,10 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get powerSaveBackbone =>
       'Магистрални чвор увек ради пуном снагом. Ово важи кад је клијентски чвор.';
+
+  @override
+  String get messageRelayed => 'Прослеђено';
+
+  @override
+  String get resendMessage => 'Пошаљи поново';
 }

@@ -690,4 +690,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get powerSaveBackbone =>
       'A backbone node always runs at full power. This applies when it is a client node.';
+
+  @override
+  String get messageRelayed => 'Relayed';
+
+  @override
+  String get resendMessage => 'Send again';
 }

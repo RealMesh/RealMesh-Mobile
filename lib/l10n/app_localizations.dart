@@ -1381,6 +1381,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A backbone node always runs at full power. This applies when it is a client node.'**
   String get powerSaveBackbone;
+
+  /// A neighbouring node passed the message on
+  ///
+  /// In en, this message translates to:
+  /// **'Relayed'**
+  String get messageRelayed;
+
+  /// Button on a failed message
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get resendMessage;
 }
 
 class _AppLocalizationsDelegate

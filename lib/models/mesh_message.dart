@@ -4,6 +4,9 @@ enum MessageStatus {
   /// Accepted by the node and waiting in its radio queue.
   queued,
 
+  /// A neighbouring node was heard passing it on toward the destination.
+  relayed,
+
   /// The destination acknowledged it (direct messages only).
   delivered,
 
@@ -102,7 +105,9 @@ class MeshMessage {
     );
     // A message still queued when the app closed has an unknown outcome;
     // the node may have reported it while the app was away.
-    if (status == MessageStatus.queued) status = MessageStatus.failed;
+    if (status == MessageStatus.queued || status == MessageStatus.relayed) {
+      status = MessageStatus.failed;
+    }
     return MeshMessage(
       id: _asInt(json['id']) ?? 0,
       from: json['from']?.toString() ?? '?',
@@ -119,6 +124,23 @@ class MeshMessage {
       snr: (json['snr'] as num?)?.toDouble(),
     );
   }
+
+  /// The status after a "delivery" notification from the node, whose
+  /// status is "relayed", "delivered" or "failed". "Relayed" is only an
+  /// in-between step and never replaces a final answer.
+  static MessageStatus afterDeliveryReport(MessageStatus current, String? report) {
+    switch (report) {
+      case 'relayed':
+        return current == MessageStatus.queued ? MessageStatus.relayed : current;
+      case 'delivered':
+        return MessageStatus.delivered;
+      default:
+        return MessageStatus.failed;
+    }
+  }
+
+  /// A direct message of this phone's that can be sent again.
+  bool get canRetry => isOutgoing && !isPublic && status == MessageStatus.failed;
 
   static int? _asInt(dynamic v) => v is num ? v.toInt() : int.tryParse('${v ?? ''}');
 }

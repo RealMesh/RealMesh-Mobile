@@ -860,5 +860,13 @@
     "powerSaveBackbone": "A backbone node always runs at full power. This applies when it is a client node.",
     "@powerSaveBackbone": {
         "description": "Hint for backbone nodes"
+    },
+    "messageRelayed": "Relayed",
+    "@messageRelayed": {
+        "description": "A neighbouring node passed the message on"
+    },
+    "resendMessage": "Send again",
+    "@resendMessage": {
+        "description": "Button on a failed message"
     }
 }

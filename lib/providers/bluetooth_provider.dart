@@ -708,11 +708,13 @@ class BluetoothProvider extends ChangeNotifier {
   void _onDeliveryNotification(Map<String, dynamic> json) {
     final id = (json['id'] as num?)?.toInt();
     if (id == null) return;
-    final delivered = json['status'] == 'delivered';
+    final report = json['status']?.toString();
 
     for (final m in _messages.reversed) {
       if (m.isOutgoing && m.id == id) {
-        m.status = delivered ? MessageStatus.delivered : MessageStatus.failed;
+        final next = MeshMessage.afterDeliveryReport(m.status, report);
+        if (next == m.status) return;
+        m.status = next;
         _saveMessages();
         notifyListeners();
         return;
@@ -795,6 +797,18 @@ class BluetoothProvider extends ChangeNotifier {
   }
 
   Future<List<KnownNode>?> getKnownNodes() => refreshKnownNodes();
+
+  /// Sends a failed direct message again. The new copy takes the old one's
+  /// place at the end of the conversation.
+  Future<SendResult> retryMessage(MeshMessage failed) async {
+    final result = await sendMessage(failed.to, failed.text);
+    if (result.ok) {
+      _messages.remove(failed);
+      _saveMessages();
+      notifyListeners();
+    }
+    return result;
+  }
 
   /// Sends a message to an address, or to the public channel with "svet".
   ///

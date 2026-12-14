@@ -369,6 +369,29 @@ class MessageBubble extends StatelessWidget {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      if (message.canRetry) ...[
+                        InkWell(
+                          onTap: () => _retry(context),
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.refresh, size: 13, color: metaColor),
+                                const SizedBox(width: 2),
+                                Text(
+                                  l10n.resendMessage,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: textColor,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                       if (message.isEncrypted) ...[
                         Icon(Icons.lock, size: 11, color: metaColor, semanticLabel: l10n.encrypted),
                         const SizedBox(width: 3),
@@ -392,12 +415,24 @@ class MessageBubble extends StatelessWidget {
     );
   }
 
+  Future<void> _retry(BuildContext context) async {
+    final provider = Provider.of<BluetoothProvider>(context, listen: false);
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final result = await provider.retryMessage(message);
+    if (!result.ok) {
+      messenger.showSnackBar(SnackBar(content: Text('${l10n.messageFailed}: ${result.error ?? ''}')));
+    }
+  }
+
   String _meta(AppLocalizations l10n) {
     final time = formatMessageTime(message.timestamp);
     if (message.isOutgoing) {
       switch (message.status) {
         case MessageStatus.queued:
           return '$time · ${l10n.messageQueued}';
+        case MessageStatus.relayed:
+          return '$time · ${l10n.messageRelayed}';
         case MessageStatus.delivered:
           return '$time · ${l10n.messageDelivered}';
         case MessageStatus.failed:
@@ -418,6 +453,8 @@ class MessageBubble extends StatelessWidget {
     switch (message.status) {
       case MessageStatus.queued:
         return Icon(Icons.schedule, size: 12, color: color);
+      case MessageStatus.relayed:
+        return Icon(Icons.call_made, size: 12, color: color);
       case MessageStatus.delivered:
         return Icon(Icons.done_all, size: 12, color: color);
       case MessageStatus.failed:

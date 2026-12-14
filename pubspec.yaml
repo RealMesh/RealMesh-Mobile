@@ -57,6 +57,10 @@ dependencies:
   geolocator: ^14.0.2
   url_launcher: ^6.3.1
 
+  # Firmware update from a .bin file
+  file_picker: ^11.0.3
+  crypto: ^3.0.6
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -457,4 +457,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hopsCount => 'hops';
+
+  @override
+  String get firmwareUpdate => 'Firmware update';
+
+  @override
+  String get firmwareCurrent => 'Installed version';
+
+  @override
+  String get firmwareUpdateHint => 'Choose realmesh-ota.bin. The node keeps its name and settings, checks the file and restarts into the new version.';
+
+  @override
+  String get firmwareChoose => 'Choose file and update';
+
+  @override
+  String get firmwareConfirmTitle => 'Update the node?';
+
+  @override
+  String get firmwareConfirmBody => 'Keep the phone close to the node until it finishes. All nodes in the network should run the same version.';
+
+  @override
+  String get firmwareUpdateStart => 'Update';
+
+  @override
+  String get firmwareSending => 'Sending firmware';
+
+  @override
+  String get firmwareDone => 'Firmware sent and checked. The node is restarting with the new version.';
+
+  @override
+  String get firmwareNotSupported => 'This node\'s firmware is too old for updates over Bluetooth. Install 0.3.0 or newer once over USB.';
+
+  @override
+  String get firmwareNotApp => 'This is not a RealMesh app image. Choose realmesh-ota.bin, not realmesh-full.bin.';
 }

@@ -1,9 +1,11 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../models/node_settings.dart';
 import '../providers/bluetooth_provider.dart';
+import '../services/firmware_image.dart';
 
 /// Settings stored on the connected node: name, role, power, radio profile.
 class NodeSettingsScreen extends StatefulWidget {
@@ -21,6 +23,7 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
   final _name = TextEditingController();
   final _subdomain = TextEditingController();
   double? _power;
+  double? _otaProgress;
 
   @override
   void initState() {
@@ -97,6 +100,79 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
     if (ok) Navigator.of(context).maybePop();
   }
 
+  Future<void> _updateFirmware() async {
+    final l10n = AppLocalizations.of(context)!;
+    final provider = context.read<BluetoothProvider>();
+    final picked = await FilePicker.pickFiles(type: FileType.any, withData: true);
+    final bytes = picked?.files.single.bytes;
+    if (!mounted || bytes == null) return;
+    if (FirmwareImage.check(bytes) != null) {
+      _show(l10n.firmwareNotApp);
+      return;
+    }
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.firmwareConfirmTitle),
+        content: Text('${picked!.files.single.name} (${(bytes.length / 1024).round()} KB)\n\n${l10n.firmwareConfirmBody}'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.firmwareUpdateStart)),
+        ],
+      ),
+    );
+    if (go != true || !mounted) return;
+    setState(() => _otaProgress = 0);
+    final error = await provider.updateFirmware(bytes, (p) {
+      if (mounted) setState(() => _otaProgress = p);
+    });
+    if (!mounted) return;
+    setState(() => _otaProgress = null);
+    if (error == null) {
+      _show(l10n.firmwareDone);
+      Navigator.of(context).maybePop();
+    } else {
+      _show('${l10n.error}: $error');
+    }
+  }
+
+  Widget _firmwareCard(AppLocalizations l10n, ThemeData theme) {
+    final provider = context.watch<BluetoothProvider>();
+    final version = provider.nodeStatus?.firmwareVersion ?? '—';
+    final progress = _otaProgress;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.firmwareUpdate, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text('${l10n.firmwareCurrent}: $version'),
+            const SizedBox(height: 8),
+            if (!provider.supportsFirmwareUpdate)
+              Text(l10n.firmwareNotSupported, style: theme.textTheme.bodySmall)
+            else if (progress != null) ...[
+              Text('${l10n.firmwareSending}: ${(progress * 100).round()}%'),
+              const SizedBox(height: 8),
+              LinearProgressIndicator(value: progress),
+            ] else ...[
+              Text(l10n.firmwareUpdateHint, style: theme.textTheme.bodySmall),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: _updateFirmware,
+                  icon: const Icon(Icons.system_update),
+                  label: Text(l10n.firmwareChoose),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
   String _profileTitle(AppLocalizations l10n, String id) {
     switch (id) {
       case 'medium':
@@ -137,7 +213,7 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
       );
     } else {
       body = AbsorbPointer(
-        absorbing: _busy,
+        absorbing: _busy || _otaProgress != null,
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
@@ -234,6 +310,7 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                 ),
               ),
             ),
+            _firmwareCard(l10n, theme),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: _restart,

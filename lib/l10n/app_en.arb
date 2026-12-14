@@ -592,5 +592,49 @@
     "hopsCount": "hops",
     "@hopsCount": {
         "description": "Unit after a hop count"
+    },
+    "firmwareUpdate": "Firmware update",
+    "@firmwareUpdate": {
+        "description": "Section title"
+    },
+    "firmwareCurrent": "Installed version",
+    "@firmwareCurrent": {
+        "description": "Current firmware version label"
+    },
+    "firmwareUpdateHint": "Choose realmesh-ota.bin. The node keeps its name and settings, checks the file and restarts into the new version.",
+    "@firmwareUpdateHint": {
+        "description": "Explains the firmware update"
+    },
+    "firmwareChoose": "Choose file and update",
+    "@firmwareChoose": {
+        "description": "Button that picks a .bin file"
+    },
+    "firmwareConfirmTitle": "Update the node?",
+    "@firmwareConfirmTitle": {
+        "description": "Confirm dialog title"
+    },
+    "firmwareConfirmBody": "Keep the phone close to the node until it finishes. All nodes in the network should run the same version.",
+    "@firmwareConfirmBody": {
+        "description": "Confirm dialog text"
+    },
+    "firmwareUpdateStart": "Update",
+    "@firmwareUpdateStart": {
+        "description": "Confirm button"
+    },
+    "firmwareSending": "Sending firmware",
+    "@firmwareSending": {
+        "description": "Progress label"
+    },
+    "firmwareDone": "Firmware sent and checked. The node is restarting with the new version.",
+    "@firmwareDone": {
+        "description": "Update finished"
+    },
+    "firmwareNotSupported": "This node's firmware is too old for updates over Bluetooth. Install 0.3.0 or newer once over USB.",
+    "@firmwareNotSupported": {
+        "description": "Node without OTA support"
+    },
+    "firmwareNotApp": "This is not a RealMesh app image. Choose realmesh-ota.bin, not realmesh-full.bin.",
+    "@firmwareNotApp": {
+        "description": "Wrong file picked"
     }
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -12,12 +13,17 @@ import '../models/realmesh_device.dart';
 import '../models/trace_result.dart';
 import '../models/node_settings.dart';
 import '../models/node_status.dart';
+import '../services/firmware_image.dart';
 import '../services/frame_assembler.dart';
 import '../services/location_service.dart';
 
 class BluetoothProvider extends ChangeNotifier {
   static const String serviceUuid = '12345678-1234-1234-1234-123456789abc';
   static const String characteristicUuid = '87654321-4321-4321-4321-cba987654321';
+  /// Firmware image chunks during an update (firmware 0.3.0 and later)
+  static const String otaCharacteristicUuid = '87654322-4321-4321-4321-cba987654321';
+  BluetoothCharacteristic? _otaCharacteristic;
+  bool _updating = false;
 
   bool _isScanning = false;
   bool _isBluetoothEnabled = false;
@@ -217,6 +223,10 @@ class BluetoothProvider extends ChangeNotifier {
       // Find our service and characteristic
       for (BluetoothService service in services) {
         if (service.uuid.toString().toLowerCase() == serviceUuid.toLowerCase()) {
+          _otaCharacteristic = null;
+          for (final c in service.characteristics) {
+            if (c.uuid.toString().toLowerCase() == otaCharacteristicUuid) _otaCharacteristic = c;
+          }
           for (BluetoothCharacteristic characteristic in service.characteristics) {
             if (characteristic.uuid.toString().toLowerCase() == characteristicUuid.toLowerCase()) {
               _characteristic = characteristic;
@@ -294,6 +304,7 @@ class BluetoothProvider extends ChangeNotifier {
       }
     }
     _traces.clear();
+    _otaCharacteristic = null;
     _positionTimer?.cancel();
     _positionTimer = null;
     _valueSubscription?.cancel();
@@ -742,6 +753,51 @@ class BluetoothProvider extends ChangeNotifier {
       return TraceResult(id: id, target: target, success: false);
     } finally {
       _traces.remove(id);
+    }
+  }
+
+  /// True when the connected node can take a firmware update over Bluetooth.
+  bool get supportsFirmwareUpdate => _otaCharacteristic != null;
+  bool get isUpdatingFirmware => _updating;
+
+  /// Sends a firmware image to the node, which checks it and restarts into
+  /// it. [onProgress] gets 0..1. Returns null on success, or the error.
+  Future<String?> updateFirmware(Uint8List image, void Function(double progress) onProgress) async {
+    final ota = _otaCharacteristic;
+    if (ota == null) return 'This node can not be updated over Bluetooth';
+    if (_updating) return 'An update is already running';
+    _updating = true;
+    notifyListeners();
+    try {
+      final begin = await sendCommand('otaBegin', {'size': image.length, 'md5': FirmwareImage.md5Hex(image)});
+      if (begin?['success'] != true) return begin?['error']?.toString() ?? _lastError;
+
+      // One chunk per write; with a response, so each chunk is in the
+      // node's flash before the next is sent
+      final mtu = _connectedDevice?.bluetoothDevice.mtuNow ?? 23;
+      final chunkSize = (mtu - 3).clamp(20, 509);
+      var sent = 0;
+      var lastReport = -1;
+      for (final chunk in FirmwareImage.chunks(image, chunkSize)) {
+        if (!isConnected) return 'Connection to the node was lost';
+        await ota.write(chunk, withoutResponse: false);
+        sent += chunk.length;
+        final percent = sent * 100 ~/ image.length;
+        if (percent != lastReport) {
+          lastReport = percent;
+          onProgress(sent / image.length);
+        }
+      }
+
+      final end = await sendCommand('otaEnd');
+      if (end?['success'] != true) return end?['error']?.toString() ?? _lastError;
+      return null;
+    } catch (e) {
+      if (isConnected) unawaited(sendCommand('otaAbort'));
+      return 'Update failed: $e';
+    } finally {
+      _updating = false;
+      notifyListeners();
     }
   }
 

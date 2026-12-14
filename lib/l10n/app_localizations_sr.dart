@@ -457,4 +457,37 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get hopsCount => 'скока';
+
+  @override
+  String get firmwareUpdate => 'Ажурирање фирмвера';
+
+  @override
+  String get firmwareCurrent => 'Инсталирана верзија';
+
+  @override
+  String get firmwareUpdateHint => 'Изабери realmesh-ota.bin. Чвор задржава име и подешавања, проверава фајл и рестартује се у нову верзију.';
+
+  @override
+  String get firmwareChoose => 'Изабери фајл и ажурирај';
+
+  @override
+  String get firmwareConfirmTitle => 'Ажурирати чвор?';
+
+  @override
+  String get firmwareConfirmBody => 'Држи телефон близу чвора док се не заврши. Сви чворови у мрежи треба да имају исту верзију.';
+
+  @override
+  String get firmwareUpdateStart => 'Ажурирај';
+
+  @override
+  String get firmwareSending => 'Шаљем фирмвер';
+
+  @override
+  String get firmwareDone => 'Фирмвер је послат и проверен. Чвор се рестартује у нову верзију.';
+
+  @override
+  String get firmwareNotSupported => 'Фирмвер овог чвора је престар за ажурирање преко Bluetooth-а. Једном инсталирај 0.3.0 или новији преко USB-а.';
+
+  @override
+  String get firmwareNotApp => 'Ово није слика апликације. Изабери realmesh-ota.bin, а не realmesh-full.bin.';
 }

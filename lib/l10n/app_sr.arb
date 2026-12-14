@@ -146,5 +146,16 @@
     "traceBack": "Путања назад",
     "traceWeakest": "Најслабија веза",
     "heardAgo": "чуо пре",
-    "hopsCount": "скока"
+    "hopsCount": "скока",
+    "firmwareUpdate": "Ажурирање фирмвера",
+    "firmwareCurrent": "Инсталирана верзија",
+    "firmwareUpdateHint": "Изабери realmesh-ota.bin. Чвор задржава име и подешавања, проверава фајл и рестартује се у нову верзију.",
+    "firmwareChoose": "Изабери фајл и ажурирај",
+    "firmwareConfirmTitle": "Ажурирати чвор?",
+    "firmwareConfirmBody": "Држи телефон близу чвора док се не заврши. Сви чворови у мрежи треба да имају исту верзију.",
+    "firmwareUpdateStart": "Ажурирај",
+    "firmwareSending": "Шаљем фирмвер",
+    "firmwareDone": "Фирмвер је послат и проверен. Чвор се рестартује у нову верзију.",
+    "firmwareNotSupported": "Фирмвер овог чвора је престар за ажурирање преко Bluetooth-а. Једном инсталирај 0.3.0 или новији преко USB-а.",
+    "firmwareNotApp": "Ово није слика апликације. Изабери realmesh-ota.bin, а не realmesh-full.bin."
 }

@@ -979,6 +979,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'hops'**
   String get hopsCount;
+
+  /// Section title
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware update'**
+  String get firmwareUpdate;
+
+  /// Current firmware version label
+  ///
+  /// In en, this message translates to:
+  /// **'Installed version'**
+  String get firmwareCurrent;
+
+  /// Explains the firmware update
+  ///
+  /// In en, this message translates to:
+  /// **'Choose realmesh-ota.bin. The node keeps its name and settings, checks the file and restarts into the new version.'**
+  String get firmwareUpdateHint;
+
+  /// Button that picks a .bin file
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file and update'**
+  String get firmwareChoose;
+
+  /// Confirm dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Update the node?'**
+  String get firmwareConfirmTitle;
+
+  /// Confirm dialog text
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the phone close to the node until it finishes. All nodes in the network should run the same version.'**
+  String get firmwareConfirmBody;
+
+  /// Confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get firmwareUpdateStart;
+
+  /// Progress label
+  ///
+  /// In en, this message translates to:
+  /// **'Sending firmware'**
+  String get firmwareSending;
+
+  /// Update finished
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware sent and checked. The node is restarting with the new version.'**
+  String get firmwareDone;
+
+  /// Node without OTA support
+  ///
+  /// In en, this message translates to:
+  /// **'This node's firmware is too old for updates over Bluetooth. Install 0.3.0 or newer once over USB.'**
+  String get firmwareNotSupported;
+
+  /// Wrong file picked
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a RealMesh app image. Choose realmesh-ota.bin, not realmesh-full.bin.'**
+  String get firmwareNotApp;
 }
 
 class _AppLocalizationsDelegate

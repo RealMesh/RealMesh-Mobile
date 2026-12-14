@@ -10,6 +10,7 @@ import '../models/known_node.dart';
 import '../models/mesh_message.dart';
 import '../models/realmesh_device.dart';
 import '../models/node_status.dart';
+import '../services/frame_assembler.dart';
 
 class BluetoothProvider extends ChangeNotifier {
   static const String serviceUuid = '12345678-1234-1234-1234-123456789abc';
@@ -37,6 +38,16 @@ class BluetoothProvider extends ChangeNotifier {
   final List<MeshMessage> _messages = [];
   List<KnownNode> _knownNodes = [];
 
+  // Long answers arrive in several BLE notifications
+  final FrameAssembler _frames = FrameAssembler();
+
+  // Node mailbox: the last event number seen from the connected node and
+  // the node's boot id (the number restarts when the node does)
+  int _inboxBoot = 0;
+  int _inboxSeq = 0;
+  bool _syncingInbox = false;
+  bool _inboxMissed = false;
+
   // Getters
   bool get isScanning => _isScanning;
   bool get isBluetoothEnabled => _isBluetoothEnabled;
@@ -45,6 +56,10 @@ class BluetoothProvider extends ChangeNotifier {
   NodeStatus? get nodeStatus => _nodeStatus;
   String get lastError => _lastError;
   bool get isConnected => _connectedDevice != null && _characteristic != null;
+
+  /// True when the node had to drop events before the app fetched them
+  /// (its mailbox keeps the last 32).
+  bool get inboxMissed => _inboxMissed;
 
   List<MeshMessage> get messages => List.unmodifiable(_messages);
   List<MeshMessage> get publicMessages =>
@@ -205,8 +220,9 @@ class BluetoothProvider extends ChangeNotifier {
               if (characteristic.properties.notify) {
                 await characteristic.setNotifyValue(true);
                 _valueSubscription = characteristic.onValueReceived.listen((value) {
-                  if (value.isNotEmpty) {
-                    _handleCharacteristicData(utf8.decode(value, allowMalformed: true));
+                  final text = _frames.add(value);
+                  if (text != null) {
+                    _handleCharacteristicData(text);
                   }
                 });
               }
@@ -222,8 +238,10 @@ class BluetoothProvider extends ChangeNotifier {
               _connectedDevice = device;
               notifyListeners();
 
-              // Get initial status and the nodes the node already knows
+              // Get initial status, what arrived while the phone was away
+              // and the nodes the node already knows
               await getNodeStatus();
+              await syncInbox();
               await refreshKnownNodes();
 
               return true;
@@ -340,13 +358,10 @@ class BluetoothProvider extends ChangeNotifier {
     }
 
     // Notifications the node sends on its own
-    switch (json['type']) {
-      case 'message':
-        _onMessageNotification(json);
-        return;
-      case 'delivery':
-        _onDeliveryNotification(json);
-        return;
+    if (json.containsKey('type')) {
+      _handleEvent(json);
+      if (!_syncingInbox) _noteInboxSeq(json);
+      return;
     }
 
     // Answer to a command
@@ -366,8 +381,125 @@ class BluetoothProvider extends ChangeNotifier {
   // ---------------------------------------------------------------------
   // Messages
 
-  void _onMessageNotification(Map<String, dynamic> json) {
-    final message = MeshMessage.fromNotification(json, _nodeStatus?.address ?? '');
+  /// Handles one event from the node, live or fetched from its mailbox.
+  /// [receivedAt] is when the node got it, for events fetched later.
+  void _handleEvent(Map<String, dynamic> json, {DateTime? receivedAt}) {
+    switch (json['type']) {
+      case 'message':
+        _onMessageNotification(json, receivedAt: receivedAt);
+        break;
+      case 'delivery':
+        _onDeliveryNotification(json);
+        break;
+    }
+  }
+
+  void _noteInboxSeq(Map<String, dynamic> json) {
+    final seq = (json['seq'] as num?)?.toInt();
+    final boot = (json['boot'] as num?)?.toInt();
+    if (seq == null || boot == null) return;
+    if (boot != _inboxBoot) {
+      _inboxBoot = boot;
+      _inboxSeq = seq;
+    } else if (seq > _inboxSeq) {
+      _inboxSeq = seq;
+    }
+    _saveInboxPosition();
+  }
+
+  String? get _inboxKey {
+    final address = _nodeStatus?.address;
+    return address == null || address.isEmpty ? null : 'realmesh_inbox_$address';
+  }
+
+  Future<void> _loadInboxPosition() async {
+    _inboxBoot = 0;
+    _inboxSeq = 0;
+    final key = _inboxKey;
+    if (key == null) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(key);
+      if (raw == null) return;
+      final json = jsonDecode(raw) as Map<String, dynamic>;
+      _inboxBoot = (json['boot'] as num?)?.toInt() ?? 0;
+      _inboxSeq = (json['seq'] as num?)?.toInt() ?? 0;
+    } catch (e) {
+      debugPrint('Could not load mailbox position: $e');
+    }
+  }
+
+  Future<void> _saveInboxPosition() async {
+    final key = _inboxKey;
+    if (key == null) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(key, jsonEncode({'boot': _inboxBoot, 'seq': _inboxSeq}));
+    } catch (e) {
+      debugPrint('Could not save mailbox position: $e');
+    }
+  }
+
+  /// Fetches the events the node kept while the phone was away: messages
+  /// that arrived and delivery reports. Asks one event at a time (BLE
+  /// answers are small) until the node says nothing remains.
+  Future<int> syncInbox() async {
+    if (!isConnected || _syncingInbox) return 0;
+    _syncingInbox = true;
+    var fetched = 0;
+    try {
+      await _loadInboxPosition();
+      var since = _inboxSeq;
+      var boot = _inboxBoot;
+      for (var i = 0; i < 64; i++) {
+        final response = await sendCommand('inbox', {'since': since, 'boot': boot});
+        final data = response?['data'];
+        if (response?['success'] != true || data is! Map<String, dynamic>) {
+          break; // older firmware has no mailbox
+        }
+        final nodeBoot = (data['boot'] as num?)?.toInt() ?? 0;
+        if (nodeBoot != boot) {
+          // The node restarted: its numbers start over
+          boot = nodeBoot;
+          since = 0;
+        }
+        if (data['missed'] == true) _inboxMissed = true;
+
+        final item = data['item'];
+        if (item is! Map) break;
+        final event = Map<String, dynamic>.from(item);
+        final uptime = (data['uptime'] as num?)?.toInt();
+        final at = (event['timestamp'] as num?)?.toInt();
+        DateTime? receivedAt;
+        if (uptime != null && at != null && at <= uptime) {
+          receivedAt = DateTime.now().subtract(Duration(seconds: uptime - at));
+        }
+        _handleEvent(event, receivedAt: receivedAt);
+        fetched++;
+
+        since = (event['seq'] as num?)?.toInt() ?? since;
+        if (boot != _inboxBoot || since > _inboxSeq) {
+          _inboxBoot = boot;
+          _inboxSeq = since;
+          await _saveInboxPosition();
+        }
+        if (((data['remaining'] as num?)?.toInt() ?? 0) == 0) break;
+      }
+      if (_inboxBoot != boot) {
+        // Nothing waiting, but remember the new boot id
+        _inboxBoot = boot;
+        _inboxSeq = since;
+        await _saveInboxPosition();
+      }
+    } finally {
+      _syncingInbox = false;
+    }
+    return fetched;
+  }
+
+  void _onMessageNotification(Map<String, dynamic> json, {DateTime? receivedAt}) {
+    final message = MeshMessage.fromNotification(json, _nodeStatus?.address ?? '',
+        receivedAt: receivedAt);
 
     // The node shows each message once, but an app reconnect or a repeated
     // notification must not list it twice.
@@ -375,7 +507,13 @@ class BluetoothProvider extends ChangeNotifier {
         !m.isOutgoing && m.id == message.id && m.id != 0 && m.from == message.from);
     if (duplicate) return;
 
-    _messages.add(message);
+    // Messages fetched from the node's mailbox can be older than ones
+    // already shown, so keep the list in time order
+    var index = _messages.length;
+    while (index > 0 && _messages[index - 1].timestamp.isAfter(message.timestamp)) {
+      index--;
+    }
+    _messages.insert(index, message);
     _trimAndSaveMessages();
     notifyListeners();
   }

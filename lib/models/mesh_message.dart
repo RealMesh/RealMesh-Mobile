@@ -55,7 +55,8 @@ class MeshMessage {
   String get peer => isOutgoing ? to : from;
 
   /// Builds a message from a firmware "message" notification.
-  factory MeshMessage.fromNotification(Map<String, dynamic> json, String ownAddress) {
+  factory MeshMessage.fromNotification(Map<String, dynamic> json, String ownAddress,
+      {DateTime? receivedAt}) {
     final channel = json['channel']?.toString() ?? 'direct';
     return MeshMessage(
       id: _asInt(json['id']) ?? 0,
@@ -65,7 +66,7 @@ class MeshMessage {
       isPublic: channel == 'svet',
       isOutgoing: false,
       isEmergency: json['emergency'] == true,
-      timestamp: DateTime.now(),
+      timestamp: receivedAt ?? DateTime.now(),
       status: MessageStatus.received,
       hops: _asInt(json['hops']),
       rssi: _asInt(json['rssi']),

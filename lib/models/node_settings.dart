@@ -12,6 +12,10 @@ class NodeSettings {
   final String activeRadioProfile;
   final List<String> profiles;
 
+  /// Pairing PIN the node asks of a new phone (0 = node too old to say)
+  final int blePin;
+  final int pairedPhones;
+
   const NodeSettings({
     required this.name,
     required this.subdomain,
@@ -22,7 +26,14 @@ class NodeSettings {
     required this.radioProfile,
     required this.activeRadioProfile,
     required this.profiles,
+    this.blePin = 0,
+    this.pairedPhones = 0,
   });
+
+  /// Six digits, first not zero
+  static bool isValidPin(String text) => RegExp(r'^[1-9][0-9]{5}$').hasMatch(text.trim());
+
+  String get blePinText => blePin == 0 ? '' : blePin.toString().padLeft(6, '0');
 
   bool get restartNeeded => radioProfile != activeRadioProfile;
 
@@ -40,6 +51,8 @@ class NodeSettings {
       profiles: (json['profiles'] as List<dynamic>? ?? const ['long', 'medium', 'fast'])
           .map((e) => e.toString())
           .toList(),
+      blePin: i('blePin', 0),
+      pairedPhones: i('pairedPhones', 0),
     );
   }
 
@@ -53,5 +66,7 @@ class NodeSettings {
         radioProfile: radioProfile ?? this.radioProfile,
         activeRadioProfile: activeRadioProfile,
         profiles: profiles,
+        blePin: blePin,
+        pairedPhones: pairedPhones,
       );
 }

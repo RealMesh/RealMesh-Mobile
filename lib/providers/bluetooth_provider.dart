@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
@@ -216,6 +217,19 @@ class BluetoothProvider extends ChangeNotifier {
       notifyListeners();
 
       await device.bluetoothDevice.connect(timeout: const Duration(seconds: 10));
+
+      // The node only talks to a paired phone. Android shows its PIN dialog
+      // here; iOS shows it by itself on the first secured read.
+      if (Platform.isAndroid) {
+        try {
+          await device.bluetoothDevice.createBond(timeout: 90);
+        } catch (e) {
+          _lastError = 'pairing_failed';
+          await device.bluetoothDevice.disconnect();
+          notifyListeners();
+          return false;
+        }
+      }
 
       // Discover services
       List<BluetoothService> services = await device.bluetoothDevice.discoverServices();
@@ -826,6 +840,24 @@ class BluetoothProvider extends ChangeNotifier {
   Future<String?> changeNodeName(String name, String subdomain) async {
     final response = await sendCommand('changeName', {'nodeId': name, 'subdomain': subdomain});
     return response?['success'] == true ? null : (response?['error']?.toString() ?? _lastError);
+  }
+
+  /// Every phone paired with the node, this one included, has to enter the
+  /// PIN again. Returns how many were removed, or null on failure.
+  Future<int?> forgetPairedPhones() async {
+    final response = await sendCommand('forgetPhones');
+    if (response?['success'] != true) return null;
+    final data = response?['data'];
+    // This phone's own pairing is gone too, so forget it on our side as well
+    final device = _connectedDevice?.bluetoothDevice;
+    if (device != null && Platform.isAndroid) {
+      unawaited(Future<void>.delayed(const Duration(seconds: 2), () async {
+        try {
+          await device.removeBond();
+        } catch (_) {}
+      }));
+    }
+    return data is Map ? (data['forgotten'] as num?)?.toInt() ?? 0 : 0;
   }
 
   /// Asks the node to restart. The connection drops right after.

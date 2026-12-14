@@ -490,4 +490,40 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get firmwareNotApp => 'Ово није слика апликације. Изабери realmesh-ota.bin, а не realmesh-full.bin.';
+
+  @override
+  String get save => 'Сачувај';
+
+  @override
+  String get pairingHint => 'Први пут телефон тражи PIN. Види га на инфо екрану чвора (притисни дугме USR).';
+
+  @override
+  String get pairingFailed => 'Упаривање није успело. Провери PIN на инфо екрану чвора и пробај поново.';
+
+  @override
+  String get pairingResetHint => 'Ако је чвор поново флешован или је заборавио овај телефон, обриши га у Bluetooth подешавањима телефона и повежи се поново.';
+
+  @override
+  String get blePinTitle => 'PIN за упаривање';
+
+  @override
+  String get blePinHelp => 'Нови телефон мора једном да унесе овај PIN. Већ упарени телефони раде и кад га промениш.';
+
+  @override
+  String get changePin => 'Промени PIN';
+
+  @override
+  String get newPin => 'Нови PIN';
+
+  @override
+  String get pinRules => '6 цифара, прва није 0';
+
+  @override
+  String get forgetPhones => 'Заборави упарене телефоне';
+
+  @override
+  String get forgetPhonesConfirm => 'Сваки упарени телефон, и овај, мораће поново да унесе PIN.';
+
+  @override
+  String get forgetPhonesDone => 'Готово. Телефони морају поново да се упаре са PIN-ом.';
 }

@@ -636,5 +636,53 @@
     "firmwareNotApp": "This is not a RealMesh app image. Choose realmesh-ota.bin, not realmesh-full.bin.",
     "@firmwareNotApp": {
         "description": "Wrong file picked"
+    },
+    "save": "Save",
+    "@save": {
+        "description": "Save button"
+    },
+    "pairingHint": "The first time, your phone asks for a PIN. It is on the node's info screen (press the USR button).",
+    "@pairingHint": {
+        "description": "Shown while connecting"
+    },
+    "pairingFailed": "Pairing failed. Check the PIN on the node's info screen and try again.",
+    "@pairingFailed": {
+        "description": "Pairing was cancelled or the PIN was wrong"
+    },
+    "pairingResetHint": "If the node was reflashed or forgot this phone, remove it in the phone's Bluetooth settings and connect again.",
+    "@pairingResetHint": {
+        "description": "Extra hint after a failed connection"
+    },
+    "blePinTitle": "Pairing PIN",
+    "@blePinTitle": {
+        "description": "Card title"
+    },
+    "blePinHelp": "A new phone must enter this PIN once. Phones already paired keep working when you change it.",
+    "@blePinHelp": {
+        "description": "Card help"
+    },
+    "changePin": "Change PIN",
+    "@changePin": {
+        "description": "Button"
+    },
+    "newPin": "New PIN",
+    "@newPin": {
+        "description": "Field label"
+    },
+    "pinRules": "6 digits, not starting with 0",
+    "@pinRules": {
+        "description": "PIN rules"
+    },
+    "forgetPhones": "Forget paired phones",
+    "@forgetPhones": {
+        "description": "Button"
+    },
+    "forgetPhonesConfirm": "Every paired phone, this one included, will have to enter the PIN again.",
+    "@forgetPhonesConfirm": {
+        "description": "Confirm dialog"
+    },
+    "forgetPhonesDone": "Done. Phones must pair again with the PIN.",
+    "@forgetPhonesDone": {
+        "description": "After forgetting phones"
     }
 }

@@ -267,7 +267,7 @@ class _DeviceScanScreenState extends State<DeviceScanScreen> {
           children: [
             const CircularProgressIndicator(),
             const SizedBox(width: 16),
-            Expanded(child: Text(l10n.connecting)),
+            Expanded(child: Text('${l10n.connecting}\n\n${l10n.pairingHint}')),
           ],
         ),
       ),
@@ -288,7 +288,9 @@ class _DeviceScanScreenState extends State<DeviceScanScreen> {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('${l10n.connectionFailed}: ${bluetoothProvider.lastError}'),
+            content: Text(bluetoothProvider.lastError == 'pairing_failed'
+                ? l10n.pairingFailed
+                : '${l10n.connectionFailed}: ${bluetoothProvider.lastError}\n${l10n.pairingResetHint}'),
             backgroundColor: Colors.red,
           ),
         );

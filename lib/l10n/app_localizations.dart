@@ -1045,6 +1045,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is not a RealMesh app image. Choose realmesh-ota.bin, not realmesh-full.bin.'**
   String get firmwareNotApp;
+
+  /// Save button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// Shown while connecting
+  ///
+  /// In en, this message translates to:
+  /// **'The first time, your phone asks for a PIN. It is on the node's info screen (press the USR button).'**
+  String get pairingHint;
+
+  /// Pairing was cancelled or the PIN was wrong
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing failed. Check the PIN on the node's info screen and try again.'**
+  String get pairingFailed;
+
+  /// Extra hint after a failed connection
+  ///
+  /// In en, this message translates to:
+  /// **'If the node was reflashed or forgot this phone, remove it in the phone's Bluetooth settings and connect again.'**
+  String get pairingResetHint;
+
+  /// Card title
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing PIN'**
+  String get blePinTitle;
+
+  /// Card help
+  ///
+  /// In en, this message translates to:
+  /// **'A new phone must enter this PIN once. Phones already paired keep working when you change it.'**
+  String get blePinHelp;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get changePin;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'New PIN'**
+  String get newPin;
+
+  /// PIN rules
+  ///
+  /// In en, this message translates to:
+  /// **'6 digits, not starting with 0'**
+  String get pinRules;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Forget paired phones'**
+  String get forgetPhones;
+
+  /// Confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Every paired phone, this one included, will have to enter the PIN again.'**
+  String get forgetPhonesConfirm;
+
+  /// After forgetting phones
+  ///
+  /// In en, this message translates to:
+  /// **'Done. Phones must pair again with the PIN.'**
+  String get forgetPhonesDone;
 }
 
 class _AppLocalizationsDelegate

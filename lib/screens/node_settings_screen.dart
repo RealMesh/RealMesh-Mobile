@@ -136,6 +136,96 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
     }
   }
 
+  Future<void> _changePin(NodeSettings settings) async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = TextEditingController(text: settings.blePinText);
+    final pin = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.changePin),
+        content: TextField(
+          controller: controller,
+          keyboardType: TextInputType.number,
+          maxLength: 6,
+          decoration: InputDecoration(labelText: l10n.newPin, helperText: l10n.pinRules),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, controller.text.trim()), child: Text(l10n.save)),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (pin == null || !mounted) return;
+    if (!NodeSettings.isValidPin(pin)) {
+      _show(l10n.pinRules);
+      return;
+    }
+    final updated = NodeSettings.fromJson({
+      ...{
+        'name': settings.name,
+        'subdomain': settings.subdomain,
+        'stationary': settings.stationary,
+        'txPower': settings.txPower,
+        'txPowerMin': settings.txPowerMin,
+        'txPowerMax': settings.txPowerMax,
+        'radioProfile': settings.radioProfile,
+        'activeRadioProfile': settings.activeRadioProfile,
+        'profiles': settings.profiles,
+        'pairedPhones': settings.pairedPhones,
+      },
+      'blePin': int.parse(pin),
+    });
+    await _apply({'blePin': int.parse(pin)}, updated);
+  }
+
+  Future<void> _forgetPhones() async {
+    final l10n = AppLocalizations.of(context)!;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.forgetPhones),
+        content: Text(l10n.forgetPhonesConfirm),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.forgetPhones)),
+        ],
+      ),
+    );
+    if (go != true || !mounted) return;
+    final count = await context.read<BluetoothProvider>().forgetPairedPhones();
+    if (!mounted) return;
+    _show(count == null ? l10n.error : l10n.forgetPhonesDone);
+  }
+
+  Widget _pinCard(AppLocalizations l10n, ThemeData theme, NodeSettings settings) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.blePinTitle, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            if (settings.blePin != 0)
+              Text(settings.blePinText, style: theme.textTheme.headlineSmall?.copyWith(letterSpacing: 4)),
+            const SizedBox(height: 4),
+            Text(l10n.blePinHelp, style: theme.textTheme.bodySmall),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                OutlinedButton(onPressed: _busy ? null : () => _changePin(settings), child: Text(l10n.changePin)),
+                OutlinedButton(onPressed: _busy ? null : _forgetPhones, child: Text(l10n.forgetPhones)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _firmwareCard(AppLocalizations l10n, ThemeData theme) {
     final provider = context.watch<BluetoothProvider>();
     final version = provider.nodeStatus?.firmwareVersion ?? '—';
@@ -310,6 +400,7 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                 ),
               ),
             ),
+            if (settings.blePin != 0) _pinCard(l10n, theme, settings),
             _firmwareCard(l10n, theme),
             const SizedBox(height: 8),
             OutlinedButton.icon(

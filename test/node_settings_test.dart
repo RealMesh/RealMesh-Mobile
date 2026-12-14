@@ -27,4 +27,15 @@ void main() {
     expect(s.profiles, ['long', 'medium', 'fast']);
     expect(s.restartNeeded, isFalse);
   });
+
+  test('pairing PIN', () {
+    final s = NodeSettings.fromJson({'blePin': 123456, 'pairedPhones': 2});
+    expect(s.blePinText, '123456');
+    expect(s.pairedPhones, 2);
+    expect(NodeSettings.fromJson({}).blePin, 0);
+    expect(NodeSettings.isValidPin('123456'), isTrue);
+    expect(NodeSettings.isValidPin('012345'), isFalse);
+    expect(NodeSettings.isValidPin('12345'), isFalse);
+    expect(NodeSettings.isValidPin('12a456'), isFalse);
+  });
 }

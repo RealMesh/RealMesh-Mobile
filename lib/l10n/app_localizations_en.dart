@@ -490,4 +490,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get firmwareNotApp => 'This is not a RealMesh app image. Choose realmesh-ota.bin, not realmesh-full.bin.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get pairingHint => 'The first time, your phone asks for a PIN. It is on the node\'s info screen (press the USR button).';
+
+  @override
+  String get pairingFailed => 'Pairing failed. Check the PIN on the node\'s info screen and try again.';
+
+  @override
+  String get pairingResetHint => 'If the node was reflashed or forgot this phone, remove it in the phone\'s Bluetooth settings and connect again.';
+
+  @override
+  String get blePinTitle => 'Pairing PIN';
+
+  @override
+  String get blePinHelp => 'A new phone must enter this PIN once. Phones already paired keep working when you change it.';
+
+  @override
+  String get changePin => 'Change PIN';
+
+  @override
+  String get newPin => 'New PIN';
+
+  @override
+  String get pinRules => '6 digits, not starting with 0';
+
+  @override
+  String get forgetPhones => 'Forget paired phones';
+
+  @override
+  String get forgetPhonesConfirm => 'Every paired phone, this one included, will have to enter the PIN again.';
+
+  @override
+  String get forgetPhonesDone => 'Done. Phones must pair again with the PIN.';
 }

@@ -1,0 +1,46 @@
+name: Release APK
+
+# Publishes an installable APK on the Releases page, which the web flasher
+# links to. Run it by hand (Actions > Release APK > Run workflow) or push a
+# tag such as v0.4.0. Until a signing key is set up, the APK is signed with
+# the debug key: it installs fine, but a later release signed with a real key
+# needs the old app removed first.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, for example v0.4.0"
+        required: true
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.35.7
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      - name: Build APK
+        run: |
+          flutter build apk --debug
+          cp build/app/outputs/flutter-apk/app-debug.apk realmesh.apk
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "RealMesh $TAG" --notes "Android app for RealMesh. Install realmesh.apk on the phone (allow installing from this source when Android asks)." --target "$GITHUB_SHA"
+          gh release upload "$TAG" realmesh.apk --clobber

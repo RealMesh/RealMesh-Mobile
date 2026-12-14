@@ -185,14 +185,15 @@ A Flutter mobile application for connecting to and managing RealMesh nodes via B
 
 **Svet (Public Channel)**:
 - Broadcast messages to all nodes in the network
-- Type message and tap send
-- Messages appear in chat bubbles
-- Shows sender and timestamp
+- Messages received from the mesh show up as they arrive, with sender, time and distance in hops
+- Emergency messages are shown in red
 
 **Direct Messages**:
-- Send private messages to specific nodes
-- Select recipient from known nodes
-- One-to-one communication
+- Recent conversations first, then the nodes the connected node knows (pull down to refresh)
+- A conversation stays open and updates when replies arrive
+- Own messages show their delivery status: sending, delivered (the destination acknowledged it) or not delivered
+
+The message history is kept on the phone and stays readable without a connection.
 
 ### 4. Language Settings
 
@@ -209,7 +210,6 @@ A Flutter mobile application for connecting to and managing RealMesh nodes via B
 - `provider`: State management
 - `flutter_localizations`: Internationalization support
 - `permission_handler`: Runtime permissions
-- `json_annotation`: JSON serialization
 - `shared_preferences`: Local data storage
 
 ### Adding New Languages
@@ -221,27 +221,24 @@ A Flutter mobile application for connecting to and managing RealMesh nodes via B
 
 ### Firmware Integration
 
-The app communicates with RealMesh firmware using JSON commands over BLE:
+The app talks to firmware 0.2.0 or newer (BLE API v2, documented in the firmware README). Every command carries a request id that the node echoes, so answers can't be mixed up with notifications:
 
 ```json
-{
-  "command": "status"
-}
+{"command": "send", "rid": "7", "address": "bora@beograd", "message": "Zdravo"}
 ```
-
-Response format:
 
 ```json
-{
-  "success": true,
-  "data": {
-    "address": "node.address",
-    "state": 3,
-    "uptime": 12345,
-    "stationary": false
-  }
-}
+{"success": true, "rid": "7", "data": {"id": 305419896, "to": "bora@beograd", "channel": "direct", "status": "queued"}}
 ```
+
+The node also sends notifications on its own:
+
+```json
+{"type": "message", "id": 1, "from": "ana@novisad", "message": "...", "channel": "svet", "hops": 2, "rssi": -101, "snr": 3.5}
+{"type": "delivery", "id": 305419896, "to": "bora@beograd", "status": "delivered"}
+```
+
+`nodes` answers a few nodes at a time; the app asks again with `offset` until it has all of them. Text is sent as UTF-8.
 
 ## License
 

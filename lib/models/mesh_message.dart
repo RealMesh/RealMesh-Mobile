@@ -1,0 +1,130 @@
+/// One message in the app's history: sent from this phone or received
+/// by the connected node and pushed to the app as a "message" notification.
+enum MessageStatus {
+  /// Accepted by the node and waiting in its radio queue.
+  queued,
+
+  /// The destination acknowledged it (direct messages only).
+  delivered,
+
+  /// No acknowledgement after all retries.
+  failed,
+
+  /// Public message handed to the radio; public messages have no receipt.
+  broadcast,
+
+  /// Received from the mesh.
+  received,
+}
+
+class MeshMessage {
+  /// Message ID assigned by the sending node (0 if unknown).
+  final int id;
+  final String from;
+
+  /// Destination address, or "svet" for the public channel.
+  final String to;
+  final String text;
+  final bool isPublic;
+  final bool isOutgoing;
+  final bool isEmergency;
+  final DateTime timestamp;
+  MessageStatus status;
+
+  // Radio details of received messages.
+  final int? hops;
+  final int? rssi;
+  final double? snr;
+
+  MeshMessage({
+    required this.id,
+    required this.from,
+    required this.to,
+    required this.text,
+    required this.isPublic,
+    required this.isOutgoing,
+    required this.timestamp,
+    required this.status,
+    this.isEmergency = false,
+    this.hops,
+    this.rssi,
+    this.snr,
+  });
+
+  /// The other side of a direct conversation.
+  String get peer => isOutgoing ? to : from;
+
+  /// Builds a message from a firmware "message" notification.
+  factory MeshMessage.fromNotification(Map<String, dynamic> json, String ownAddress) {
+    final channel = json['channel']?.toString() ?? 'direct';
+    return MeshMessage(
+      id: _asInt(json['id']) ?? 0,
+      from: json['from']?.toString() ?? '?',
+      to: channel == 'svet' ? 'svet' : ownAddress,
+      text: json['message']?.toString() ?? '',
+      isPublic: channel == 'svet',
+      isOutgoing: false,
+      isEmergency: json['emergency'] == true,
+      timestamp: DateTime.now(),
+      status: MessageStatus.received,
+      hops: _asInt(json['hops']),
+      rssi: _asInt(json['rssi']),
+      snr: (json['snr'] as num?)?.toDouble(),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'from': from,
+        'to': to,
+        'text': text,
+        'public': isPublic,
+        'out': isOutgoing,
+        'emergency': isEmergency,
+        'ts': timestamp.millisecondsSinceEpoch,
+        'status': status.name,
+        if (hops != null) 'hops': hops,
+        if (rssi != null) 'rssi': rssi,
+        if (snr != null) 'snr': snr,
+      };
+
+  factory MeshMessage.fromJson(Map<String, dynamic> json) {
+    var status = MessageStatus.values.firstWhere(
+      (s) => s.name == json['status'],
+      orElse: () => MessageStatus.received,
+    );
+    // A message still queued when the app closed has an unknown outcome;
+    // the node may have reported it while the app was away.
+    if (status == MessageStatus.queued) status = MessageStatus.failed;
+    return MeshMessage(
+      id: _asInt(json['id']) ?? 0,
+      from: json['from']?.toString() ?? '?',
+      to: json['to']?.toString() ?? '?',
+      text: json['text']?.toString() ?? '',
+      isPublic: json['public'] == true,
+      isOutgoing: json['out'] == true,
+      isEmergency: json['emergency'] == true,
+      timestamp: DateTime.fromMillisecondsSinceEpoch(_asInt(json['ts']) ?? 0),
+      status: status,
+      hops: _asInt(json['hops']),
+      rssi: _asInt(json['rssi']),
+      snr: (json['snr'] as num?)?.toDouble(),
+    );
+  }
+
+  static int? _asInt(dynamic v) => v is num ? v.toInt() : int.tryParse('${v ?? ''}');
+}
+
+/// Result of asking the node to send a message.
+class SendResult {
+  final bool ok;
+  final int id;
+  final String? error;
+
+  const SendResult.ok(this.id)
+      : ok = true,
+        error = null;
+  const SendResult.failed(this.error)
+      : ok = false,
+        id = 0;
+}

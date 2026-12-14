@@ -259,7 +259,23 @@ class _NodeDetailScreenState extends State<NodeDetailScreen> {
               width: double.infinity,
               child: ElevatedButton.icon(
                 onPressed: () async {
-                  await bluetoothProvider.getKnownNodes();
+                  final nodes = await bluetoothProvider.refreshKnownNodes();
+                  if (!context.mounted || nodes == null) return;
+                  showModalBottomSheet(
+                    context: context,
+                    builder: (context) => ListView(
+                      shrinkWrap: true,
+                      children: [
+                        ListTile(title: Text('${l10n.knownNodes}: ${nodes.length}')),
+                        ...nodes.map((n) => ListTile(
+                              leading: Icon(n.stationary ? Icons.cell_tower : Icons.person),
+                              title: Text(n.address),
+                              subtitle: Text(
+                                  '${n.hops} hop(s) · ${n.rssi} dBm · SNR ${n.snr.toStringAsFixed(1)} · ${n.lastHeardSeconds}s'),
+                            )),
+                      ],
+                    ),
+                  );
                 },
                 icon: const Icon(Icons.device_hub),
                 label: Text(l10n.knownNodes),
@@ -325,26 +341,28 @@ class _NodeDetailScreenState extends State<NodeDetailScreen> {
       return;
     }
 
-    final success = await bluetoothProvider.sendMessage(targetAddress, message);
-    
+    final result = await bluetoothProvider.sendMessage(targetAddress, message);
+
     if (mounted) {
-      if (success) {
+      if (result.ok) {
         _messageController.clear();
         _targetAddressController.clear();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Message sent successfully'),
+          const SnackBar(
+            // Queued on the node; the Messages screen shows delivery.
+            content: Text('Message queued on the node'),
             backgroundColor: Colors.green,
           ),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to send message: ${bluetoothProvider.lastError}'),
+            content: Text('Failed to send message: ${result.error ?? bluetoothProvider.lastError}'),
             backgroundColor: Colors.red,
           ),
         );
       }
     }
   }
+
 }

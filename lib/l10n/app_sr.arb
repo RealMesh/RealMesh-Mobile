@@ -92,5 +92,11 @@
     "directMessage": "Директна Порука",
     "startConversation": "Почни конверзацију",
     "typeMessage": "Напиши поруку...",
-    "failedToSendMessage": "Слање поруке неуспешно"
+    "failedToSendMessage": "Слање поруке неуспешно",
+    "messageQueued": "Шаље се…",
+    "messageDelivered": "Испоручено",
+    "messageFailed": "Није испоручено",
+    "emergency": "ХИТНО",
+    "nearby": "У домету",
+    "hopsAway": "скока"
 }

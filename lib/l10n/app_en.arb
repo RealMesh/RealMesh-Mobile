@@ -376,5 +376,29 @@
     "failedToSendMessage": "Failed to send message",
     "@failedToSendMessage": {
         "description": "Error message when message sending fails"
+    },
+    "messageQueued": "Sending…",
+    "@messageQueued": {
+        "description": "Message is waiting in the node radio queue"
+    },
+    "messageDelivered": "Delivered",
+    "@messageDelivered": {
+        "description": "The destination confirmed the message"
+    },
+    "messageFailed": "Not delivered",
+    "@messageFailed": {
+        "description": "No confirmation after all retries"
+    },
+    "emergency": "EMERGENCY",
+    "@emergency": {
+        "description": "Label on emergency messages"
+    },
+    "nearby": "In range",
+    "@nearby": {
+        "description": "Node heard directly by the radio"
+    },
+    "hopsAway": "hops",
+    "@hopsAway": {
+        "description": "Suffix after a hop count, e.g. 2 hops"
     }
 }

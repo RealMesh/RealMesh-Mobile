@@ -295,4 +295,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failedToSendMessage => 'Failed to send message';
+
+  @override
+  String get messageQueued => 'Sending…';
+
+  @override
+  String get messageDelivered => 'Delivered';
+
+  @override
+  String get messageFailed => 'Not delivered';
+
+  @override
+  String get emergency => 'EMERGENCY';
+
+  @override
+  String get nearby => 'In range';
+
+  @override
+  String get hopsAway => 'hops';
 }

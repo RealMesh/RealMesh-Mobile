@@ -335,9 +335,9 @@ class _NodeHomeScreenState extends State<NodeHomeScreen> {
             l10n.network,
             Icons.network_check,
             [
-              _buildInfoRow(l10n.knownNodes, status?.knownNodes.toString() ?? '0'),
+              _buildInfoRow(l10n.knownNodes, status?.knownNodes?.toString() ?? '—'),
               _buildInfoRow(l10n.uptime, _formatUptime(status?.uptimeSeconds ?? 0)),
-              _buildInfoRow(l10n.battery, '${status?.batteryPercentage ?? 0}%'),
+              _buildInfoRow(l10n.battery, status?.batteryPercentage != null ? '${status!.batteryPercentage}%' : '—'),
             ],
           ),
 
@@ -349,9 +349,10 @@ class _NodeHomeScreenState extends State<NodeHomeScreen> {
             l10n.radio,
             Icons.radio,
             [
-              _buildInfoRow(l10n.frequency, '${status?.radioFrequency ?? 0} MHz'),
-              _buildInfoRow(l10n.bandwidth, '${status?.radioBandwidth ?? 0} kHz'),
-              _buildInfoRow(l10n.spreadingFactor, status?.radioSf?.toString() ?? 'SF12'),
+              _buildInfoRow(l10n.frequency, status?.radioFrequency != null ? '${status!.radioFrequency} MHz' : '—'),
+              _buildInfoRow('Firmware', status?.firmwareVersion ?? '—'),
+              _buildInfoRow(l10n.bandwidth, '${status?.radioBandwidth ?? 125} kHz'),
+              _buildInfoRow(l10n.spreadingFactor, 'SF${status?.radioSf ?? 12}'),
               _buildInfoRow(l10n.txPower, '${status?.radioTxPower ?? 20} dBm'),
             ],
           ),
@@ -364,9 +365,9 @@ class _NodeHomeScreenState extends State<NodeHomeScreen> {
             l10n.messages,
             Icons.mail,
             [
-              _buildInfoRow(l10n.sent, status?.messagesSent.toString() ?? '0'),
-              _buildInfoRow(l10n.received, status?.messagesReceived.toString() ?? '0'),
-              _buildInfoRow(l10n.errors, status?.errors.toString() ?? '0'),
+              _buildInfoRow(l10n.sent, status?.messagesSent?.toString() ?? '—'),
+              _buildInfoRow(l10n.received, status?.messagesReceived?.toString() ?? '—'),
+              _buildInfoRow(l10n.errors, status?.errors?.toString() ?? '—'),
             ],
           ),
         ],

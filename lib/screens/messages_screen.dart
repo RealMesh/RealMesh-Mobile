@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../models/known_node.dart';
+import '../models/mesh_message.dart';
 import '../providers/bluetooth_provider.dart';
 
 class MessagesScreen extends StatefulWidget {
@@ -14,8 +16,8 @@ class MessagesScreen extends StatefulWidget {
 class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final TextEditingController _messageController = TextEditingController();
-  final List<ChatMessage> _publicMessages = [];
-  final List<ChatMessage> _directMessages = [];
+  String _search = '';
+  bool _sending = false;
 
   @override
   void initState() {
@@ -46,43 +48,28 @@ class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProvid
           ],
         ),
       ),
-      body: !bluetoothProvider.isConnected
-          ? _buildNotConnectedView(context)
-          : TabBarView(
-              controller: _tabController,
-              children: [
-                _buildPublicChannelView(context, bluetoothProvider),
-                _buildDirectMessagesView(context, bluetoothProvider),
-              ],
-            ),
+      // History stays readable without a connection; sending needs one.
+      body: TabBarView(
+        controller: _tabController,
+        children: [
+          _buildPublicChannelView(context, bluetoothProvider),
+          _buildDirectMessagesView(context, bluetoothProvider),
+        ],
+      ),
     );
   }
 
-  Widget _buildNotConnectedView(BuildContext context) {
+  Widget _buildNotConnectedBanner(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+    return Container(
+      width: double.infinity,
+      color: Colors.orange[50],
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Row(
         children: [
-          Icon(
-            Icons.chat_bubble_outline,
-            size: 64,
-            color: Colors.grey[400],
-          ),
-          const SizedBox(height: 16),
-          Text(
-            l10n.notConnected,
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            l10n.connectToSendMessages,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Colors.grey[600],
-            ),
-            textAlign: TextAlign.center,
-          ),
+          Icon(Icons.bluetooth_disabled, color: Colors.orange[700], size: 20),
+          const SizedBox(width: 8),
+          Expanded(child: Text(l10n.connectToSendMessages)),
         ],
       ),
     );
@@ -90,114 +77,94 @@ class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProvid
 
   Widget _buildPublicChannelView(BuildContext context, BluetoothProvider provider) {
     final l10n = AppLocalizations.of(context)!;
-    
+    final messages = provider.publicMessages;
+
     return Column(
       children: [
-        // Messages list
+        if (!provider.isConnected) _buildNotConnectedBanner(context),
         Expanded(
-          child: _publicMessages.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.public,
-                        size: 64,
-                        color: Colors.grey[300],
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        l10n.noMessagesYet,
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Colors.grey[600],
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        l10n.broadcastToSvet,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Colors.grey[500],
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                )
+          child: messages.isEmpty
+              ? _buildEmptyState(context, Icons.public, l10n.noMessagesYet, l10n.broadcastToSvet)
               : ListView.builder(
                   reverse: true,
                   padding: const EdgeInsets.all(16),
-                  itemCount: _publicMessages.length,
+                  itemCount: messages.length,
                   itemBuilder: (context, index) {
-                    final message = _publicMessages[_publicMessages.length - 1 - index];
-                    return _buildMessageBubble(message, false);
+                    final message = messages[messages.length - 1 - index];
+                    return MessageBubble(message: message, showSender: true);
                   },
                 ),
         ),
-        
-        // Message input
-        _buildMessageInput(
-          context,
-          provider,
-          hintText: l10n.broadcastToSvetHint,
-          onSend: (text) async {
-            if (text.trim().isEmpty) return;
-            
-            try {
-              final success = await provider.sendMessage('svet', text);
-              if (success) {
-                setState(() {
-                  _publicMessages.add(ChatMessage(
-                    from: l10n.you,
-                    message: text,
-                    timestamp: DateTime.now(),
-                    isSent: true,
-                  ));
-                });
-                _messageController.clear();
-              } else {
-                if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.failedToSendMessage)),
-                  );
-                }
-              }
-            } catch (e) {
-              if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('${l10n.error}: $e')),
-                );
-              }
-            }
-          },
-        ),
+        if (provider.isConnected)
+          MessageInput(
+            controller: _messageController,
+            hintText: l10n.broadcastToSvetHint,
+            maxLength: provider.nodeStatus?.maxPublicLength,
+            sending: _sending,
+            onSend: (text) => _send(context, provider, 'svet', text),
+          ),
       ],
+    );
+  }
+
+  Future<void> _send(BuildContext context, BluetoothProvider provider, String to, String text) async {
+    final l10n = AppLocalizations.of(context)!;
+    if (text.trim().isEmpty || _sending) return;
+
+    setState(() => _sending = true);
+    final result = await provider.sendMessage(to, text.trim());
+    if (!mounted) return;
+    setState(() => _sending = false);
+
+    if (result.ok) {
+      _messageController.clear();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${l10n.failedToSendMessage}: ${result.error ?? ''}')),
+      );
+    }
+  }
+
+  Widget _buildEmptyState(BuildContext context, IconData icon, String title, String subtitle) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 64, color: Colors.grey[300]),
+            const SizedBox(height: 16),
+            Text(
+              title,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Colors.grey[600]),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              subtitle,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey[500]),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget _buildDirectMessagesView(BuildContext context, BluetoothProvider provider) {
     final l10n = AppLocalizations.of(context)!;
-    
-    // Get known nodes and organize conversations
-    // Filter out the current node's address (you can't message yourself)
-    final currentNodeAddress = provider.nodeStatus?.address;
-    final knownNodes = <String>['dale@dale', 'dale2@dale'] // TODO: Get from provider
-        .where((node) => node != currentNodeAddress)
+    final ownAddress = provider.nodeStatus?.address;
+    final query = _search.toLowerCase();
+    bool matches(String address) => query.isEmpty || address.toLowerCase().contains(query);
+
+    final partners = provider.conversationPartners.where(matches).toList();
+    final nodesByAddress = {for (final n in provider.knownNodes) n.address: n};
+    final otherNodes = provider.knownNodes
+        .where((n) => n.address != ownAddress && !partners.contains(n.address) && matches(n.address))
         .toList();
-    
-    final conversationPartners = _directMessages
-        .map((msg) => msg.isSent ? msg.to : msg.from)
-        .where((addr) => addr != null && addr != l10n.you)
-        .cast<String>()
-        .toSet()
-        .toList();
-    
-    final nodesWithoutConversation = knownNodes
-        .where((node) => !conversationPartners.contains(node))
-        .toList();
-    
+
     return Column(
       children: [
-        // Search bar
+        if (!provider.isConnected) _buildNotConnectedBanner(context),
         Container(
           padding: const EdgeInsets.all(8),
           color: Colors.grey[100],
@@ -213,294 +180,251 @@ class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProvid
               fillColor: Colors.white,
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             ),
-            onChanged: (value) {
-              // TODO: Implement search filtering
-            },
+            onChanged: (value) => setState(() => _search = value.trim()),
           ),
         ),
-        
-        // Available nodes list
         Expanded(
-          child: ListView(
-            children: [
-              // Nodes with existing conversations
-              if (conversationPartners.isNotEmpty) ...[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                  child: Text(
-                    l10n.recentConversations,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: Colors.grey[600],
-                      fontWeight: FontWeight.bold,
-                    ),
+          child: RefreshIndicator(
+            onRefresh: () async {
+              if (provider.isConnected) await provider.refreshKnownNodes();
+            },
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              children: [
+                if (partners.isNotEmpty) ...[
+                  _sectionTitle(context, l10n.recentConversations),
+                  ...partners.map((address) => _buildNodeListItem(
+                        context,
+                        provider,
+                        address,
+                        node: nodesByAddress[address],
+                      )),
+                ],
+                if (otherNodes.isNotEmpty) ...[
+                  _sectionTitle(context, l10n.availableNodes),
+                  ...otherNodes.map((node) => _buildNodeListItem(
+                        context,
+                        provider,
+                        node.address,
+                        node: node,
+                      )),
+                ],
+                if (partners.isEmpty && otherNodes.isEmpty)
+                  _buildEmptyState(
+                    context,
+                    Icons.people_outline,
+                    l10n.noNodesAvailable,
+                    l10n.waitForNodeDiscovery,
                   ),
-                ),
-                ...conversationPartners.map((node) => _buildNodeListItem(
-                  context,
-                  node,
-                  hasConversation: true,
-                  onTap: () => _openConversation(context, provider, node),
-                )),
               ],
-              
-              // Nodes without conversations
-              if (nodesWithoutConversation.isNotEmpty) ...[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                  child: Text(
-                    l10n.availableNodes,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: Colors.grey[600],
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                ...nodesWithoutConversation.map((node) => _buildNodeListItem(
-                  context,
-                  node,
-                  hasConversation: false,
-                  onTap: () => _openConversation(context, provider, node),
-                )),
-              ],
-              
-              // Empty state
-              if (knownNodes.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Column(
-                    children: [
-                      Icon(Icons.people_outline, size: 64, color: Colors.grey[300]),
-                      const SizedBox(height: 16),
-                      Text(
-                        l10n.noNodesAvailable,
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Colors.grey[600],
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        l10n.waitForNodeDiscovery,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Colors.grey[500],
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                ),
-            ],
+            ),
           ),
         ),
       ],
     );
   }
-  
-  Widget _buildNodeListItem(
-    BuildContext context,
-    String nodeAddress, {
-    required bool hasConversation,
-    required VoidCallback onTap,
-  }) {
-    final l10n = AppLocalizations.of(context)!;
-    
-    // Get last message with this node
-    final lastMessage = hasConversation
-        ? _directMessages
-            .where((msg) => msg.from == nodeAddress || msg.to == nodeAddress)
-            .lastOrNull
-        : null;
-    
-    return ListTile(
-      leading: Stack(
-        children: [
-          CircleAvatar(
-            backgroundColor: hasConversation ? Colors.blue[100] : Colors.grey[200],
-            child: Icon(
-              Icons.person,
-              color: hasConversation ? Colors.blue[700] : Colors.grey[500],
+
+  Widget _sectionTitle(BuildContext context, String text) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              color: Colors.grey[600],
+              fontWeight: FontWeight.bold,
             ),
-          ),
-          if (!hasConversation)
-            Positioned(
-              right: 0,
-              bottom: 0,
-              child: Container(
-                width: 12,
-                height: 12,
-                decoration: BoxDecoration(
-                  color: Colors.grey[400],
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2),
-                ),
-              ),
-            ),
-        ],
-      ),
-      title: Text(
-        nodeAddress,
-        style: TextStyle(
-          fontWeight: hasConversation ? FontWeight.bold : FontWeight.normal,
-        ),
-      ),
-      subtitle: lastMessage != null
-          ? Text(
-              lastMessage.message,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: Colors.grey[600]),
-            )
-          : Text(
-              l10n.noMessagesYet,
-              style: TextStyle(
-                color: Colors.grey[500],
-                fontStyle: FontStyle.italic,
-              ),
-            ),
-      trailing: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          if (lastMessage != null)
-            Text(
-              _formatTime(lastMessage.timestamp),
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey[500],
-              ),
-            ),
-          if (!hasConversation)
-            Icon(Icons.chat_bubble_outline, size: 16, color: Colors.grey[400]),
-        ],
-      ),
-      onTap: onTap,
-    );
-  }
-  
-  void _openConversation(BuildContext context, BluetoothProvider provider, String nodeAddress) {
-    final l10n = AppLocalizations.of(context)!;
-    
-    // Filter messages for this conversation
-    final conversationMessages = _directMessages
-        .where((msg) => msg.from == nodeAddress || msg.to == nodeAddress)
-        .toList();
-    
-    // Navigate to conversation screen
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => _ConversationScreen(
-          nodeAddress: nodeAddress,
-          messages: conversationMessages,
-          provider: provider,
-          onSendMessage: (text) async {
-            if (text.trim().isEmpty) return;
-            
-            final success = await provider.sendMessage(nodeAddress, text);
-            if (success) {
-              setState(() {
-                _directMessages.add(ChatMessage(
-                  from: l10n.you,
-                  to: nodeAddress,
-                  message: text,
-                  timestamp: DateTime.now(),
-                  isSent: true,
-                ));
-              });
-            }
-          },
-        ),
       ),
     );
   }
 
-  Widget _buildMessageBubble(ChatMessage message, bool isDirect) {
-    final isOwn = message.isSent;
-    
+  Widget _buildNodeListItem(
+    BuildContext context,
+    BluetoothProvider provider,
+    String address, {
+    KnownNode? node,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+    final conversation = provider.conversationWith(address);
+    final lastMessage = conversation.isNotEmpty ? conversation.last : null;
+    final hasConversation = lastMessage != null;
+
+    String subtitle;
+    if (lastMessage != null) {
+      subtitle = lastMessage.text;
+    } else if (node != null) {
+      subtitle = node.isNeighbour
+          ? '${l10n.nearby} · ${node.rssi} dBm'
+          : '${node.hops} ${l10n.hopsAway}';
+    } else {
+      subtitle = l10n.noMessagesYet;
+    }
+
+    return ListTile(
+      leading: CircleAvatar(
+        backgroundColor: hasConversation ? Colors.blue[100] : Colors.grey[200],
+        child: Icon(
+          node?.stationary == true ? Icons.cell_tower : Icons.person,
+          color: hasConversation ? Colors.blue[700] : Colors.grey[600],
+        ),
+      ),
+      title: Text(
+        address,
+        style: TextStyle(fontWeight: hasConversation ? FontWeight.bold : FontWeight.normal),
+      ),
+      subtitle: Text(
+        subtitle,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(color: Colors.grey[600]),
+      ),
+      trailing: lastMessage != null
+          ? Text(formatMessageTime(lastMessage.timestamp),
+              style: TextStyle(fontSize: 12, color: Colors.grey[500]))
+          : Icon(Icons.chat_bubble_outline, size: 16, color: Colors.grey[400]),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => ConversationScreen(nodeAddress: address)),
+      ),
+    );
+  }
+}
+
+String formatMessageTime(DateTime time) {
+  final now = DateTime.now();
+  final hm = '${time.hour}:${time.minute.toString().padLeft(2, '0')}';
+  if (time.year == now.year && time.month == now.month && time.day == now.day) {
+    return hm;
+  }
+  return '${time.day}.${time.month}. $hm';
+}
+
+/// One message bubble with sender, time and, for own messages, the
+/// delivery status reported by the node.
+class MessageBubble extends StatelessWidget {
+  final MeshMessage message;
+  final bool showSender;
+
+  const MessageBubble({super.key, required this.message, this.showSender = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isOwn = message.isOutgoing;
+    final Color background = message.isEmergency
+        ? Colors.red[100]!
+        : (isOwn ? Colors.blue[500]! : Colors.grey[200]!);
+    final Color textColor = isOwn && !message.isEmergency ? Colors.white : Colors.black87;
+    final Color metaColor = isOwn && !message.isEmergency ? Colors.white70 : Colors.black54;
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
         mainAxisAlignment: isOwn ? MainAxisAlignment.end : MainAxisAlignment.start,
         children: [
-          if (!isOwn) ...[
-            CircleAvatar(
-              radius: 16,
-              backgroundColor: Colors.blue[100],
-              child: Text(
-                message.from[0].toUpperCase(),
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-              ),
-            ),
-            const SizedBox(width: 8),
-          ],
-          
           Flexible(
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
               decoration: BoxDecoration(
-                color: isOwn ? Colors.blue[500] : Colors.grey[200],
+                color: background,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (!isOwn)
+                  if (message.isEmergency)
                     Text(
-                      message.from,
+                      l10n.emergency,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: isOwn ? Colors.white70 : Colors.black87,
+                        color: Colors.red[800],
                       ),
                     ),
-                  if (isDirect && message.to != null && !isOwn)
+                  if (showSender && !isOwn)
                     Text(
-                      '→ ${message.to}',
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: isOwn ? Colors.white60 : Colors.black54,
-                      ),
+                      message.from,
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                     ),
-                  const SizedBox(height: 4),
-                  Text(
-                    message.message,
-                    style: TextStyle(
-                      color: isOwn ? Colors.white : Colors.black87,
-                    ),
-                  ),
                   const SizedBox(height: 2),
-                  Text(
-                    _formatTime(message.timestamp),
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: isOwn ? Colors.white60 : Colors.black54,
-                    ),
+                  Text(message.text, style: TextStyle(color: textColor)),
+                  const SizedBox(height: 2),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _meta(l10n),
+                        style: TextStyle(fontSize: 10, color: metaColor),
+                      ),
+                      if (isOwn) ...[
+                        const SizedBox(width: 4),
+                        _statusIcon(metaColor),
+                      ],
+                    ],
                   ),
                 ],
               ),
             ),
           ),
-          
-          if (isOwn) ...[
-            const SizedBox(width: 8),
-            CircleAvatar(
-              radius: 16,
-              backgroundColor: Colors.blue[700],
-              child: const Icon(Icons.person, size: 16, color: Colors.white),
-            ),
-          ],
         ],
       ),
     );
   }
 
-  Widget _buildMessageInput(
-    BuildContext context,
-    BluetoothProvider provider, {
-    required String hintText,
-    bool showRecipient = false,
-    required Function(String) onSend,
-  }) {
+  String _meta(AppLocalizations l10n) {
+    final time = formatMessageTime(message.timestamp);
+    if (message.isOutgoing) {
+      switch (message.status) {
+        case MessageStatus.queued:
+          return '$time · ${l10n.messageQueued}';
+        case MessageStatus.delivered:
+          return '$time · ${l10n.messageDelivered}';
+        case MessageStatus.failed:
+          return '$time · ${l10n.messageFailed}';
+        default:
+          return time;
+      }
+    }
+    final hops = message.hops;
+    if (hops != null) {
+      // Distance in radio hops: 1 means the node heard the sender itself.
+      return hops <= 1 ? '$time · ${l10n.nearby}' : '$time · $hops ${l10n.hopsAway}';
+    }
+    return time;
+  }
+
+  Widget _statusIcon(Color color) {
+    switch (message.status) {
+      case MessageStatus.queued:
+        return Icon(Icons.schedule, size: 12, color: color);
+      case MessageStatus.delivered:
+        return Icon(Icons.done_all, size: 12, color: color);
+      case MessageStatus.failed:
+        return Icon(Icons.error_outline, size: 12, color: Colors.red[200]);
+      default:
+        return Icon(Icons.done, size: 12, color: color);
+    }
+  }
+}
+
+/// Text field with a send button.
+class MessageInput extends StatelessWidget {
+  final TextEditingController controller;
+  final String hintText;
+  final int? maxLength;
+  final bool sending;
+  final void Function(String) onSend;
+
+  const MessageInput({
+    super.key,
+    required this.controller,
+    required this.hintText,
+    required this.onSend,
+    this.maxLength,
+    this.sending = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
@@ -518,107 +442,60 @@ class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProvid
           children: [
             Expanded(
               child: TextField(
-                controller: _messageController,
+                controller: controller,
+                // The node counts bytes; Cyrillic letters take two, so this
+                // limit is a hint and the node has the final word.
+                maxLength: maxLength,
                 decoration: InputDecoration(
                   hintText: hintText,
+                  counterText: '',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(24),
                     borderSide: BorderSide.none,
                   ),
                   filled: true,
                   fillColor: Colors.grey[100],
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 10,
-                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 ),
                 textInputAction: TextInputAction.send,
-                onSubmitted: (text) => onSend(text),
+                onSubmitted: sending ? null : onSend,
               ),
             ),
             const SizedBox(width: 8),
             CircleAvatar(
               backgroundColor: Colors.blue[500],
-              child: IconButton(
-                icon: const Icon(Icons.send, color: Colors.white, size: 20),
-                onPressed: () => onSend(_messageController.text),
-              ),
+              child: sending
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                    )
+                  : IconButton(
+                      icon: const Icon(Icons.send, color: Colors.white, size: 20),
+                      onPressed: () => onSend(controller.text),
+                    ),
             ),
           ],
         ),
       ),
     );
   }
-
-  Future<String?> _showRecipientDialog(BuildContext context, BluetoothProvider provider) async {
-    final l10n = AppLocalizations.of(context)!;
-    
-    // TODO: Get actual known nodes from provider
-    final nodes = <String>['dale@dale', 'dale2@dale']; // Mock data
-    
-    return showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.selectRecipient),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: nodes.map((node) => ListTile(
-            leading: const Icon(Icons.person),
-            title: Text(node),
-            onTap: () => Navigator.pop(context, node),
-          )).toList(),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel),
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _formatTime(DateTime time) {
-    return '${time.hour}:${time.minute.toString().padLeft(2, '0')}';
-  }
 }
 
-class ChatMessage {
-  final String from;
-  final String? to;
-  final String message;
-  final DateTime timestamp;
-  final bool isSent;
-
-  ChatMessage({
-    required this.from,
-    this.to,
-    required this.message,
-    required this.timestamp,
-    this.isSent = false,
-  });
-}
-
-// Conversation screen for direct messaging
-class _ConversationScreen extends StatefulWidget {
+/// Direct conversation with one address. Stays open after sending and
+/// updates as replies and delivery receipts arrive.
+class ConversationScreen extends StatefulWidget {
   final String nodeAddress;
-  final List<ChatMessage> messages;
-  final BluetoothProvider provider;
-  final Function(String) onSendMessage;
 
-  const _ConversationScreen({
-    required this.nodeAddress,
-    required this.messages,
-    required this.provider,
-    required this.onSendMessage,
-  });
+  const ConversationScreen({super.key, required this.nodeAddress});
 
   @override
-  State<_ConversationScreen> createState() => _ConversationScreenState();
+  State<ConversationScreen> createState() => _ConversationScreenState();
 }
 
-class _ConversationScreenState extends State<_ConversationScreen> {
+class _ConversationScreenState extends State<ConversationScreen> {
   final TextEditingController _messageController = TextEditingController();
+  bool _sending = false;
 
   @override
   void dispose() {
@@ -626,179 +503,88 @@ class _ConversationScreenState extends State<_ConversationScreen> {
     super.dispose();
   }
 
+  Future<void> _send(BluetoothProvider provider, String text) async {
+    final l10n = AppLocalizations.of(context)!;
+    if (text.trim().isEmpty || _sending) return;
+
+    setState(() => _sending = true);
+    final result = await provider.sendMessage(widget.nodeAddress, text.trim());
+    if (!mounted) return;
+    setState(() => _sending = false);
+
+    if (result.ok) {
+      _messageController.clear();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${l10n.failedToSendMessage}: ${result.error ?? ''}')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(widget.nodeAddress),
-            Text(
-              l10n.directMessage,
-              style: const TextStyle(fontSize: 12),
-            ),
-          ],
-        ),
-      ),
-      body: Column(
-        children: [
-          // Messages
-          Expanded(
-            child: widget.messages.isEmpty
-                ? Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.chat_bubble_outline, size: 64, color: Colors.grey[300]),
-                        const SizedBox(height: 16),
-                        Text(
-                          l10n.startConversation,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: Colors.grey[600],
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                : ListView.builder(
-                    reverse: true,
-                    padding: const EdgeInsets.all(16),
-                    itemCount: widget.messages.length,
-                    itemBuilder: (context, index) {
-                      final message = widget.messages[widget.messages.length - 1 - index];
-                      return _buildMessageBubble(message);
-                    },
-                  ),
-          ),
-          
-          // Input
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 4,
-                  offset: const Offset(0, -2),
-                ),
+    return Consumer<BluetoothProvider>(
+      builder: (context, provider, _) {
+        final messages = provider.conversationWith(widget.nodeAddress);
+
+        return Scaffold(
+          appBar: AppBar(
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(widget.nodeAddress),
+                Text(l10n.directMessage, style: const TextStyle(fontSize: 12)),
               ],
             ),
-            child: SafeArea(
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _messageController,
-                      decoration: InputDecoration(
-                        hintText: l10n.typeMessage,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(24),
-                          borderSide: BorderSide.none,
+          ),
+          body: Column(
+            children: [
+              Expanded(
+                child: messages.isEmpty
+                    ? Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.chat_bubble_outline, size: 64, color: Colors.grey[300]),
+                            const SizedBox(height: 16),
+                            Text(
+                              l10n.startConversation,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge
+                                  ?.copyWith(color: Colors.grey[600]),
+                            ),
+                          ],
                         ),
-                        filled: true,
-                        fillColor: Colors.grey[100],
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 10,
-                        ),
+                      )
+                    : ListView.builder(
+                        reverse: true,
+                        padding: const EdgeInsets.all(16),
+                        itemCount: messages.length,
+                        itemBuilder: (context, index) =>
+                            MessageBubble(message: messages[messages.length - 1 - index]),
                       ),
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (text) {
-                        widget.onSendMessage(text);
-                        _messageController.clear();
-                        Navigator.pop(context);
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  CircleAvatar(
-                    backgroundColor: Colors.blue[500],
-                    child: IconButton(
-                      icon: const Icon(Icons.send, color: Colors.white, size: 20),
-                      onPressed: () {
-                        widget.onSendMessage(_messageController.text);
-                        _messageController.clear();
-                        Navigator.pop(context);
-                      },
-                    ),
-                  ),
-                ],
               ),
-            ),
+              if (provider.isConnected)
+                MessageInput(
+                  controller: _messageController,
+                  hintText: l10n.typeMessage,
+                  sending: _sending,
+                  onSend: (text) => _send(provider, text),
+                )
+              else
+                Container(
+                  width: double.infinity,
+                  color: Colors.orange[50],
+                  padding: const EdgeInsets.all(12),
+                  child: SafeArea(child: Text(l10n.connectToSendMessages)),
+                ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
-  }
-
-  Widget _buildMessageBubble(ChatMessage message) {
-    final isOwn = message.isSent;
-    final l10n = AppLocalizations.of(context)!;
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Row(
-        mainAxisAlignment: isOwn ? MainAxisAlignment.end : MainAxisAlignment.start,
-        children: [
-          if (!isOwn) ...[
-            CircleAvatar(
-              radius: 16,
-              backgroundColor: Colors.blue[100],
-              child: Text(
-                message.from[0].toUpperCase(),
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-              ),
-            ),
-            const SizedBox(width: 8),
-          ],
-          
-          Flexible(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
-                color: isOwn ? Colors.blue[500] : Colors.grey[200],
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    message.message,
-                    style: TextStyle(
-                      color: isOwn ? Colors.white : Colors.black87,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    _formatTime(message.timestamp),
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: isOwn ? Colors.white60 : Colors.black54,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          
-          if (isOwn) ...[
-            const SizedBox(width: 8),
-            CircleAvatar(
-              radius: 16,
-              backgroundColor: Colors.blue[700],
-              child: const Icon(Icons.person, size: 16, color: Colors.white),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  String _formatTime(DateTime time) {
-    return '${time.hour}:${time.minute.toString().padLeft(2, '0')}';
   }
 }

@@ -295,4 +295,22 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get failedToSendMessage => 'Слање поруке неуспешно';
+
+  @override
+  String get messageQueued => 'Шаље се…';
+
+  @override
+  String get messageDelivered => 'Испоручено';
+
+  @override
+  String get messageFailed => 'Није испоручено';
+
+  @override
+  String get emergency => 'ХИТНО';
+
+  @override
+  String get nearby => 'У домету';
+
+  @override
+  String get hopsAway => 'скока';
 }

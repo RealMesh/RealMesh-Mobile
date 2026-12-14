@@ -655,6 +655,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to send message'**
   String get failedToSendMessage;
+
+  /// Message is waiting in the node radio queue
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get messageQueued;
+
+  /// The destination confirmed the message
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get messageDelivered;
+
+  /// No confirmation after all retries
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered'**
+  String get messageFailed;
+
+  /// Label on emergency messages
+  ///
+  /// In en, this message translates to:
+  /// **'EMERGENCY'**
+  String get emergency;
+
+  /// Node heard directly by the radio
+  ///
+  /// In en, this message translates to:
+  /// **'In range'**
+  String get nearby;
+
+  /// Suffix after a hop count, e.g. 2 hops
+  ///
+  /// In en, this message translates to:
+  /// **'hops'**
+  String get hopsAway;
 }
 
 class _AppLocalizationsDelegate

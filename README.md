@@ -35,7 +35,11 @@ A Flutter mobile application for connecting to and managing RealMesh nodes via B
 - View radio configuration (frequency, bandwidth, SF, TX power)
 - Track message statistics (sent, received, errors)
 - Send messages to public channel "svet" (world/everyone)
-- Send direct messages to specific nodes
+- Send direct messages to specific nodes, with per-message status and resend
+- Private channels, shared by QR code; your own address as a QR code
+- Remote admin of backbone nodes (status, settings, restart)
+- Home Assistant (MQTT) bridge settings for a node on Wi-Fi
+- Map of nodes that share a position, with battery and temperature
 
 ### 🔧 RealMesh Firmware Integration
 

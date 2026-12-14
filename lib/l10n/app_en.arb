@@ -436,5 +436,93 @@
     "openMap": "Open map",
     "@openMap": {
         "description": "Opens the position from an SOS in a map app"
+    },
+    "nodeSettingsNotConnected": "Connect to a node to change its settings.",
+    "@nodeSettingsNotConnected": {
+        "description": "Shown in node settings without a connection"
+    },
+    "nodeName": "Name",
+    "@nodeName": {
+        "description": "Node name field"
+    },
+    "nodeSubdomain": "Subdomain",
+    "@nodeSubdomain": {
+        "description": "Node subdomain field"
+    },
+    "saveName": "Save name",
+    "@saveName": {
+        "description": "Button that stores a new node name"
+    },
+    "nameRebootHint": "The new name is used after a restart.",
+    "@nameRebootHint": {
+        "description": "Hint under the name fields"
+    },
+    "roleStationary": "Stationary node",
+    "@roleStationary": {
+        "description": "Switch for the stationary role"
+    },
+    "roleStationaryHint": "Always on, in a fixed place (a roof, at home). Other nodes send through it.",
+    "@roleStationaryHint": {
+        "description": "Explains the stationary role"
+    },
+    "transmitPower": "Transmit power",
+    "@transmitPower": {
+        "description": "Transmit power setting"
+    },
+    "transmitPowerHint": "Lower power saves battery, higher power reaches further.",
+    "@transmitPowerHint": {
+        "description": "Hint under the power slider"
+    },
+    "radioProfile": "Radio profile",
+    "@radioProfile": {
+        "description": "Radio profile setting"
+    },
+    "profileLong": "Long range (SF12)",
+    "@profileLong": {
+        "description": "SF12 profile"
+    },
+    "profileMedium": "Medium (SF10)",
+    "@profileMedium": {
+        "description": "SF10 profile"
+    },
+    "profileFast": "Fast (SF9)",
+    "@profileFast": {
+        "description": "SF9 profile"
+    },
+    "profileLongHint": "Reaches furthest, slowest.",
+    "@profileLongHint": {
+        "description": "SF12 description"
+    },
+    "profileMediumHint": "About 4 times faster, a little less range.",
+    "@profileMediumHint": {
+        "description": "SF10 description"
+    },
+    "profileFastHint": "About 8 times faster, shorter range.",
+    "@profileFastHint": {
+        "description": "SF9 description"
+    },
+    "profileWarning": "Every node in your network must use the same profile, or they won't hear each other. The change applies after a restart.",
+    "@profileWarning": {
+        "description": "Warning about changing the radio profile"
+    },
+    "restartNode": "Restart node",
+    "@restartNode": {
+        "description": "Button that restarts the node"
+    },
+    "restartRequired": "Restart the node to use the new settings.",
+    "@restartRequired": {
+        "description": "Shown when a setting needs a restart"
+    },
+    "settingsSaved": "Saved",
+    "@settingsSaved": {
+        "description": "A setting was stored"
+    },
+    "nodeRestarting": "The node is restarting. Connect again in a few seconds.",
+    "@nodeRestarting": {
+        "description": "After asking the node to restart"
+    },
+    "openNodeSettings": "Name, role, power and radio of the connected node",
+    "@openNodeSettings": {
+        "description": "Subtitle of the node settings entry"
     }
 }

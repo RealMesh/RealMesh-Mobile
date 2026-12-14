@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/known_node.dart';
 import '../models/mesh_message.dart';
 import '../models/realmesh_device.dart';
+import '../models/node_settings.dart';
 import '../models/node_status.dart';
 import '../services/frame_assembler.dart';
 import '../services/location_service.dart';
@@ -705,6 +706,39 @@ class BluetoothProvider extends ChangeNotifier {
     _trimAndSaveMessages();
     notifyListeners();
     return SendResult.ok(id);
+  }
+
+  /// What can be changed on the node (name, role, power, radio profile).
+  Future<NodeSettings?> getNodeSettings() async {
+    final response = await sendCommand('settings');
+    final data = response?['data'];
+    if (response?['success'] == true && data is Map<String, dynamic>) {
+      return NodeSettings.fromJson(data);
+    }
+    return null;
+  }
+
+  /// Changes any of: 'txPower' (int), 'stationary' (bool), 'radioProfile'
+  /// ('long', 'medium', 'fast'). Returns the error, or null when stored.
+  Future<String?> applyNodeSettings(Map<String, dynamic> changes) async {
+    final response = await sendCommand('setSettings', changes);
+    if (response?['success'] == true) {
+      unawaited(getNodeStatus());
+      return null;
+    }
+    return response?['error']?.toString() ?? _lastError;
+  }
+
+  /// Stores a new name; the node uses it after a restart.
+  Future<String?> changeNodeName(String name, String subdomain) async {
+    final response = await sendCommand('changeName', {'nodeId': name, 'subdomain': subdomain});
+    return response?['success'] == true ? null : (response?['error']?.toString() ?? _lastError);
+  }
+
+  /// Asks the node to restart. The connection drops right after.
+  Future<bool> rebootNode() async {
+    final response = await sendCommand('reboot');
+    return response?['success'] == true;
   }
 
   Future<Map<String, dynamic>?> getNetworkStats() async {

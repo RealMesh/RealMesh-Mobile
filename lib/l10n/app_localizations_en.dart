@@ -340,4 +340,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openMap => 'Open map';
+
+  @override
+  String get nodeSettingsNotConnected => 'Connect to a node to change its settings.';
+
+  @override
+  String get nodeName => 'Name';
+
+  @override
+  String get nodeSubdomain => 'Subdomain';
+
+  @override
+  String get saveName => 'Save name';
+
+  @override
+  String get nameRebootHint => 'The new name is used after a restart.';
+
+  @override
+  String get roleStationary => 'Stationary node';
+
+  @override
+  String get roleStationaryHint => 'Always on, in a fixed place (a roof, at home). Other nodes send through it.';
+
+  @override
+  String get transmitPower => 'Transmit power';
+
+  @override
+  String get transmitPowerHint => 'Lower power saves battery, higher power reaches further.';
+
+  @override
+  String get radioProfile => 'Radio profile';
+
+  @override
+  String get profileLong => 'Long range (SF12)';
+
+  @override
+  String get profileMedium => 'Medium (SF10)';
+
+  @override
+  String get profileFast => 'Fast (SF9)';
+
+  @override
+  String get profileLongHint => 'Reaches furthest, slowest.';
+
+  @override
+  String get profileMediumHint => 'About 4 times faster, a little less range.';
+
+  @override
+  String get profileFastHint => 'About 8 times faster, shorter range.';
+
+  @override
+  String get profileWarning => 'Every node in your network must use the same profile, or they won\'t hear each other. The change applies after a restart.';
+
+  @override
+  String get restartNode => 'Restart node';
+
+  @override
+  String get restartRequired => 'Restart the node to use the new settings.';
+
+  @override
+  String get settingsSaved => 'Saved';
+
+  @override
+  String get nodeRestarting => 'The node is restarting. Connect again in a few seconds.';
+
+  @override
+  String get openNodeSettings => 'Name, role, power and radio of the connected node';
 }

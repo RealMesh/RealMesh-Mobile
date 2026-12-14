@@ -340,4 +340,70 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get openMap => 'Отвори мапу';
+
+  @override
+  String get nodeSettingsNotConnected => 'Повежи се са чвором да би мењао његова подешавања.';
+
+  @override
+  String get nodeName => 'Име';
+
+  @override
+  String get nodeSubdomain => 'Поддомен';
+
+  @override
+  String get saveName => 'Сачувај име';
+
+  @override
+  String get nameRebootHint => 'Ново име важи после рестарта.';
+
+  @override
+  String get roleStationary => 'Стационарни чвор';
+
+  @override
+  String get roleStationaryHint => 'Увек укључен, на сталном месту (кров, кућа). Други чворови шаљу преко њега.';
+
+  @override
+  String get transmitPower => 'Снага предајника';
+
+  @override
+  String get transmitPowerHint => 'Мања снага штеди батерију, већа даље досеже.';
+
+  @override
+  String get radioProfile => 'Радио профил';
+
+  @override
+  String get profileLong => 'Највећи домет (SF12)';
+
+  @override
+  String get profileMedium => 'Средње (SF10)';
+
+  @override
+  String get profileFast => 'Брзо (SF9)';
+
+  @override
+  String get profileLongHint => 'Најдаље стиже, најспорије.';
+
+  @override
+  String get profileMediumHint => 'Око 4 пута брже, мало мањи домет.';
+
+  @override
+  String get profileFastHint => 'Око 8 пута брже, мањи домет.';
+
+  @override
+  String get profileWarning => 'Сви чворови у мрежи морају да користе исти профил, иначе се неће чути. Промена важи после рестарта.';
+
+  @override
+  String get restartNode => 'Рестартуј чвор';
+
+  @override
+  String get restartRequired => 'Рестартуј чвор да би нова подешавања почела да важе.';
+
+  @override
+  String get settingsSaved => 'Сачувано';
+
+  @override
+  String get nodeRestarting => 'Чвор се рестартује. Повежи се поново за неколико секунди.';
+
+  @override
+  String get openNodeSettings => 'Име, улога, снага и радио повезаног чвора';
 }

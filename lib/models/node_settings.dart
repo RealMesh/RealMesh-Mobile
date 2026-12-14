@@ -1,0 +1,57 @@
+/// Answer to the "settings" command: what the user can change on the node.
+class NodeSettings {
+  final String name;
+  final String subdomain;
+  final bool stationary;
+  final int txPower;
+  final int txPowerMin;
+  final int txPowerMax;
+
+  /// Profile stored for the next start, and the one the radio uses now
+  final String radioProfile;
+  final String activeRadioProfile;
+  final List<String> profiles;
+
+  const NodeSettings({
+    required this.name,
+    required this.subdomain,
+    required this.stationary,
+    required this.txPower,
+    required this.txPowerMin,
+    required this.txPowerMax,
+    required this.radioProfile,
+    required this.activeRadioProfile,
+    required this.profiles,
+  });
+
+  bool get restartNeeded => radioProfile != activeRadioProfile;
+
+  factory NodeSettings.fromJson(Map<String, dynamic> json) {
+    int i(String key, int fallback) => (json[key] as num?)?.toInt() ?? fallback;
+    return NodeSettings(
+      name: json['name']?.toString() ?? '',
+      subdomain: json['subdomain']?.toString() ?? '',
+      stationary: json['stationary'] == true,
+      txPower: i('txPower', 20),
+      txPowerMin: i('txPowerMin', 2),
+      txPowerMax: i('txPowerMax', 22),
+      radioProfile: json['radioProfile']?.toString() ?? 'long',
+      activeRadioProfile: json['activeRadioProfile']?.toString() ?? 'long',
+      profiles: (json['profiles'] as List<dynamic>? ?? const ['long', 'medium', 'fast'])
+          .map((e) => e.toString())
+          .toList(),
+    );
+  }
+
+  NodeSettings copyWith({bool? stationary, int? txPower, String? radioProfile}) => NodeSettings(
+        name: name,
+        subdomain: subdomain,
+        stationary: stationary ?? this.stationary,
+        txPower: txPower ?? this.txPower,
+        txPowerMin: txPowerMin,
+        txPowerMax: txPowerMax,
+        radioProfile: radioProfile ?? this.radioProfile,
+        activeRadioProfile: activeRadioProfile,
+        profiles: profiles,
+      );
+}

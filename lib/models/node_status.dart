@@ -71,7 +71,7 @@ class NodeStatus {
       errors: i(['errors']),
       radioFrequency: d('frequency'),
       radioBandwidth: d('bandwidth'),
-      radioSf: i(['sf']),
+      radioSf: i(['spreadingFactor', 'sf']),
       radioTxPower: i(['txPower', 'tx_power']),
       firmwareVersion: json['firmware']?.toString(),
       protocolVersion: i(['protocol']),

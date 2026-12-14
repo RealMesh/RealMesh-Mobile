@@ -745,6 +745,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open map'**
   String get openMap;
+
+  /// Shown in node settings without a connection
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to a node to change its settings.'**
+  String get nodeSettingsNotConnected;
+
+  /// Node name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nodeName;
+
+  /// Node subdomain field
+  ///
+  /// In en, this message translates to:
+  /// **'Subdomain'**
+  String get nodeSubdomain;
+
+  /// Button that stores a new node name
+  ///
+  /// In en, this message translates to:
+  /// **'Save name'**
+  String get saveName;
+
+  /// Hint under the name fields
+  ///
+  /// In en, this message translates to:
+  /// **'The new name is used after a restart.'**
+  String get nameRebootHint;
+
+  /// Switch for the stationary role
+  ///
+  /// In en, this message translates to:
+  /// **'Stationary node'**
+  String get roleStationary;
+
+  /// Explains the stationary role
+  ///
+  /// In en, this message translates to:
+  /// **'Always on, in a fixed place (a roof, at home). Other nodes send through it.'**
+  String get roleStationaryHint;
+
+  /// Transmit power setting
+  ///
+  /// In en, this message translates to:
+  /// **'Transmit power'**
+  String get transmitPower;
+
+  /// Hint under the power slider
+  ///
+  /// In en, this message translates to:
+  /// **'Lower power saves battery, higher power reaches further.'**
+  String get transmitPowerHint;
+
+  /// Radio profile setting
+  ///
+  /// In en, this message translates to:
+  /// **'Radio profile'**
+  String get radioProfile;
+
+  /// SF12 profile
+  ///
+  /// In en, this message translates to:
+  /// **'Long range (SF12)'**
+  String get profileLong;
+
+  /// SF10 profile
+  ///
+  /// In en, this message translates to:
+  /// **'Medium (SF10)'**
+  String get profileMedium;
+
+  /// SF9 profile
+  ///
+  /// In en, this message translates to:
+  /// **'Fast (SF9)'**
+  String get profileFast;
+
+  /// SF12 description
+  ///
+  /// In en, this message translates to:
+  /// **'Reaches furthest, slowest.'**
+  String get profileLongHint;
+
+  /// SF10 description
+  ///
+  /// In en, this message translates to:
+  /// **'About 4 times faster, a little less range.'**
+  String get profileMediumHint;
+
+  /// SF9 description
+  ///
+  /// In en, this message translates to:
+  /// **'About 8 times faster, shorter range.'**
+  String get profileFastHint;
+
+  /// Warning about changing the radio profile
+  ///
+  /// In en, this message translates to:
+  /// **'Every node in your network must use the same profile, or they won't hear each other. The change applies after a restart.'**
+  String get profileWarning;
+
+  /// Button that restarts the node
+  ///
+  /// In en, this message translates to:
+  /// **'Restart node'**
+  String get restartNode;
+
+  /// Shown when a setting needs a restart
+  ///
+  /// In en, this message translates to:
+  /// **'Restart the node to use the new settings.'**
+  String get restartRequired;
+
+  /// A setting was stored
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get settingsSaved;
+
+  /// After asking the node to restart
+  ///
+  /// In en, this message translates to:
+  /// **'The node is restarting. Connect again in a few seconds.'**
+  String get nodeRestarting;
+
+  /// Subtitle of the node settings entry
+  ///
+  /// In en, this message translates to:
+  /// **'Name, role, power and radio of the connected node'**
+  String get openNodeSettings;
 }
 
 class _AppLocalizationsDelegate

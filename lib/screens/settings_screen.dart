@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/locale_provider.dart';
+import 'node_settings_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -18,6 +19,18 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.router),
+              title: Text(l10n.nodeSettings),
+              subtitle: Text(l10n.openNodeSettings),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const NodeSettingsScreen()),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           _buildLanguageSection(context),
           const SizedBox(height: 16),
           _buildAboutSection(context),

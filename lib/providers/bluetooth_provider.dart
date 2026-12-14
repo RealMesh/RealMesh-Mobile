@@ -15,6 +15,7 @@ import '../models/private_channel.dart';
 import '../models/realmesh_device.dart';
 import '../models/trace_result.dart';
 import '../models/range_test.dart';
+import '../models/mqtt_settings.dart';
 import '../models/node_settings.dart';
 import '../models/node_status.dart';
 import '../services/firmware_image.dart';
@@ -1023,6 +1024,26 @@ class BluetoothProvider extends ChangeNotifier {
       return null;
     }
     return response?['error']?.toString() ?? _lastError;
+  }
+
+  /// MQTT bridge settings and state, or null if the node has no bridge.
+  Future<MqttSettings?> getMqttSettings() async {
+    final response = await sendCommand('mqtt');
+    final data = response?['data'];
+    if (response?['success'] == true && data is Map<String, dynamic>) {
+      return MqttSettings.fromJson(data);
+    }
+    return null;
+  }
+
+  /// Stores MQTT settings. Returns the new settings, or throws the node's error.
+  Future<MqttSettings> applyMqttSettings(Map<String, dynamic> changes) async {
+    final response = await sendCommand('setMqtt', changes);
+    final data = response?['data'];
+    if (response?['success'] == true && data is Map<String, dynamic>) {
+      return MqttSettings.fromJson(data);
+    }
+    throw response?['error']?.toString() ?? _lastError;
   }
 
   /// Stores a new name; the node uses it after a restart.

@@ -107,6 +107,8 @@ class _RemoteAdminScreenState extends State<RemoteAdminScreen> {
         return l10n.adminQueue;
       case 'duty':
         return l10n.adminAirtime;
+      case 'held':
+        return l10n.adminHeld;
       case 'reboot':
         return l10n.restartRequired;
       default:

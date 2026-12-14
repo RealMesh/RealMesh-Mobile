@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../models/node_settings.dart';
 import '../providers/bluetooth_provider.dart';
 import '../services/firmware_image.dart';
+import 'mqtt_screen.dart';
 
 /// Settings stored on the connected node: name, role, power, radio profile.
 class NodeSettingsScreen extends StatefulWidget {
@@ -525,6 +526,18 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                 ),
               ),
             _adminsCard(l10n, theme),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.home_outlined),
+                title: Text(l10n.mqttTile),
+                subtitle: Text(l10n.mqttTileHint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const MqttScreen()),
+                ),
+              ),
+            ),
             if (settings.blePin != 0) _pinCard(l10n, theme, settings),
             _firmwareCard(l10n, theme),
             const SizedBox(height: 8),

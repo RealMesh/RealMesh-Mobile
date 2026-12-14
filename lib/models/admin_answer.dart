@@ -22,7 +22,7 @@ class AdminAnswer {
 
   /// The values to show, in a fixed order, without the command name.
   List<MapEntry<String, String>> get fields {
-    const order = ['v', 'role', 'region', 'tx', 'power', 'encrypt', 'bat', 'mv', 'up', 'nodes', 'queue', 'duty', 'key', 'reboot'];
+    const order = ['v', 'role', 'region', 'tx', 'power', 'encrypt', 'bat', 'mv', 'up', 'nodes', 'queue', 'duty', 'held', 'key', 'reboot'];
     final keys = [...order.where(reply.containsKey), ...reply.keys.where((k) => !order.contains(k) && k != 'c' && k != 'ok' && k != 'err')];
     return [for (final k in keys) MapEntry(k, _format(k, reply[k]))];
   }

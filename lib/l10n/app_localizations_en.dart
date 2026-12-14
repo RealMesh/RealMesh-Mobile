@@ -860,4 +860,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminAddress => 'Address (name@subdomain)';
+
+  @override
+  String get adminHeld => 'Kept for nodes out of reach';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get mqttTitle => 'Home Assistant (MQTT)';
+
+  @override
+  String get mqttTile => 'Home Assistant and MQTT';
+
+  @override
+  String get mqttTileHint =>
+      'Connect this node to your home Wi-Fi and an MQTT server';
+
+  @override
+  String get mqttHint =>
+      'The node joins your Wi-Fi, sends every message it receives to the MQTT server and shows battery and network sensors in Home Assistant by itself. Messages published to the send topic go out over the mesh.';
+
+  @override
+  String get mqttNotSupported =>
+      'This node\'s firmware has no MQTT bridge. Update it to 0.5.0 or newer.';
+
+  @override
+  String get mqttEnabled => 'Bridge on';
+
+  @override
+  String get mqttWifi => 'Wi-Fi';
+
+  @override
+  String get mqttWifiName => 'Wi-Fi name';
+
+  @override
+  String get mqttWifiPassword => 'Wi-Fi password';
+
+  @override
+  String get mqttServer => 'MQTT server';
+
+  @override
+  String get mqttHost => 'Address';
+
+  @override
+  String get mqttPort => 'Port';
+
+  @override
+  String get mqttUser => 'User (optional)';
+
+  @override
+  String get mqttPassword => 'Password (optional)';
+
+  @override
+  String get mqttPrefix => 'Topic prefix';
+
+  @override
+  String get mqttPasswordKept => 'Stored. Leave empty to keep it.';
+
+  @override
+  String get mqttBadPort => 'The port must be a number from 1 to 65535';
+
+  @override
+  String get mqttBadPrefix =>
+      'The prefix can\'t be empty or hold # + / or spaces';
+
+  @override
+  String get mqttNeedsWifiAndServer =>
+      'To turn the bridge on, fill in the Wi-Fi name and the server address';
+
+  @override
+  String get mqttStateOff => 'Off';
+
+  @override
+  String get mqttStateWifi => 'Joining Wi-Fi…';
+
+  @override
+  String get mqttStateBroker => 'On Wi-Fi, reaching the server…';
+
+  @override
+  String get mqttStateOnline => 'Connected to the server';
+
+  @override
+  String get mqttPowerNote =>
+      'Wi-Fi uses much more power than LoRa, so use the bridge on a node that is plugged in.';
 }

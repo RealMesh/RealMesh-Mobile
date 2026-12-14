@@ -1093,5 +1093,109 @@
     "adminAddress": "Address (name@subdomain)",
     "@adminAddress": {
         "description": "Field label"
+    },
+    "adminHeld": "Kept for nodes out of reach",
+    "@adminHeld": {
+        "description": "Messages a backbone keeps (store and forward)"
+    },
+    "saved": "Saved",
+    "@saved": {
+        "description": "Shown after settings are stored"
+    },
+    "mqttTitle": "Home Assistant (MQTT)",
+    "@mqttTitle": {
+        "description": "Title of the MQTT bridge screen"
+    },
+    "mqttTile": "Home Assistant and MQTT",
+    "@mqttTile": {
+        "description": "Node settings entry for the MQTT bridge"
+    },
+    "mqttTileHint": "Connect this node to your home Wi-Fi and an MQTT server",
+    "@mqttTileHint": {
+        "description": "Subtitle of the MQTT entry"
+    },
+    "mqttHint": "The node joins your Wi-Fi, sends every message it receives to the MQTT server and shows battery and network sensors in Home Assistant by itself. Messages published to the send topic go out over the mesh.",
+    "@mqttHint": {
+        "description": "Explanation on the MQTT screen"
+    },
+    "mqttNotSupported": "This node's firmware has no MQTT bridge. Update it to 0.5.0 or newer.",
+    "@mqttNotSupported": {
+        "description": "Shown when the node does not know the mqtt command"
+    },
+    "mqttEnabled": "Bridge on",
+    "@mqttEnabled": {
+        "description": "Switch for the MQTT bridge"
+    },
+    "mqttWifi": "Wi-Fi",
+    "@mqttWifi": {
+        "description": "Section title"
+    },
+    "mqttWifiName": "Wi-Fi name",
+    "@mqttWifiName": {
+        "description": "Field label"
+    },
+    "mqttWifiPassword": "Wi-Fi password",
+    "@mqttWifiPassword": {
+        "description": "Field label"
+    },
+    "mqttServer": "MQTT server",
+    "@mqttServer": {
+        "description": "Section title"
+    },
+    "mqttHost": "Address",
+    "@mqttHost": {
+        "description": "Server host field"
+    },
+    "mqttPort": "Port",
+    "@mqttPort": {
+        "description": "Server port field"
+    },
+    "mqttUser": "User (optional)",
+    "@mqttUser": {
+        "description": "Field label"
+    },
+    "mqttPassword": "Password (optional)",
+    "@mqttPassword": {
+        "description": "Field label"
+    },
+    "mqttPrefix": "Topic prefix",
+    "@mqttPrefix": {
+        "description": "Field label"
+    },
+    "mqttPasswordKept": "Stored. Leave empty to keep it.",
+    "@mqttPasswordKept": {
+        "description": "Helper under a password field"
+    },
+    "mqttBadPort": "The port must be a number from 1 to 65535",
+    "@mqttBadPort": {
+        "description": "Validation error"
+    },
+    "mqttBadPrefix": "The prefix can't be empty or hold # + / or spaces",
+    "@mqttBadPrefix": {
+        "description": "Validation error"
+    },
+    "mqttNeedsWifiAndServer": "To turn the bridge on, fill in the Wi-Fi name and the server address",
+    "@mqttNeedsWifiAndServer": {
+        "description": "Validation error"
+    },
+    "mqttStateOff": "Off",
+    "@mqttStateOff": {
+        "description": "Bridge state"
+    },
+    "mqttStateWifi": "Joining Wi-Fi…",
+    "@mqttStateWifi": {
+        "description": "Bridge state"
+    },
+    "mqttStateBroker": "On Wi-Fi, reaching the server…",
+    "@mqttStateBroker": {
+        "description": "Bridge state"
+    },
+    "mqttStateOnline": "Connected to the server",
+    "@mqttStateOnline": {
+        "description": "Bridge state"
+    },
+    "mqttPowerNote": "Wi-Fi uses much more power than LoRa, so use the bridge on a node that is plugged in.",
+    "@mqttPowerNote": {
+        "description": "Note at the bottom of the MQTT screen"
     }
 }

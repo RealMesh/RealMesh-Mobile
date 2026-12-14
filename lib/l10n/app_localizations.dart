@@ -1681,6 +1681,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Address (name@subdomain)'**
   String get adminAddress;
+
+  /// Messages a backbone keeps (store and forward)
+  ///
+  /// In en, this message translates to:
+  /// **'Kept for nodes out of reach'**
+  String get adminHeld;
+
+  /// Shown after settings are stored
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// Title of the MQTT bridge screen
+  ///
+  /// In en, this message translates to:
+  /// **'Home Assistant (MQTT)'**
+  String get mqttTitle;
+
+  /// Node settings entry for the MQTT bridge
+  ///
+  /// In en, this message translates to:
+  /// **'Home Assistant and MQTT'**
+  String get mqttTile;
+
+  /// Subtitle of the MQTT entry
+  ///
+  /// In en, this message translates to:
+  /// **'Connect this node to your home Wi-Fi and an MQTT server'**
+  String get mqttTileHint;
+
+  /// Explanation on the MQTT screen
+  ///
+  /// In en, this message translates to:
+  /// **'The node joins your Wi-Fi, sends every message it receives to the MQTT server and shows battery and network sensors in Home Assistant by itself. Messages published to the send topic go out over the mesh.'**
+  String get mqttHint;
+
+  /// Shown when the node does not know the mqtt command
+  ///
+  /// In en, this message translates to:
+  /// **'This node\'s firmware has no MQTT bridge. Update it to 0.5.0 or newer.'**
+  String get mqttNotSupported;
+
+  /// Switch for the MQTT bridge
+  ///
+  /// In en, this message translates to:
+  /// **'Bridge on'**
+  String get mqttEnabled;
+
+  /// Section title
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi'**
+  String get mqttWifi;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi name'**
+  String get mqttWifiName;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi password'**
+  String get mqttWifiPassword;
+
+  /// Section title
+  ///
+  /// In en, this message translates to:
+  /// **'MQTT server'**
+  String get mqttServer;
+
+  /// Server host field
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get mqttHost;
+
+  /// Server port field
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get mqttPort;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'User (optional)'**
+  String get mqttUser;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'Password (optional)'**
+  String get mqttPassword;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'Topic prefix'**
+  String get mqttPrefix;
+
+  /// Helper under a password field
+  ///
+  /// In en, this message translates to:
+  /// **'Stored. Leave empty to keep it.'**
+  String get mqttPasswordKept;
+
+  /// Validation error
+  ///
+  /// In en, this message translates to:
+  /// **'The port must be a number from 1 to 65535'**
+  String get mqttBadPort;
+
+  /// Validation error
+  ///
+  /// In en, this message translates to:
+  /// **'The prefix can\'t be empty or hold # + / or spaces'**
+  String get mqttBadPrefix;
+
+  /// Validation error
+  ///
+  /// In en, this message translates to:
+  /// **'To turn the bridge on, fill in the Wi-Fi name and the server address'**
+  String get mqttNeedsWifiAndServer;
+
+  /// Bridge state
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get mqttStateOff;
+
+  /// Bridge state
+  ///
+  /// In en, this message translates to:
+  /// **'Joining Wi-Fi…'**
+  String get mqttStateWifi;
+
+  /// Bridge state
+  ///
+  /// In en, this message translates to:
+  /// **'On Wi-Fi, reaching the server…'**
+  String get mqttStateBroker;
+
+  /// Bridge state
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to the server'**
+  String get mqttStateOnline;
+
+  /// Note at the bottom of the MQTT screen
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi uses much more power than LoRa, so use the bridge on a node that is plugged in.'**
+  String get mqttPowerNote;
 }
 
 class _AppLocalizationsDelegate

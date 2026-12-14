@@ -862,4 +862,87 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get adminAddress => 'Адреса (име@поддомен)';
+
+  @override
+  String get adminHeld => 'Чува за чворове ван домета';
+
+  @override
+  String get saved => 'Сачувано';
+
+  @override
+  String get mqttTitle => 'Home Assistant (MQTT)';
+
+  @override
+  String get mqttTile => 'Home Assistant и MQTT';
+
+  @override
+  String get mqttTileHint => 'Повежи чвор на кућни Wi-Fi и MQTT сервер';
+
+  @override
+  String get mqttHint =>
+      'Чвор се повезује на твој Wi-Fi, шаље сваку примљену поруку MQTT серверу и сам приказује сензоре батерије и мреже у Home Assistant-у. Поруке објављене на send тему иду у мрежу.';
+
+  @override
+  String get mqttNotSupported =>
+      'Фирмвер овог чвора нема MQTT мост. Ажурирај га на 0.5.0 или новији.';
+
+  @override
+  String get mqttEnabled => 'Мост укључен';
+
+  @override
+  String get mqttWifi => 'Wi-Fi';
+
+  @override
+  String get mqttWifiName => 'Назив Wi-Fi мреже';
+
+  @override
+  String get mqttWifiPassword => 'Wi-Fi лозинка';
+
+  @override
+  String get mqttServer => 'MQTT сервер';
+
+  @override
+  String get mqttHost => 'Адреса';
+
+  @override
+  String get mqttPort => 'Порт';
+
+  @override
+  String get mqttUser => 'Корисник (није обавезно)';
+
+  @override
+  String get mqttPassword => 'Лозинка (није обавезно)';
+
+  @override
+  String get mqttPrefix => 'Префикс тема';
+
+  @override
+  String get mqttPasswordKept => 'Сачувана. Остави празно да остане иста.';
+
+  @override
+  String get mqttBadPort => 'Порт мора бити број од 1 до 65535';
+
+  @override
+  String get mqttBadPrefix =>
+      'Префикс не сме бити празан нити садржати # + / или размаке';
+
+  @override
+  String get mqttNeedsWifiAndServer =>
+      'Да би укључио мост, унеси назив Wi-Fi мреже и адресу сервера';
+
+  @override
+  String get mqttStateOff => 'Искључен';
+
+  @override
+  String get mqttStateWifi => 'Повезује се на Wi-Fi…';
+
+  @override
+  String get mqttStateBroker => 'На Wi-Fi-ју, повезује се на сервер…';
+
+  @override
+  String get mqttStateOnline => 'Повезан са сервером';
+
+  @override
+  String get mqttPowerNote =>
+      'Wi-Fi троши много више струје од LoRa, па мост користи на чвору који је на напајању.';
 }

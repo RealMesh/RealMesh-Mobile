@@ -15,6 +15,7 @@ import '../models/private_channel.dart';
 import '../models/realmesh_device.dart';
 import '../models/trace_result.dart';
 import '../models/range_test.dart';
+import '../models/map_point.dart';
 import '../models/mqtt_settings.dart';
 import '../models/node_settings.dart';
 import '../models/node_status.dart';
@@ -1023,6 +1024,42 @@ class BluetoothProvider extends ChangeNotifier {
       unawaited(getNodeStatus());
       return null;
     }
+    return response?['error']?.toString() ?? _lastError;
+  }
+
+  /// The connected node and every node that told it its battery or position,
+  /// or null if the node's firmware has no map.
+  Future<MeshMap?> fetchMap() async {
+    MapPoint? self;
+    final nodes = <MapPoint>[];
+    var offset = 0;
+    for (var page = 0; page < 10; page++) {
+      final response = await sendCommand('map', {'offset': offset});
+      final data = response?['data'];
+      if (response?['success'] != true || data is! Map<String, dynamic>) {
+        return page == 0 ? null : MeshMap(self: self, nodes: nodes);
+      }
+      final s = data['self'];
+      if (s is Map<String, dynamic>) self = MapPoint.fromJson(s, isSelf: true);
+      final list = data['nodes'];
+      if (list is List) {
+        for (final n in list) {
+          if (n is Map<String, dynamic>) nodes.add(MapPoint.fromJson(n));
+        }
+      }
+      final count = (data['count'] as num?)?.toInt() ?? 0;
+      final got = list is List ? list.length : 0;
+      offset += got;
+      if (got == 0 || offset >= count) break;
+    }
+    return MeshMap(self: self, nodes: nodes);
+  }
+
+  /// Asks the node to send its battery and (if shared) position to the
+  /// nodes nearby now. Returns the node's error, or null.
+  Future<String?> announceNow() async {
+    final response = await sendCommand('announce');
+    if (response?['success'] == true) return null;
     return response?['error']?.toString() ?? _lastError;
   }
 

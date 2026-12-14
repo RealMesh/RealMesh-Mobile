@@ -944,4 +944,73 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mqttPowerNote =>
       'Wi-Fi uses much more power than LoRa, so use the bridge on a node that is plugged in.';
+
+  @override
+  String get mapTitle => 'Map';
+
+  @override
+  String get mapAnnounce => 'Send my battery and position now';
+
+  @override
+  String get mapAnnounced => 'Sent to the nodes nearby';
+
+  @override
+  String get mapNotSupported =>
+      'This node\'s firmware has no map. Update it to 0.5.0 or newer.';
+
+  @override
+  String get mapNobodyPlaced =>
+      'No node shares a position yet. Turn it on in node settings, under Map.';
+
+  @override
+  String get mapHint =>
+      'Nodes send their battery, temperature and, if the owner allows it, position when they join and then every 6 hours. Only nodes up to 2 hops away are heard.';
+
+  @override
+  String get mapNoPosition => 'no position';
+
+  @override
+  String get mapOnlyYouSee => 'only you see this position';
+
+  @override
+  String get mapThisNode => 'this node';
+
+  @override
+  String mapHeardAgo(String age) {
+    return 'heard $age ago';
+  }
+
+  @override
+  String get mapChipTemperature =>
+      'The temperature comes from the node\'s chip, so it reads a few degrees above the air.';
+
+  @override
+  String get mapOpen => 'Map';
+
+  @override
+  String get mapCard => 'Map';
+
+  @override
+  String get mapShare => 'Show this node on the map';
+
+  @override
+  String get mapShareHint =>
+      'Nodes nearby will see the position stored on this node. Useful for fixed nodes; on a node you carry it shows where you are.';
+
+  @override
+  String get mapSetHere => 'Set the position to where I am';
+
+  @override
+  String get mapPositionSet => 'Position stored on the node';
+
+  @override
+  String get mapNoPhonePosition => 'Couldn\'t get the phone\'s position';
+
+  @override
+  String get mapNoStoredPosition => 'The node has no position yet';
+
+  @override
+  String nodeSensors(int percent) {
+    return 'battery $percent%';
+  }
 }

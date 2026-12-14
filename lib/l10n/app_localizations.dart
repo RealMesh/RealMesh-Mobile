@@ -1837,6 +1837,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wi-Fi uses much more power than LoRa, so use the bridge on a node that is plugged in.'**
   String get mqttPowerNote;
+
+  /// Title of the map screen
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapTitle;
+
+  /// Tooltip of the announce button
+  ///
+  /// In en, this message translates to:
+  /// **'Send my battery and position now'**
+  String get mapAnnounce;
+
+  /// After an announce was queued
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the nodes nearby'**
+  String get mapAnnounced;
+
+  /// Old firmware
+  ///
+  /// In en, this message translates to:
+  /// **'This node\'s firmware has no map. Update it to 0.5.0 or newer.'**
+  String get mapNotSupported;
+
+  /// Empty map
+  ///
+  /// In en, this message translates to:
+  /// **'No node shares a position yet. Turn it on in node settings, under Map.'**
+  String get mapNobodyPlaced;
+
+  /// Note under the map
+  ///
+  /// In en, this message translates to:
+  /// **'Nodes send their battery, temperature and, if the owner allows it, position when they join and then every 6 hours. Only nodes up to 2 hops away are heard.'**
+  String get mapHint;
+
+  /// Node does not share a position
+  ///
+  /// In en, this message translates to:
+  /// **'no position'**
+  String get mapNoPosition;
+
+  /// Own position not shared
+  ///
+  /// In en, this message translates to:
+  /// **'only you see this position'**
+  String get mapOnlyYouSee;
+
+  /// Marks the connected node
+  ///
+  /// In en, this message translates to:
+  /// **'this node'**
+  String get mapThisNode;
+
+  /// When the announce was heard
+  ///
+  /// In en, this message translates to:
+  /// **'heard {age} ago'**
+  String mapHeardAgo(String age);
+
+  /// Explains the temperature
+  ///
+  /// In en, this message translates to:
+  /// **'The temperature comes from the node\'s chip, so it reads a few degrees above the air.'**
+  String get mapChipTemperature;
+
+  /// Tooltip of the map button on the network screen
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapOpen;
+
+  /// Node settings card title
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapCard;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'Show this node on the map'**
+  String get mapShare;
+
+  /// Explains sharing
+  ///
+  /// In en, this message translates to:
+  /// **'Nodes nearby will see the position stored on this node. Useful for fixed nodes; on a node you carry it shows where you are.'**
+  String get mapShareHint;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Set the position to where I am'**
+  String get mapSetHere;
+
+  /// After setting the position
+  ///
+  /// In en, this message translates to:
+  /// **'Position stored on the node'**
+  String get mapPositionSet;
+
+  /// Location failed
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get the phone\'s position'**
+  String get mapNoPhonePosition;
+
+  /// Shown under the switch
+  ///
+  /// In en, this message translates to:
+  /// **'The node has no position yet'**
+  String get mapNoStoredPosition;
+
+  /// Battery of another node in the list
+  ///
+  /// In en, this message translates to:
+  /// **'battery {percent}%'**
+  String nodeSensors(int percent);
 }
 
 class _AppLocalizationsDelegate

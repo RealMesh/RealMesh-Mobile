@@ -7,6 +7,7 @@ import '../models/trace_result.dart';
 import 'remote_admin_screen.dart';
 import '../providers/bluetooth_provider.dart';
 import 'range_test_screen.dart';
+import 'map_screen.dart';
 
 /// Nodes the connected node knows, grouped by distance, with a traceroute
 /// for each one.
@@ -68,6 +69,14 @@ class _NetworkScreenState extends State<NetworkScreen> {
         actions: [
           if (provider.isConnected)
             IconButton(
+              icon: const Icon(Icons.map_outlined),
+              tooltip: l10n.mapOpen,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const MapScreen()),
+              ),
+            ),
+          if (provider.isConnected)
+            IconButton(
               icon: _loading
                   ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.refresh),
@@ -92,12 +101,13 @@ class _NetworkScreenState extends State<NetworkScreen> {
   Widget _nodeTile(BuildContext context, KnownNode node) {
     final l10n = AppLocalizations.of(context)!;
     final hops = node.isNeighbour ? '' : ' · ${node.hops} ${l10n.hopsCount}';
+    final battery = node.batteryPercent == null ? '' : ' · ${l10n.nodeSensors(node.batteryPercent!)}';
     return Card(
       child: ListTile(
         leading: Icon(node.stationary ? Icons.cell_tower : Icons.smartphone, color: _signalColor(node.snr)),
         title: Text(node.address),
         subtitle: Text('${node.rssi} dBm · SNR ${node.snr.toStringAsFixed(1)} dB$hops · '
-            '${l10n.heardAgo} ${_ago(node.lastHeardSeconds)}'),
+            '${l10n.heardAgo} ${_ago(node.lastHeardSeconds)}$battery'),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

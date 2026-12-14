@@ -34,6 +34,11 @@ class NodeSettings {
   final bool? powerSave;
   final bool powerSaveActive;
 
+  /// The node puts its stored position in its announces (null: firmware too
+  /// old), and whether it has a position at all
+  final bool? sharePosition;
+  final bool hasPosition;
+
   /// This node's key fingerprint and how many other nodes' keys it knows
   final String keyFingerprint;
   final int knownKeys;
@@ -58,6 +63,8 @@ class NodeSettings {
     this.encryptDirect,
     this.powerSave,
     this.powerSaveActive = false,
+    this.sharePosition,
+    this.hasPosition = false,
     this.keyFingerprint = '',
     this.knownKeys = 0,
   });
@@ -93,6 +100,8 @@ class NodeSettings {
       encryptDirect: json['encryptDirect'] is bool ? json['encryptDirect'] as bool : null,
       powerSave: json['powerSave'] is bool ? json['powerSave'] as bool : null,
       powerSaveActive: json['powerSaveActive'] == true,
+      sharePosition: json['sharePosition'] is bool ? json['sharePosition'] as bool : null,
+      hasPosition: json['hasPosition'] == true,
       keyFingerprint: json['keyFingerprint']?.toString() ?? '',
       knownKeys: i('knownKeys', 0),
     );
@@ -104,7 +113,9 @@ class NodeSettings {
           String? radioProfile,
           String? region,
           bool? encryptDirect,
-          bool? powerSave}) =>
+          bool? powerSave,
+          bool? sharePosition,
+          bool? hasPosition}) =>
       NodeSettings(
         name: name,
         subdomain: subdomain,
@@ -125,6 +136,8 @@ class NodeSettings {
         encryptDirect: encryptDirect ?? this.encryptDirect,
         powerSave: powerSave ?? this.powerSave,
         powerSaveActive: (powerSave ?? this.powerSave ?? false) && !(stationary ?? this.stationary),
+        sharePosition: sharePosition ?? this.sharePosition,
+        hasPosition: hasPosition ?? this.hasPosition,
         keyFingerprint: keyFingerprint,
         knownKeys: knownKeys,
       );

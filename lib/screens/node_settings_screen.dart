@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../models/node_settings.dart';
 import '../providers/bluetooth_provider.dart';
 import '../services/firmware_image.dart';
+import 'map_screen.dart';
 import 'mqtt_screen.dart';
 
 /// Settings stored on the connected node: name, role, power, radio profile.
@@ -203,6 +204,59 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
     final count = await context.read<BluetoothProvider>().forgetPairedPhones();
     if (!mounted) return;
     _show(count == null ? l10n.error : l10n.forgetPhonesDone);
+  }
+
+  Widget _mapCard(AppLocalizations l10n, ThemeData theme, NodeSettings settings) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.mapCard, style: theme.textTheme.titleMedium),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.mapShare),
+              subtitle: Text(settings.hasPosition ? l10n.mapShareHint : l10n.mapNoStoredPosition),
+              value: settings.sharePosition!,
+              onChanged: _busy
+                  ? null
+                  : (value) => _apply({'sharePosition': value}, settings.copyWith(sharePosition: value)),
+            ),
+            Wrap(
+              spacing: 8,
+              children: [
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.my_location),
+                  label: Text(l10n.mapSetHere),
+                  onPressed: _busy ? null : () => _setPositionHere(l10n, settings),
+                ),
+                TextButton.icon(
+                  icon: const Icon(Icons.map_outlined),
+                  label: Text(l10n.mapOpen),
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MapScreen())),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _setPositionHere(AppLocalizations l10n, NodeSettings settings) async {
+    final provider = context.read<BluetoothProvider>();
+    setState(() => _busy = true);
+    final ok = await provider.sharePosition(ask: true);
+    if (ok && settings.sharePosition == true) {
+      await provider.announceNow();   // may be refused if one went out minutes ago
+    }
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      if (ok) _settings = settings.copyWith(hasPosition: true);
+    });
+    _show(ok ? l10n.mapPositionSet : l10n.mapNoPhonePosition);
   }
 
   Widget _adminsCard(AppLocalizations l10n, ThemeData theme) {
@@ -525,6 +579,7 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                   ),
                 ),
               ),
+            if (settings.sharePosition != null) _mapCard(l10n, theme, settings),
             _adminsCard(l10n, theme),
             Card(
               child: ListTile(

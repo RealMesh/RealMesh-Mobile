@@ -10,6 +10,12 @@ class KnownNode {
   final int lastHeardSeconds;
   final bool stationary;
 
+  /// From the node's last announce (null when it said nothing)
+  final int? batteryPercent;
+  final double? temperature;
+  final double? latitude;
+  final double? longitude;
+
   const KnownNode({
     required this.address,
     required this.hops,
@@ -17,6 +23,10 @@ class KnownNode {
     required this.snr,
     required this.lastHeardSeconds,
     required this.stationary,
+    this.batteryPercent,
+    this.temperature,
+    this.latitude,
+    this.longitude,
   });
 
   factory KnownNode.fromJson(Map<String, dynamic> json) => KnownNode(
@@ -26,7 +36,13 @@ class KnownNode {
         snr: (json['snr'] as num?)?.toDouble() ?? 0,
         lastHeardSeconds: (json['lastHeard'] as num?)?.toInt() ?? 0,
         stationary: json['stationary'] == true,
+        batteryPercent: (json['bat'] as num?)?.toInt(),
+        temperature: (json['temp'] as num?)?.toDouble(),
+        latitude: (json['lat'] as num?)?.toDouble(),
+        longitude: (json['lon'] as num?)?.toDouble(),
       );
+
+  bool get hasPosition => latitude != null && longitude != null;
 
   /// True when the node is in direct radio range.
   bool get isNeighbour => hops <= 1;

@@ -1197,5 +1197,95 @@
     "mqttPowerNote": "Wi-Fi uses much more power than LoRa, so use the bridge on a node that is plugged in.",
     "@mqttPowerNote": {
         "description": "Note at the bottom of the MQTT screen"
+    },
+    "mapTitle": "Map",
+    "@mapTitle": {
+        "description": "Title of the map screen"
+    },
+    "mapAnnounce": "Send my battery and position now",
+    "@mapAnnounce": {
+        "description": "Tooltip of the announce button"
+    },
+    "mapAnnounced": "Sent to the nodes nearby",
+    "@mapAnnounced": {
+        "description": "After an announce was queued"
+    },
+    "mapNotSupported": "This node's firmware has no map. Update it to 0.5.0 or newer.",
+    "@mapNotSupported": {
+        "description": "Old firmware"
+    },
+    "mapNobodyPlaced": "No node shares a position yet. Turn it on in node settings, under Map.",
+    "@mapNobodyPlaced": {
+        "description": "Empty map"
+    },
+    "mapHint": "Nodes send their battery, temperature and, if the owner allows it, position when they join and then every 6 hours. Only nodes up to 2 hops away are heard.",
+    "@mapHint": {
+        "description": "Note under the map"
+    },
+    "mapNoPosition": "no position",
+    "@mapNoPosition": {
+        "description": "Node does not share a position"
+    },
+    "mapOnlyYouSee": "only you see this position",
+    "@mapOnlyYouSee": {
+        "description": "Own position not shared"
+    },
+    "mapThisNode": "this node",
+    "@mapThisNode": {
+        "description": "Marks the connected node"
+    },
+    "mapHeardAgo": "heard {age} ago",
+    "@mapHeardAgo": {
+        "description": "When the announce was heard",
+        "placeholders": {
+            "age": {
+                "type": "String"
+            }
+        }
+    },
+    "mapChipTemperature": "The temperature comes from the node's chip, so it reads a few degrees above the air.",
+    "@mapChipTemperature": {
+        "description": "Explains the temperature"
+    },
+    "mapOpen": "Map",
+    "@mapOpen": {
+        "description": "Tooltip of the map button on the network screen"
+    },
+    "mapCard": "Map",
+    "@mapCard": {
+        "description": "Node settings card title"
+    },
+    "mapShare": "Show this node on the map",
+    "@mapShare": {
+        "description": "Switch"
+    },
+    "mapShareHint": "Nodes nearby will see the position stored on this node. Useful for fixed nodes; on a node you carry it shows where you are.",
+    "@mapShareHint": {
+        "description": "Explains sharing"
+    },
+    "mapSetHere": "Set the position to where I am",
+    "@mapSetHere": {
+        "description": "Button"
+    },
+    "mapPositionSet": "Position stored on the node",
+    "@mapPositionSet": {
+        "description": "After setting the position"
+    },
+    "mapNoPhonePosition": "Couldn't get the phone's position",
+    "@mapNoPhonePosition": {
+        "description": "Location failed"
+    },
+    "mapNoStoredPosition": "The node has no position yet",
+    "@mapNoStoredPosition": {
+        "description": "Shown under the switch"
+    },
+    "nodeSensors": "battery {percent}%",
+    "@nodeSensors": {
+        "description": "Battery of another node in the list",
+        "placeholders": {
+            "percent": {
+                "type": "int"
+            }
+        }
     }
 }

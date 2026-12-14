@@ -945,4 +945,73 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get mqttPowerNote =>
       'Wi-Fi троши много више струје од LoRa, па мост користи на чвору који је на напајању.';
+
+  @override
+  String get mapTitle => 'Мапа';
+
+  @override
+  String get mapAnnounce => 'Пошаљи сада батерију и положај';
+
+  @override
+  String get mapAnnounced => 'Послато чворовима у близини';
+
+  @override
+  String get mapNotSupported =>
+      'Фирмвер овог чвора нема мапу. Ажурирај га на 0.5.0 или новији.';
+
+  @override
+  String get mapNobodyPlaced =>
+      'Још ниједан чвор не дели положај. Укључи то у подешавањима чвора, под Мапа.';
+
+  @override
+  String get mapHint =>
+      'Чворови шаљу батерију, температуру и, ако власник дозволи, положај кад се укључе и затим на сваких 6 сати. Чују се само чворови до 2 скока далеко.';
+
+  @override
+  String get mapNoPosition => 'без положаја';
+
+  @override
+  String get mapOnlyYouSee => 'само ти видиш овај положај';
+
+  @override
+  String get mapThisNode => 'овај чвор';
+
+  @override
+  String mapHeardAgo(String age) {
+    return 'чуто пре $age';
+  }
+
+  @override
+  String get mapChipTemperature =>
+      'Температура долази са чипа чвора, па показује неколико степени више од ваздуха.';
+
+  @override
+  String get mapOpen => 'Мапа';
+
+  @override
+  String get mapCard => 'Мапа';
+
+  @override
+  String get mapShare => 'Прикажи овај чвор на мапи';
+
+  @override
+  String get mapShareHint =>
+      'Чворови у близини ће видети положај сачуван на овом чвору. Корисно за фиксне чворове; на чвору који носиш показује где си.';
+
+  @override
+  String get mapSetHere => 'Постави положај на место где сам';
+
+  @override
+  String get mapPositionSet => 'Положај сачуван на чвору';
+
+  @override
+  String get mapNoPhonePosition => 'Не могу да добијем положај телефона';
+
+  @override
+  String get mapNoStoredPosition => 'Чвор још нема положај';
+
+  @override
+  String nodeSensors(int percent) {
+    return 'батерија $percent%';
+  }
 }

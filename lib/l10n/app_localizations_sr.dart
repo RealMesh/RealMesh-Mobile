@@ -418,4 +418,43 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get batteryChargeHint => 'Напуни чвор да би наставио да преноси поруке.';
+
+  @override
+  String get networkTab => 'Мрежа';
+
+  @override
+  String get networkNotConnected => 'Повежи се са чвором да видиш кога чује.';
+
+  @override
+  String get networkEmpty => 'Чвор још никога није чуо. Чворови се појављују када нешто пошаљу или пренесу поруку.';
+
+  @override
+  String get directNeighbours => 'У директном домету';
+
+  @override
+  String get hopsGroup => 'Преко других чворова';
+
+  @override
+  String get traceRoute => 'Провери путању';
+
+  @override
+  String get tracing => 'Тражим путању...';
+
+  @override
+  String get traceNoAnswer => 'Нема одговора. Чвор је можда искључен или ван домета.';
+
+  @override
+  String get traceThere => 'Путања до чвора';
+
+  @override
+  String get traceBack => 'Путања назад';
+
+  @override
+  String get traceWeakest => 'Најслабија веза';
+
+  @override
+  String get heardAgo => 'чуо пре';
+
+  @override
+  String get hopsCount => 'скока';
 }

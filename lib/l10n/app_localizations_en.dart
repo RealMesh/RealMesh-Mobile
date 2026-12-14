@@ -418,4 +418,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get batteryChargeHint => 'Charge the node so it keeps relaying messages.';
+
+  @override
+  String get networkTab => 'Network';
+
+  @override
+  String get networkNotConnected => 'Connect to a node to see who it hears.';
+
+  @override
+  String get networkEmpty => 'The node hasn\'t heard anyone yet. Nodes show up when they send something or relay a message.';
+
+  @override
+  String get directNeighbours => 'In direct range';
+
+  @override
+  String get hopsGroup => 'Through other nodes';
+
+  @override
+  String get traceRoute => 'Trace route';
+
+  @override
+  String get tracing => 'Tracing the path...';
+
+  @override
+  String get traceNoAnswer => 'No answer. The node may be off or out of range.';
+
+  @override
+  String get traceThere => 'Path there';
+
+  @override
+  String get traceBack => 'Path back';
+
+  @override
+  String get traceWeakest => 'Weakest link';
+
+  @override
+  String get heardAgo => 'heard';
+
+  @override
+  String get hopsCount => 'hops';
 }

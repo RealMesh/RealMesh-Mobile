@@ -901,6 +901,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Charge the node so it keeps relaying messages.'**
   String get batteryChargeHint;
+
+  /// Bottom tab with the nodes the connected node knows
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get networkTab;
+
+  /// Network tab without a connection
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to a node to see who it hears.'**
+  String get networkNotConnected;
+
+  /// No known nodes yet
+  ///
+  /// In en, this message translates to:
+  /// **'The node hasn't heard anyone yet. Nodes show up when they send something or relay a message.'**
+  String get networkEmpty;
+
+  /// Group of 1-hop nodes
+  ///
+  /// In en, this message translates to:
+  /// **'In direct range'**
+  String get directNeighbours;
+
+  /// Group of nodes reached via relays
+  ///
+  /// In en, this message translates to:
+  /// **'Through other nodes'**
+  String get hopsGroup;
+
+  /// Button that starts a traceroute
+  ///
+  /// In en, this message translates to:
+  /// **'Trace route'**
+  String get traceRoute;
+
+  /// Traceroute in progress
+  ///
+  /// In en, this message translates to:
+  /// **'Tracing the path...'**
+  String get tracing;
+
+  /// Traceroute timed out
+  ///
+  /// In en, this message translates to:
+  /// **'No answer. The node may be off or out of range.'**
+  String get traceNoAnswer;
+
+  /// Forward path heading
+  ///
+  /// In en, this message translates to:
+  /// **'Path there'**
+  String get traceThere;
+
+  /// Return path heading
+  ///
+  /// In en, this message translates to:
+  /// **'Path back'**
+  String get traceBack;
+
+  /// Weakest hop label
+  ///
+  /// In en, this message translates to:
+  /// **'Weakest link'**
+  String get traceWeakest;
+
+  /// Before the time since a node was heard
+  ///
+  /// In en, this message translates to:
+  /// **'heard'**
+  String get heardAgo;
+
+  /// Unit after a hop count
+  ///
+  /// In en, this message translates to:
+  /// **'hops'**
+  String get hopsCount;
 }
 
 class _AppLocalizationsDelegate

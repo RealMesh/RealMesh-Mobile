@@ -5,6 +5,7 @@ import '../l10n/app_localizations.dart';
 import '../models/node_status.dart';
 import '../providers/bluetooth_provider.dart';
 import 'messages_screen.dart';
+import 'network_screen.dart';
 import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -24,6 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final List<Widget> screens = [
       const NodeHomeScreen(),
       const MessagesScreen(),
+      const NetworkScreen(),
       const SettingsScreen(),
     ];
 
@@ -34,6 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
+        type: BottomNavigationBarType.fixed,
         onTap: (index) {
           setState(() {
             _selectedIndex = index;
@@ -47,6 +50,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: const Icon(Icons.chat_bubble),
             label: l10n.messages,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.hub),
+            label: l10n.networkTab,
           ),
           BottomNavigationBarItem(
             icon: const Icon(Icons.settings),

@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/known_node.dart';
 import '../models/mesh_message.dart';
 import '../models/realmesh_device.dart';
+import '../models/trace_result.dart';
 import '../models/node_settings.dart';
 import '../models/node_status.dart';
 import '../services/frame_assembler.dart';
@@ -39,6 +40,7 @@ class BluetoothProvider extends ChangeNotifier {
   static const int _maxStoredMessages = 500;
   final List<MeshMessage> _messages = [];
   List<KnownNode> _knownNodes = [];
+  final Map<int, Completer<TraceResult>> _traces = {};
 
   // Long answers arrive in several BLE notifications
   final FrameAssembler _frames = FrameAssembler();
@@ -286,6 +288,12 @@ class BluetoothProvider extends ChangeNotifier {
   }
 
   void _clearConnection() {
+    for (final entry in _traces.entries) {
+      if (!entry.value.isCompleted) {
+        entry.value.complete(TraceResult(id: entry.key, target: '', success: false));
+      }
+    }
+    _traces.clear();
     _positionTimer?.cancel();
     _positionTimer = null;
     _valueSubscription?.cancel();
@@ -408,6 +416,11 @@ class BluetoothProvider extends ChangeNotifier {
         // The node's battery fell low or recovered: refresh the status that
         // the home screen shows
         if (receivedAt == null) unawaited(getNodeStatus());
+        break;
+      case 'trace':
+        final result = TraceResult.fromJson(json);
+        final waiting = _traces.remove(result.id);
+        if (waiting != null && !waiting.isCompleted) waiting.complete(result);
         break;
       case 'sos':
         // The node's button sent an SOS
@@ -711,6 +724,25 @@ class BluetoothProvider extends ChangeNotifier {
     _trimAndSaveMessages();
     notifyListeners();
     return SendResult.ok(id);
+  }
+
+  /// Asks the node for the path to [target] and the signal on every hop.
+  /// Completes when the answer comes or the node gives up; null when the
+  /// node refused (see [lastError]).
+  Future<TraceResult?> traceRoute(String target) async {
+    final response = await sendCommand('trace', {'target': target});
+    final data = response?['data'];
+    if (response?['success'] != true || data is! Map) return null;
+    final id = (data['id'] as num?)?.toInt() ?? 0;
+    final completer = _traces[id] = Completer<TraceResult>();
+    try {
+      // The node reports a timeout itself; this only covers a lost connection
+      return await completer.future.timeout(const Duration(minutes: 3));
+    } on TimeoutException {
+      return TraceResult(id: id, target: target, success: false);
+    } finally {
+      _traces.remove(id);
+    }
   }
 
   /// What can be changed on the node (name, role, power, radio profile).

@@ -540,5 +540,57 @@
     "batteryChargeHint": "Charge the node so it keeps relaying messages.",
     "@batteryChargeHint": {
         "description": "Low battery banner text"
+    },
+    "networkTab": "Network",
+    "@networkTab": {
+        "description": "Bottom tab with the nodes the connected node knows"
+    },
+    "networkNotConnected": "Connect to a node to see who it hears.",
+    "@networkNotConnected": {
+        "description": "Network tab without a connection"
+    },
+    "networkEmpty": "The node hasn't heard anyone yet. Nodes show up when they send something or relay a message.",
+    "@networkEmpty": {
+        "description": "No known nodes yet"
+    },
+    "directNeighbours": "In direct range",
+    "@directNeighbours": {
+        "description": "Group of 1-hop nodes"
+    },
+    "hopsGroup": "Through other nodes",
+    "@hopsGroup": {
+        "description": "Group of nodes reached via relays"
+    },
+    "traceRoute": "Trace route",
+    "@traceRoute": {
+        "description": "Button that starts a traceroute"
+    },
+    "tracing": "Tracing the path...",
+    "@tracing": {
+        "description": "Traceroute in progress"
+    },
+    "traceNoAnswer": "No answer. The node may be off or out of range.",
+    "@traceNoAnswer": {
+        "description": "Traceroute timed out"
+    },
+    "traceThere": "Path there",
+    "@traceThere": {
+        "description": "Forward path heading"
+    },
+    "traceBack": "Path back",
+    "@traceBack": {
+        "description": "Return path heading"
+    },
+    "traceWeakest": "Weakest link",
+    "@traceWeakest": {
+        "description": "Weakest hop label"
+    },
+    "heardAgo": "heard",
+    "@heardAgo": {
+        "description": "Before the time since a node was heard"
+    },
+    "hopsCount": "hops",
+    "@hopsCount": {
+        "description": "Unit after a hop count"
     }
 }

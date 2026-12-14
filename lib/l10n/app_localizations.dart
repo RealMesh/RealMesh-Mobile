@@ -1549,6 +1549,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The camera is not available. Allow camera access in the phone settings.'**
   String get cameraUnavailable;
+
+  /// Title of the remote admin screen
+  ///
+  /// In en, this message translates to:
+  /// **'Remote admin'**
+  String get remoteAdmin;
+
+  /// Explains how remote admin is allowed
+  ///
+  /// In en, this message translates to:
+  /// **'The other node takes commands only when {address} is on its admin list. On that node: admin add {address} (or in the app: Node settings, Admins).'**
+  String remoteAdminHint(String address);
+
+  /// Reads the other node's status
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get remoteStatus;
+
+  /// Reads the other node's settings
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get remoteSettings;
+
+  /// Restarts the other node
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get remoteReboot;
+
+  /// Asks before a remote restart
+  ///
+  /// In en, this message translates to:
+  /// **'Restart {address}? It will be off the air for about a minute.'**
+  String remoteRebootText(String address);
+
+  /// Heading of the remote set form
+  ///
+  /// In en, this message translates to:
+  /// **'Change a setting'**
+  String get remoteChange;
+
+  /// Sends the set command
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get remoteApply;
+
+  /// Shown while a command travels
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the answer to \"{command}\"…'**
+  String remoteWaiting(String command);
+
+  /// Remote command timed out
+  ///
+  /// In en, this message translates to:
+  /// **'No answer in 2 minutes. The node may be out of reach.'**
+  String get remoteTimeout;
+
+  /// Remote node refused
+  ///
+  /// In en, this message translates to:
+  /// **'Refused: this node is not on its admin list.'**
+  String get remoteNotAllowed;
+
+  /// After a remote restart
+  ///
+  /// In en, this message translates to:
+  /// **'The node restarts in 20 seconds.'**
+  String get remoteRebooting;
+
+  /// Command done without data
+  ///
+  /// In en, this message translates to:
+  /// **'Done.'**
+  String get remoteDone;
+
+  /// Power mode full
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get remotePowerFull;
+
+  /// Power mode save
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get remotePowerSave;
+
+  /// Tx queue length
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to send'**
+  String get adminQueue;
+
+  /// Share of the hourly airtime budget
+  ///
+  /// In en, this message translates to:
+  /// **'Airtime used'**
+  String get adminAirtime;
+
+  /// Card title in node settings
+  ///
+  /// In en, this message translates to:
+  /// **'Admins'**
+  String get admins;
+
+  /// Explains the admin list
+  ///
+  /// In en, this message translates to:
+  /// **'These nodes may read and change this node through the mesh. Commands are encrypted.'**
+  String get adminsHint;
+
+  /// Empty admin list
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody yet.'**
+  String get noAdmins;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Add admin'**
+  String get addAdmin;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'Address (name@subdomain)'**
+  String get adminAddress;
 }
 
 class _AppLocalizationsDelegate

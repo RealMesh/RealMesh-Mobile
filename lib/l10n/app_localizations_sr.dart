@@ -787,4 +787,79 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get cameraUnavailable =>
       'Камера није доступна. Дозволи приступ камери у подешавањима телефона.';
+
+  @override
+  String get remoteAdmin => 'Даљинско управљање';
+
+  @override
+  String remoteAdminHint(String address) {
+    return 'Други чвор прима команде само ако је $address на његовој листи администратора. На том чвору: admin add $address (или у апликацији: Подешавања чвора, Администратори).';
+  }
+
+  @override
+  String get remoteStatus => 'Стање';
+
+  @override
+  String get remoteSettings => 'Подешавања';
+
+  @override
+  String get remoteReboot => 'Поново покрени';
+
+  @override
+  String remoteRebootText(String address) {
+    return 'Да поново покренем $address? Биће ван мреже око минут.';
+  }
+
+  @override
+  String get remoteChange => 'Промени подешавање';
+
+  @override
+  String get remoteApply => 'Примени';
+
+  @override
+  String remoteWaiting(String command) {
+    return 'Чекам одговор на „$command“…';
+  }
+
+  @override
+  String get remoteTimeout =>
+      'Нема одговора за 2 минута. Чвор је можда ван домета.';
+
+  @override
+  String get remoteNotAllowed =>
+      'Одбијено: овај чвор није на његовој листи администратора.';
+
+  @override
+  String get remoteRebooting => 'Чвор се поново покреће за 20 секунди.';
+
+  @override
+  String get remoteDone => 'Урађено.';
+
+  @override
+  String get remotePowerFull => 'Пуна';
+
+  @override
+  String get remotePowerSave => 'Штедња';
+
+  @override
+  String get adminQueue => 'Чека слање';
+
+  @override
+  String get adminAirtime => 'Искоришћено време емитовања';
+
+  @override
+  String get admins => 'Администратори';
+
+  @override
+  String get adminsHint =>
+      'Ови чворови могу кроз мрежу да читају и мењају овај чвор. Команде су шифроване.';
+
+  @override
+  String get noAdmins => 'Још нико.';
+
+  @override
+  String get addAdmin => 'Додај администратора';
+
+  @override
+  String get adminAddress => 'Адреса (име@поддомен)';
 }

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../models/known_node.dart';
 import '../models/trace_result.dart';
+import 'remote_admin_screen.dart';
 import '../providers/bluetooth_provider.dart';
 import 'range_test_screen.dart';
 
@@ -105,6 +106,14 @@ class _NetworkScreenState extends State<NetworkScreen> {
               tooltip: l10n.traceRoute,
               onPressed: () => _trace(context, node.address),
             ),
+            if (node.stationary)
+              IconButton(
+                icon: const Icon(Icons.admin_panel_settings_outlined),
+                tooltip: l10n.remoteAdmin,
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => RemoteAdminScreen(target: node.address)),
+                ),
+              ),
             IconButton(
               icon: const Icon(Icons.radar),
               tooltip: l10n.rangeTest,

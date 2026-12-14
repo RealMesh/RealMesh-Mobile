@@ -45,6 +45,7 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
       return;
     }
     final settings = await provider.getNodeSettings();
+    await provider.refreshAdmins();
     if (!mounted) return;
     setState(() {
       _settings = settings;
@@ -201,6 +202,70 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
     final count = await context.read<BluetoothProvider>().forgetPairedPhones();
     if (!mounted) return;
     _show(count == null ? l10n.error : l10n.forgetPhonesDone);
+  }
+
+  Widget _adminsCard(AppLocalizations l10n, ThemeData theme) {
+    final provider = context.watch<BluetoothProvider>();
+    final admins = provider.admins;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.admins, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(l10n.adminsHint, style: theme.textTheme.bodySmall),
+            const SizedBox(height: 4),
+            if (admins.isEmpty) Text(l10n.noAdmins),
+            ...admins.map((a) => ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.admin_panel_settings_outlined),
+                  title: Text(a),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () => provider.removeAdmin(a),
+                  ),
+                )),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                icon: const Icon(Icons.add),
+                label: Text(l10n.addAdmin),
+                onPressed: () => _addAdmin(l10n, provider),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _addAdmin(AppLocalizations l10n, BluetoothProvider provider) async {
+    final controller = TextEditingController();
+    final address = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.addAdmin),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          autocorrect: false,
+          decoration: InputDecoration(labelText: l10n.adminAddress),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
+          TextButton(onPressed: () => Navigator.pop(context, controller.text), child: Text(l10n.addAdmin)),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (address == null || address.trim().isEmpty) return;
+    final result = await provider.addAdmin(address);
+    if (result == null && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(provider.lastError)));
+    }
   }
 
   Widget _pinCard(AppLocalizations l10n, ThemeData theme, NodeSettings settings) {
@@ -459,6 +524,7 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                   ),
                 ),
               ),
+            _adminsCard(l10n, theme),
             if (settings.blePin != 0) _pinCard(l10n, theme, settings),
             _firmwareCard(l10n, theme),
             const SizedBox(height: 8),

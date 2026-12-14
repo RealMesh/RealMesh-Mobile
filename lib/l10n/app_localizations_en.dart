@@ -786,4 +786,78 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cameraUnavailable =>
       'The camera is not available. Allow camera access in the phone settings.';
+
+  @override
+  String get remoteAdmin => 'Remote admin';
+
+  @override
+  String remoteAdminHint(String address) {
+    return 'The other node takes commands only when $address is on its admin list. On that node: admin add $address (or in the app: Node settings, Admins).';
+  }
+
+  @override
+  String get remoteStatus => 'Status';
+
+  @override
+  String get remoteSettings => 'Settings';
+
+  @override
+  String get remoteReboot => 'Restart';
+
+  @override
+  String remoteRebootText(String address) {
+    return 'Restart $address? It will be off the air for about a minute.';
+  }
+
+  @override
+  String get remoteChange => 'Change a setting';
+
+  @override
+  String get remoteApply => 'Apply';
+
+  @override
+  String remoteWaiting(String command) {
+    return 'Waiting for the answer to \"$command\"…';
+  }
+
+  @override
+  String get remoteTimeout =>
+      'No answer in 2 minutes. The node may be out of reach.';
+
+  @override
+  String get remoteNotAllowed => 'Refused: this node is not on its admin list.';
+
+  @override
+  String get remoteRebooting => 'The node restarts in 20 seconds.';
+
+  @override
+  String get remoteDone => 'Done.';
+
+  @override
+  String get remotePowerFull => 'Full';
+
+  @override
+  String get remotePowerSave => 'Saving';
+
+  @override
+  String get adminQueue => 'Waiting to send';
+
+  @override
+  String get adminAirtime => 'Airtime used';
+
+  @override
+  String get admins => 'Admins';
+
+  @override
+  String get adminsHint =>
+      'These nodes may read and change this node through the mesh. Commands are encrypted.';
+
+  @override
+  String get noAdmins => 'Nobody yet.';
+
+  @override
+  String get addAdmin => 'Add admin';
+
+  @override
+  String get adminAddress => 'Address (name@subdomain)';
 }

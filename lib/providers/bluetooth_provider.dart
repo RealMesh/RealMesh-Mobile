@@ -8,6 +8,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/admin_answer.dart';
 import '../models/known_node.dart';
 import '../models/mesh_message.dart';
 import '../models/private_channel.dart';
@@ -50,6 +51,7 @@ class BluetoothProvider extends ChangeNotifier {
   final List<MeshMessage> _messages = [];
   List<KnownNode> _knownNodes = [];
   final Map<int, Completer<TraceResult>> _traces = {};
+  final Map<int, Completer<AdminAnswer>> _adminWaits = {};
 
   /// The range test started from this phone (kept after it ends, to look at)
   RangeTestSession? _rangeTest;
@@ -124,6 +126,51 @@ class BluetoothProvider extends ChangeNotifier {
     channelMaxLength = (json['maxLength'] as num?)?.toInt() ?? 0;
     notifyListeners();
     return _channels;
+  }
+
+  // ---------------------------------------------------------------------
+  // Remote administration
+
+  List<String> _admins = [];
+  /// Who may send admin commands to the connected node.
+  List<String> get admins => List.unmodifiable(_admins);
+
+  Future<List<String>?> refreshAdmins() => _adminListCommand('admins', const {});
+  Future<List<String>?> addAdmin(String address) =>
+      _adminListCommand('addAdmin', {'address': address.trim().toLowerCase()});
+  Future<List<String>?> removeAdmin(String address) => _adminListCommand('removeAdmin', {'address': address});
+
+  Future<List<String>?> _adminListCommand(String command, Map<String, dynamic> params) async {
+    final response = await sendCommand(command, params);
+    if (response == null || response['success'] != true) {
+      if (response != null) _lastError = response['error']?.toString() ?? _lastError;
+      notifyListeners();
+      return null;
+    }
+    final data = response['data'];
+    final list = data is Map ? data['admins'] : null;
+    _admins = list is List ? list.map((e) => e.toString()).toList() : [];
+    notifyListeners();
+    return _admins;
+  }
+
+  /// Sends [command] (status, get, set KEY VALUE, reboot) to the node at
+  /// [target] through the mesh and waits for its answer.
+  Future<AdminAnswer> adminCommand(String target, String command) async {
+    final response = await sendCommand('admin', {'to': target, 'cmd': command});
+    if (response == null) return AdminAnswer(error: _lastError.isNotEmpty ? _lastError : 'no answer from the node');
+    if (response['success'] != true) return AdminAnswer(error: response['error']?.toString() ?? 'refused');
+    final data = response['data'];
+    final tag = data is Map ? (data['tag'] as num?)?.toInt() ?? 0 : 0;
+    final completer = _adminWaits[tag] = Completer<AdminAnswer>();
+    try {
+      // Key exchange and a few hops with retries can take a while
+      return await completer.future.timeout(const Duration(minutes: 2));
+    } on TimeoutException {
+      return const AdminAnswer(error: 'timeout');
+    } finally {
+      _adminWaits.remove(tag);
+    }
   }
 
   /// Addresses with a direct conversation, most recent first.
@@ -490,6 +537,10 @@ class BluetoothProvider extends ChangeNotifier {
         final result = TraceResult.fromJson(json);
         final waiting = _traces.remove(result.id);
         if (waiting != null && !waiting.isCompleted) waiting.complete(result);
+        break;
+      case 'adminReply':
+        final waiting = _adminWaits.remove((json['tag'] as num?)?.toInt() ?? 0);
+        if (waiting != null && !waiting.isCompleted) waiting.complete(AdminAnswer.fromEvent(json));
         break;
       case 'rangeProbe':
         _onRangeProbe(json, receivedAt: receivedAt);

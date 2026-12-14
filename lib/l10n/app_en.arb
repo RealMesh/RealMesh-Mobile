@@ -990,5 +990,108 @@
     "cameraUnavailable": "The camera is not available. Allow camera access in the phone settings.",
     "@cameraUnavailable": {
         "description": "Camera error on the scan screen"
+    },
+    "remoteAdmin": "Remote admin",
+    "@remoteAdmin": {
+        "description": "Title of the remote admin screen"
+    },
+    "remoteAdminHint": "The other node takes commands only when {address} is on its admin list. On that node: admin add {address} (or in the app: Node settings, Admins).",
+    "@remoteAdminHint": {
+        "description": "Explains how remote admin is allowed",
+        "placeholders": {
+            "address": {
+                "type": "String"
+            }
+        }
+    },
+    "remoteStatus": "Status",
+    "@remoteStatus": {
+        "description": "Reads the other node's status"
+    },
+    "remoteSettings": "Settings",
+    "@remoteSettings": {
+        "description": "Reads the other node's settings"
+    },
+    "remoteReboot": "Restart",
+    "@remoteReboot": {
+        "description": "Restarts the other node"
+    },
+    "remoteRebootText": "Restart {address}? It will be off the air for about a minute.",
+    "@remoteRebootText": {
+        "description": "Asks before a remote restart",
+        "placeholders": {
+            "address": {
+                "type": "String"
+            }
+        }
+    },
+    "remoteChange": "Change a setting",
+    "@remoteChange": {
+        "description": "Heading of the remote set form"
+    },
+    "remoteApply": "Apply",
+    "@remoteApply": {
+        "description": "Sends the set command"
+    },
+    "remoteWaiting": "Waiting for the answer to \"{command}\"…",
+    "@remoteWaiting": {
+        "description": "Shown while a command travels",
+        "placeholders": {
+            "command": {
+                "type": "String"
+            }
+        }
+    },
+    "remoteTimeout": "No answer in 2 minutes. The node may be out of reach.",
+    "@remoteTimeout": {
+        "description": "Remote command timed out"
+    },
+    "remoteNotAllowed": "Refused: this node is not on its admin list.",
+    "@remoteNotAllowed": {
+        "description": "Remote node refused"
+    },
+    "remoteRebooting": "The node restarts in 20 seconds.",
+    "@remoteRebooting": {
+        "description": "After a remote restart"
+    },
+    "remoteDone": "Done.",
+    "@remoteDone": {
+        "description": "Command done without data"
+    },
+    "remotePowerFull": "Full",
+    "@remotePowerFull": {
+        "description": "Power mode full"
+    },
+    "remotePowerSave": "Saving",
+    "@remotePowerSave": {
+        "description": "Power mode save"
+    },
+    "adminQueue": "Waiting to send",
+    "@adminQueue": {
+        "description": "Tx queue length"
+    },
+    "adminAirtime": "Airtime used",
+    "@adminAirtime": {
+        "description": "Share of the hourly airtime budget"
+    },
+    "admins": "Admins",
+    "@admins": {
+        "description": "Card title in node settings"
+    },
+    "adminsHint": "These nodes may read and change this node through the mesh. Commands are encrypted.",
+    "@adminsHint": {
+        "description": "Explains the admin list"
+    },
+    "noAdmins": "Nobody yet.",
+    "@noAdmins": {
+        "description": "Empty admin list"
+    },
+    "addAdmin": "Add admin",
+    "@addAdmin": {
+        "description": "Button"
+    },
+    "adminAddress": "Address (name@subdomain)",
+    "@adminAddress": {
+        "description": "Field label"
     }
 }

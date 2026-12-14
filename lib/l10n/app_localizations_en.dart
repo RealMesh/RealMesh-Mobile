@@ -640,4 +640,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backboneNearby => 'Backbone node near';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get notificationsHint => 'New messages while the app is in the background. An SOS always comes through.';
+
+  @override
+  String get notifyPublic => 'Also public messages (svet)';
 }

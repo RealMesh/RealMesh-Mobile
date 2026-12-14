@@ -836,5 +836,17 @@
     "backboneNearby": "Backbone node near",
     "@backboneNearby": {
         "description": "Row label"
+    },
+    "notifications": "Notifications",
+    "@notifications": {
+        "description": "Settings switch"
+    },
+    "notificationsHint": "New messages while the app is in the background. An SOS always comes through.",
+    "@notificationsHint": {
+        "description": "Hint under the notifications switch"
+    },
+    "notifyPublic": "Also public messages (svet)",
+    "@notifyPublic": {
+        "description": "Settings switch"
     }
 }

@@ -1345,6 +1345,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backbone node near'**
   String get backboneNearby;
+
+  /// Settings switch
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// Hint under the notifications switch
+  ///
+  /// In en, this message translates to:
+  /// **'New messages while the app is in the background. An SOS always comes through.'**
+  String get notificationsHint;
+
+  /// Settings switch
+  ///
+  /// In en, this message translates to:
+  /// **'Also public messages (svet)'**
+  String get notifyPublic;
 }
 
 class _AppLocalizationsDelegate

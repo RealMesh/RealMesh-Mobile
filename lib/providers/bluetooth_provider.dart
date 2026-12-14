@@ -699,7 +699,11 @@ class BluetoothProvider extends ChangeNotifier {
     _messages.insert(index, message);
     _trimAndSaveMessages();
     notifyListeners();
+    onNewMessage?.call(message);
   }
+
+  /// Called for every new received message; the notification service listens here.
+  void Function(MeshMessage message)? onNewMessage;
 
   void _onDeliveryNotification(Map<String, dynamic> json) {
     final id = (json['id'] as num?)?.toInt();

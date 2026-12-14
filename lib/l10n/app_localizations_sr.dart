@@ -640,4 +640,13 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get backboneNearby => 'Магистрални чвор у близини';
+
+  @override
+  String get notifications => 'Обавештења';
+
+  @override
+  String get notificationsHint => 'Нове поруке док је апликација у позадини. SOS увек стиже.';
+
+  @override
+  String get notifyPublic => 'И јавне поруке (svet)';
 }

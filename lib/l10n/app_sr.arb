@@ -207,5 +207,8 @@
     "nodeRole": "Улога",
     "roleBackbone": "Магистрални",
     "roleClient": "Клијент",
-    "backboneNearby": "Магистрални чвор у близини"
+    "backboneNearby": "Магистрални чвор у близини",
+    "notifications": "Обавештења",
+    "notificationsHint": "Нове поруке док је апликација у позадини. SOS увек стиже.",
+    "notifyPublic": "И јавне поруке (svet)"
 }

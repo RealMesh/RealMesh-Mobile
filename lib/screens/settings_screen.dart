@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/locale_provider.dart';
+import '../services/notification_service.dart';
 import 'node_settings_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -30,6 +31,8 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 16),
+          const _NotificationCard(),
           const SizedBox(height: 16),
           _buildLanguageSection(context),
           const SizedBox(height: 16),
@@ -154,5 +157,48 @@ class SettingsScreen extends StatelessWidget {
       default:
         return languageCode;
     }
+  }
+}
+/// Phone notifications for messages that arrive while the app is closed.
+class _NotificationCard extends StatefulWidget {
+  const _NotificationCard();
+
+  @override
+  State<_NotificationCard> createState() => _NotificationCardState();
+}
+
+class _NotificationCardState extends State<_NotificationCard> {
+  final NotificationService _service = NotificationService.instance;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Card(
+      child: Column(
+        children: [
+          SwitchListTile(
+            secondary: const Icon(Icons.notifications),
+            title: Text(l10n.notifications),
+            subtitle: Text(l10n.notificationsHint),
+            value: _service.enabled,
+            onChanged: (value) async {
+              await _service.setEnabled(value);
+              if (mounted) setState(() {});
+            },
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.public),
+            title: Text(l10n.notifyPublic),
+            value: _service.publicMessages,
+            onChanged: _service.enabled
+                ? (value) async {
+                    await _service.setPublicMessages(value);
+                    if (mounted) setState(() {});
+                  }
+                : null,
+          ),
+        ],
+      ),
+    );
   }
 }

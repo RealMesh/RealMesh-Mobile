@@ -6,8 +6,11 @@ import 'l10n/app_localizations.dart';
 import 'providers/bluetooth_provider.dart';
 import 'providers/locale_provider.dart';
 import 'screens/home_screen.dart';
+import 'services/notification_service.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await NotificationService.instance.init();
   runApp(const RealMeshApp());
 }
 
@@ -18,8 +21,17 @@ class RealMeshApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => LocaleProvider()),
-        ChangeNotifierProvider(create: (_) => BluetoothProvider()),
+        ChangeNotifierProvider(create: (_) {
+          final locale = LocaleProvider();
+          NotificationService.instance.locale = () => locale.locale;
+          return locale;
+        }),
+        ChangeNotifierProvider(create: (_) {
+          final provider = BluetoothProvider();
+          provider.onNewMessage = NotificationService.instance.onMessage;
+          provider.onKeyEvent = NotificationService.instance.onKeyEvent;
+          return provider;
+        }),
       ],
       child: Consumer<LocaleProvider>(
         builder: (context, localeProvider, child) {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../models/node_status.dart';
 import '../providers/bluetooth_provider.dart';
 import 'messages_screen.dart';
 import 'settings_screen.dart';
@@ -315,6 +316,11 @@ class _NodeHomeScreenState extends State<NodeHomeScreen> {
 
           const SizedBox(height: 16),
 
+          if (status?.batteryLow == true) ...[
+            _buildBatteryWarning(context, status!),
+            const SizedBox(height: 16),
+          ],
+
           _buildSosCard(context, provider),
 
           const SizedBox(height: 16),
@@ -341,7 +347,7 @@ class _NodeHomeScreenState extends State<NodeHomeScreen> {
             [
               _buildInfoRow(l10n.knownNodes, status?.knownNodes?.toString() ?? '—'),
               _buildInfoRow(l10n.uptime, _formatUptime(status?.uptimeSeconds ?? 0)),
-              _buildInfoRow(l10n.battery, status?.batteryPercentage != null ? '${status!.batteryPercentage}%' : '—'),
+              _buildInfoRow(l10n.battery, _batteryText(l10n, status)),
             ],
           ),
 
@@ -375,6 +381,29 @@ class _NodeHomeScreenState extends State<NodeHomeScreen> {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  String _batteryText(AppLocalizations l10n, NodeStatus? status) {
+    if (status == null) return '—';
+    if (status.batteryPresent == false) return l10n.batteryUsb;
+    final percent = status.batteryPercentage;
+    if (percent == null) return '—';
+    final mv = status.batteryMv;
+    return mv != null ? '$percent% (${(mv / 1000).toStringAsFixed(2)} V)' : '$percent%';
+  }
+
+  Widget _buildBatteryWarning(BuildContext context, NodeStatus status) {
+    final l10n = AppLocalizations.of(context)!;
+    final critical = status.batteryLevel == 'critical';
+    return Card(
+      color: critical ? Colors.red[100] : Colors.orange[50],
+      child: ListTile(
+        leading: Icon(critical ? Icons.battery_alert : Icons.battery_2_bar,
+            color: critical ? Colors.red[800] : Colors.orange[800]),
+        title: Text(critical ? l10n.batteryCriticalTitle : l10n.batteryLowTitle),
+        subtitle: Text('${status.batteryPercentage ?? '—'}%. ${l10n.batteryChargeHint}'),
       ),
     );
   }

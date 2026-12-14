@@ -10,6 +10,15 @@ class NodeStatus {
 
   final int? knownNodes;
   final int? batteryPercentage;
+
+  /// Cell voltage in millivolts; null when unknown.
+  final int? batteryMv;
+
+  /// False when the node runs from USB without a cell; null on old firmware.
+  final bool? batteryPresent;
+
+  /// 'ok', 'low' or 'critical'.
+  final String? batteryLevel;
   final int? messagesSent;
   final int? messagesReceived;
   final int? errors;
@@ -35,6 +44,9 @@ class NodeStatus {
     required this.stationary,
     this.knownNodes,
     this.batteryPercentage,
+    this.batteryMv,
+    this.batteryPresent,
+    this.batteryLevel,
     this.messagesSent,
     this.messagesReceived,
     this.errors,
@@ -58,6 +70,7 @@ class NodeStatus {
     }
 
     double? d(String key) => (json[key] as num?)?.toDouble();
+    final battery = json['battery'] is Map ? Map<String, dynamic>.from(json['battery'] as Map) : null;
 
     return NodeStatus(
       address: json['address']?.toString() ?? '',
@@ -65,7 +78,10 @@ class NodeStatus {
       uptime: i(['uptime']) ?? 0,
       stationary: json['stationary'] == true,
       knownNodes: i(['knownNodes', 'known_nodes']),
-      batteryPercentage: i(['batteryPercent', 'battery_percent']),
+      batteryPercentage: (battery?['percent'] as num?)?.toInt() ?? i(['batteryPercent', 'battery_percent']),
+      batteryMv: (battery?['mv'] as num?)?.toInt(),
+      batteryPresent: battery?['present'] is bool ? battery!['present'] as bool : null,
+      batteryLevel: battery?['level']?.toString(),
       messagesSent: i(['messagesSent', 'messages_sent']),
       messagesReceived: i(['messagesReceived', 'messages_received']),
       errors: i(['errors']),
@@ -125,6 +141,8 @@ class NodeStatus {
       return '${minutes}m';
     }
   }
+
+  bool get batteryLow => batteryPresent != false && (batteryLevel == 'low' || batteryLevel == 'critical');
 
   @override
   String toString() {

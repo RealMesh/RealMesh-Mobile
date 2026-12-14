@@ -406,4 +406,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openNodeSettings => 'Name, role, power and radio of the connected node';
+
+  @override
+  String get batteryUsb => 'USB power, no battery';
+
+  @override
+  String get batteryLowTitle => 'Node battery is low';
+
+  @override
+  String get batteryCriticalTitle => 'Node battery is almost empty';
+
+  @override
+  String get batteryChargeHint => 'Charge the node so it keeps relaying messages.';
 }

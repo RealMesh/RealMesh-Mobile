@@ -404,6 +404,11 @@ class BluetoothProvider extends ChangeNotifier {
       case 'delivery':
         _onDeliveryNotification(json);
         break;
+      case 'battery':
+        // The node's battery fell low or recovered: refresh the status that
+        // the home screen shows
+        if (receivedAt == null) unawaited(getNodeStatus());
+        break;
       case 'sos':
         // The node's button sent an SOS
         _addOwnSos((json['id'] as num?)?.toInt() ?? 0, json['message']?.toString() ?? 'SOS',

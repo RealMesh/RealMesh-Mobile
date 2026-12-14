@@ -877,6 +877,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name, role, power and radio of the connected node'**
   String get openNodeSettings;
+
+  /// Node runs without a battery
+  ///
+  /// In en, this message translates to:
+  /// **'USB power, no battery'**
+  String get batteryUsb;
+
+  /// Low battery banner title
+  ///
+  /// In en, this message translates to:
+  /// **'Node battery is low'**
+  String get batteryLowTitle;
+
+  /// Critical battery banner title
+  ///
+  /// In en, this message translates to:
+  /// **'Node battery is almost empty'**
+  String get batteryCriticalTitle;
+
+  /// Low battery banner text
+  ///
+  /// In en, this message translates to:
+  /// **'Charge the node so it keeps relaying messages.'**
+  String get batteryChargeHint;
 }
 
 class _AppLocalizationsDelegate

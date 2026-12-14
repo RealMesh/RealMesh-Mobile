@@ -524,5 +524,21 @@
     "openNodeSettings": "Name, role, power and radio of the connected node",
     "@openNodeSettings": {
         "description": "Subtitle of the node settings entry"
+    },
+    "batteryUsb": "USB power, no battery",
+    "@batteryUsb": {
+        "description": "Node runs without a battery"
+    },
+    "batteryLowTitle": "Node battery is low",
+    "@batteryLowTitle": {
+        "description": "Low battery banner title"
+    },
+    "batteryCriticalTitle": "Node battery is almost empty",
+    "@batteryCriticalTitle": {
+        "description": "Critical battery banner title"
+    },
+    "batteryChargeHint": "Charge the node so it keeps relaying messages.",
+    "@batteryChargeHint": {
+        "description": "Low battery banner text"
     }
 }

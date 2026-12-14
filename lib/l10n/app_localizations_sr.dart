@@ -406,4 +406,16 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get openNodeSettings => 'Име, улога, снага и радио повезаног чвора';
+
+  @override
+  String get batteryUsb => 'USB напајање, нема батерије';
+
+  @override
+  String get batteryLowTitle => 'Батерија чвора је слаба';
+
+  @override
+  String get batteryCriticalTitle => 'Батерија чвора је скоро празна';
+
+  @override
+  String get batteryChargeHint => 'Напуни чвор да би наставио да преноси поруке.';
 }

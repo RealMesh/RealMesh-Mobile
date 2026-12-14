@@ -1063,6 +1063,15 @@ class BluetoothProvider extends ChangeNotifier {
     return response?['error']?.toString() ?? _lastError;
   }
 
+  /// Asks a backbone node nearby for the public messages the node missed.
+  /// They arrive later as ordinary message notifications. Returns the
+  /// node's error, or null.
+  Future<String?> requestMissedMessages() async {
+    final response = await sendCommand('history');
+    if (response?['success'] == true) return null;
+    return response?['error']?.toString() ?? _lastError;
+  }
+
   /// MQTT bridge settings and state, or null if the node has no bridge.
   Future<MqttSettings?> getMqttSettings() async {
     final response = await sendCommand('mqtt');

@@ -1957,6 +1957,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'battery {percent}%'**
   String nodeSensors(int percent);
+
+  /// A public message the node missed and got later from a backbone node
+  ///
+  /// In en, this message translates to:
+  /// **'missed, {minutes} min ago'**
+  String missedEarlier(int minutes);
+
+  /// Button: ask a backbone node for missed public messages
+  ///
+  /// In en, this message translates to:
+  /// **'Missed messages'**
+  String get missedMessages;
+
+  /// After asking for missed public messages
+  ///
+  /// In en, this message translates to:
+  /// **'Asked a backbone node; missed messages will appear here'**
+  String get missedAsked;
+
+  /// Asking for missed messages was refused
+  ///
+  /// In en, this message translates to:
+  /// **'No backbone node nearby, or asked less than 30 s ago'**
+  String get missedAskFailed;
 }
 
 class _AppLocalizationsDelegate

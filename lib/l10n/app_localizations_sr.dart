@@ -1014,4 +1014,20 @@ class AppLocalizationsSr extends AppLocalizations {
   String nodeSensors(int percent) {
     return 'батерија $percent%';
   }
+
+  @override
+  String missedEarlier(int minutes) {
+    return 'пропуштено, пре $minutes мин';
+  }
+
+  @override
+  String get missedMessages => 'Пропуштене поруке';
+
+  @override
+  String get missedAsked =>
+      'Магистрални чвор је упитан; пропуштене поруке ће се појавити овде';
+
+  @override
+  String get missedAskFailed =>
+      'Нема магистралног чвора у близини, или је питано пре мање од 30 с';
 }

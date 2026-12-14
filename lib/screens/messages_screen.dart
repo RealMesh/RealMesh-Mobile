@@ -47,6 +47,12 @@ class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProvid
       appBar: AppBar(
         title: Text(l10n.messages),
         actions: [
+          if (bluetoothProvider.isConnected)
+            IconButton(
+              icon: const Icon(Icons.history),
+              tooltip: l10n.missedMessages,
+              onPressed: () => _askMissed(context, bluetoothProvider),
+            ),
           IconButton(
             icon: const Icon(Icons.qr_code_scanner),
             tooltip: l10n.scanQr,
@@ -78,6 +84,13 @@ class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProvid
         ],
       ),
     );
+  }
+
+  Future<void> _askMissed(BuildContext context, BluetoothProvider provider) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final error = await provider.requestMissedMessages();
+    messenger.showSnackBar(SnackBar(content: Text(error == null ? l10n.missedAsked : l10n.missedAskFailed)));
   }
 
   Widget _buildNotConnectedBanner(BuildContext context) {
@@ -458,6 +471,7 @@ class MessageBubble extends StatelessWidget {
           return time;
       }
     }
+    if (message.lateMinutes != null) return '$time · ${l10n.missedEarlier(message.lateMinutes!)}';
     final hops = message.hops;
     if (hops != null) {
       // Distance in radio hops: 1 means the node heard the sender itself.

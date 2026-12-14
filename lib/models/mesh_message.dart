@@ -45,6 +45,10 @@ class MeshMessage {
   final int? rssi;
   final double? snr;
 
+  /// Set for a public message the node missed and got later from a
+  /// backbone node: roughly how many minutes before it arrived it was sent.
+  final int? lateMinutes;
+
   MeshMessage({
     required this.id,
     required this.from,
@@ -60,7 +64,11 @@ class MeshMessage {
     this.hops,
     this.rssi,
     this.snr,
+    this.lateMinutes,
   });
+
+  /// Got later from a backbone node instead of live
+  bool get isMissedEarlier => lateMinutes != null;
 
   /// The other side of a direct conversation.
   String get peer => isOutgoing ? to : from;
@@ -70,6 +78,8 @@ class MeshMessage {
       {DateTime? receivedAt}) {
     final channel = json['channel']?.toString() ?? 'direct';
     final private = channel.startsWith('#') ? channel.substring(1) : null;
+    final late = json['history'] == true ? (_asInt(json['ageMin']) ?? 0) : null;
+    final arrived = receivedAt ?? DateTime.now();
     return MeshMessage(
       id: _asInt(json['id']) ?? 0,
       from: json['from']?.toString() ?? '?',
@@ -80,11 +90,13 @@ class MeshMessage {
       isOutgoing: false,
       isEmergency: json['emergency'] == true,
       isEncrypted: json['encrypted'] == true,
-      timestamp: receivedAt ?? DateTime.now(),
+      // A missed one is shown at about the time it was sent
+      timestamp: late == null ? arrived : arrived.subtract(Duration(minutes: late)),
       status: MessageStatus.received,
-      hops: _asInt(json['hops']),
+      hops: late == null ? _asInt(json['hops']) : null,
       rssi: _asInt(json['rssi']),
       snr: (json['snr'] as num?)?.toDouble(),
+      lateMinutes: late,
     );
   }
 
@@ -103,6 +115,7 @@ class MeshMessage {
         if (hops != null) 'hops': hops,
         if (rssi != null) 'rssi': rssi,
         if (snr != null) 'snr': snr,
+        if (lateMinutes != null) 'late': lateMinutes,
       };
 
   factory MeshMessage.fromJson(Map<String, dynamic> json) {
@@ -130,6 +143,7 @@ class MeshMessage {
       hops: _asInt(json['hops']),
       rssi: _asInt(json['rssi']),
       snr: (json['snr'] as num?)?.toDouble(),
+      lateMinutes: _asInt(json['late']),
     );
   }
 

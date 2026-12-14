@@ -1013,4 +1013,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String nodeSensors(int percent) {
     return 'battery $percent%';
   }
+
+  @override
+  String missedEarlier(int minutes) {
+    return 'missed, $minutes min ago';
+  }
+
+  @override
+  String get missedMessages => 'Missed messages';
+
+  @override
+  String get missedAsked =>
+      'Asked a backbone node; missed messages will appear here';
+
+  @override
+  String get missedAskFailed =>
+      'No backbone node nearby, or asked less than 30 s ago';
 }

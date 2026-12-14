@@ -18,6 +18,8 @@ class NotificationText {
     if (message.isEmergency) {
       return NotificationText('${l10n.emergency} · ${message.from}', message.text, urgent: true);
     }
+    // Old public messages fetched from a backbone node: no buzz for each
+    if (message.isMissedEarlier) return null;
     final title = message.isPublic
         ? '${message.from} · svet'
         : message.channel != null

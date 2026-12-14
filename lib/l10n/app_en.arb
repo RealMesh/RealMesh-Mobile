@@ -1287,5 +1287,26 @@
                 "type": "int"
             }
         }
+    },
+    "missedEarlier": "missed, {minutes} min ago",
+    "@missedEarlier": {
+        "description": "A public message the node missed and got later from a backbone node",
+        "placeholders": {
+            "minutes": {
+                "type": "int"
+            }
+        }
+    },
+    "missedMessages": "Missed messages",
+    "@missedMessages": {
+        "description": "Button: ask a backbone node for missed public messages"
+    },
+    "missedAsked": "Asked a backbone node; missed messages will appear here",
+    "@missedAsked": {
+        "description": "After asking for missed public messages"
+    },
+    "missedAskFailed": "No backbone node nearby, or asked less than 30 s ago",
+    "@missedAskFailed": {
+        "description": "Asking for missed messages was refused"
     }
 }

@@ -309,5 +309,9 @@
     "mapPositionSet": "Положај сачуван на чвору",
     "mapNoPhonePosition": "Не могу да добијем положај телефона",
     "mapNoStoredPosition": "Чвор још нема положај",
-    "nodeSensors": "батерија {percent}%"
+    "nodeSensors": "батерија {percent}%",
+    "missedEarlier": "пропуштено, пре {minutes} мин",
+    "missedMessages": "Пропуштене поруке",
+    "missedAsked": "Магистрални чвор је упитан; пропуштене поруке ће се појавити овде",
+    "missedAskFailed": "Нема магистралног чвора у близини, или је питано пре мање од 30 с"
 }

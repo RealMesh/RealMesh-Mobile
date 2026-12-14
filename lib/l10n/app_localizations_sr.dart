@@ -574,4 +574,52 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get rangeCsvCopied => 'Копирано. Налепи у табелу.';
+
+  @override
+  String get close => 'Затвори';
+
+  @override
+  String get tryAgain => 'Покушај поново';
+
+  @override
+  String get encrypted => 'Шифровано';
+
+  @override
+  String get encryptDirect => 'Шифруј директне поруке';
+
+  @override
+  String get encryptDirectHint => 'Само други чвор може да их прочита. Јавне поруке на svet остају отворене.';
+
+  @override
+  String get ownKeyFingerprint => 'Кључ овог чвора';
+
+  @override
+  String get securityCode => 'Безбедносни код';
+
+  @override
+  String get securityCodeHelp => 'Упореди овај код са другом особом, уживо или телефоном. Ако оба телефона показују исти код, нико не чита између.';
+
+  @override
+  String get noKeyYet => 'Чвор још нема кључ овог чвора. Тражи га уз прву поруку.';
+
+  @override
+  String get requestKey => 'Тражи кључ';
+
+  @override
+  String get forgetKey => 'Заборави кључ';
+
+  @override
+  String get acceptNewKey => 'Прихвати нови кључ';
+
+  @override
+  String get keyChangedWarning => 'Кључ овог чвора се променио. Његове поруке су блокиране док не упоредиш безбедносни код и прихватиш нови кључ.';
+
+  @override
+  String get checkSecurityCode => 'Провери код';
+
+  @override
+  String get keyNoAnswer => 'Други чвор није послао свој кључ, па шифроване поруке још не могу да оду.';
+
+  @override
+  String get waitingForKey => 'Шифровано. Прва порука иде мало дуже док чворови размене кључеве.';
 }

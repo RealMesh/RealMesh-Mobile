@@ -464,12 +464,71 @@ class BluetoothProvider extends ChangeNotifier {
           notifyListeners();
         }
         break;
+      case 'key':
+        _onKeyEvent(json);
+        break;
       case 'sos':
         // The node's button sent an SOS
         _addOwnSos((json['id'] as num?)?.toInt() ?? 0, json['message']?.toString() ?? 'SOS',
             at: receivedAt);
         break;
     }
+  }
+
+  // ---------------------------------------------------------------------
+  // Encryption keys
+
+  final Set<String> _changedKeys = {};
+  final Set<String> _noKeyAnswer = {};
+
+  /// Nodes whose key changed: their messages are refused until the user
+  /// compares the security code and accepts the new key.
+  bool keyChanged(String peer) => _changedKeys.contains(peer);
+
+  /// The node asked [peer] for its key and got no answer.
+  bool keyNoAnswer(String peer) => _noKeyAnswer.contains(peer);
+
+  /// Called for every key event; the notification service listens here.
+  void Function(String peer, String event)? onKeyEvent;
+
+  void _onKeyEvent(Map<String, dynamic> json) {
+    final peer = json['peer']?.toString() ?? '';
+    if (peer.isEmpty) return;
+    switch (json['event']) {
+      case 'learned':
+        _changedKeys.remove(peer);
+        _noKeyAnswer.remove(peer);
+        break;
+      case 'changed':
+        _changedKeys.add(peer);
+        break;
+      case 'noAnswer':
+        _noKeyAnswer.add(peer);
+        break;
+      default:
+        return;
+    }
+    onKeyEvent?.call(peer, json['event'].toString());
+    notifyListeners();
+  }
+
+  /// The security code for [address] and this node's own key fingerprint.
+  /// [forget] drops the stored key (after a key change), [request] asks
+  /// the node for its key now. Null when the node refused.
+  Future<SecurityInfo?> securityInfo(String address, {bool forget = false, bool request = false}) async {
+    final response = await sendCommand('security', {
+      'address': address,
+      if (forget) 'forget': true,
+      if (request) 'request': true,
+    });
+    final data = response?['data'];
+    if (response?['success'] != true || data is! Map) return null;
+    if (forget) {
+      _changedKeys.remove(address);
+      notifyListeners();
+    }
+    if (request) _noKeyAnswer.remove(address);
+    return SecurityInfo.fromJson(Map<String, dynamic>.from(data));
   }
 
   void _addOwnSos(int id, String text, {DateTime? at}) {
@@ -752,6 +811,7 @@ class BluetoothProvider extends ChangeNotifier {
     final data = response['data'];
     final id = data is Map ? (data['id'] as num?)?.toInt() ?? 0 : 0;
     final isPublic = targetAddress == 'svet' || targetAddress == '@';
+    final encrypted = data is Map && data['encrypted'] == true;
 
     _messages.add(MeshMessage(
       id: id,
@@ -760,12 +820,13 @@ class BluetoothProvider extends ChangeNotifier {
       text: message,
       isPublic: isPublic,
       isOutgoing: true,
+      isEncrypted: encrypted,
       timestamp: DateTime.now(),
       status: isPublic ? MessageStatus.broadcast : MessageStatus.queued,
     ));
     _trimAndSaveMessages();
     notifyListeners();
-    return SendResult.ok(id);
+    return SendResult.ok(id, waitingForKey: data is Map && data['waitingForKey'] == true);
   }
 
   /// Asks the node for the path to [target] and the signal on every hop.

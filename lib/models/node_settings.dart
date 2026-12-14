@@ -16,6 +16,13 @@ class NodeSettings {
   final int blePin;
   final int pairedPhones;
 
+  /// Direct messages are end-to-end encrypted (null: firmware too old)
+  final bool? encryptDirect;
+
+  /// This node's key fingerprint and how many other nodes' keys it knows
+  final String keyFingerprint;
+  final int knownKeys;
+
   const NodeSettings({
     required this.name,
     required this.subdomain,
@@ -28,6 +35,9 @@ class NodeSettings {
     required this.profiles,
     this.blePin = 0,
     this.pairedPhones = 0,
+    this.encryptDirect,
+    this.keyFingerprint = '',
+    this.knownKeys = 0,
   });
 
   /// Six digits, first not zero
@@ -53,10 +63,14 @@ class NodeSettings {
           .toList(),
       blePin: i('blePin', 0),
       pairedPhones: i('pairedPhones', 0),
+      encryptDirect: json['encryptDirect'] is bool ? json['encryptDirect'] as bool : null,
+      keyFingerprint: json['keyFingerprint']?.toString() ?? '',
+      knownKeys: i('knownKeys', 0),
     );
   }
 
-  NodeSettings copyWith({bool? stationary, int? txPower, String? radioProfile}) => NodeSettings(
+  NodeSettings copyWith({bool? stationary, int? txPower, String? radioProfile, bool? encryptDirect}) =>
+      NodeSettings(
         name: name,
         subdomain: subdomain,
         stationary: stationary ?? this.stationary,
@@ -68,5 +82,8 @@ class NodeSettings {
         profiles: profiles,
         blePin: blePin,
         pairedPhones: pairedPhones,
+        encryptDirect: encryptDirect ?? this.encryptDirect,
+        keyFingerprint: keyFingerprint,
+        knownKeys: knownKeys,
       );
 }

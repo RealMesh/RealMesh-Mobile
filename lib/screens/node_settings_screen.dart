@@ -348,6 +348,19 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                 onChanged: (value) => _apply({'stationary': value}, settings.copyWith(stationary: value)),
               ),
             ),
+            if (settings.encryptDirect != null)
+              Card(
+                child: SwitchListTile(
+                  title: Text(l10n.encryptDirect),
+                  subtitle: Text(settings.keyFingerprint.isEmpty
+                      ? l10n.encryptDirectHint
+                      : '${l10n.encryptDirectHint}\n${l10n.ownKeyFingerprint}: ${settings.keyFingerprint}'),
+                  isThreeLine: settings.keyFingerprint.isNotEmpty,
+                  value: settings.encryptDirect!,
+                  onChanged: (value) =>
+                      _apply({'encryptDirect': value}, settings.copyWith(encryptDirect: value)),
+                ),
+              ),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),

@@ -122,6 +122,9 @@ class _MessagesScreenState extends State<MessagesScreen> with SingleTickerProvid
 
     if (result.ok) {
       _messageController.clear();
+      if (result.waitingForKey) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.waitingForKey)));
+      }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('${l10n.failedToSendMessage}: ${result.error ?? ''}')),
@@ -366,6 +369,10 @@ class MessageBubble extends StatelessWidget {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      if (message.isEncrypted) ...[
+                        Icon(Icons.lock, size: 11, color: metaColor, semanticLabel: l10n.encrypted),
+                        const SizedBox(width: 3),
+                      ],
                       Text(
                         _meta(l10n),
                         style: TextStyle(fontSize: 10, color: metaColor),
@@ -579,9 +586,41 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 Text(l10n.directMessage, style: const TextStyle(fontSize: 12)),
               ],
             ),
+            actions: [
+              if (provider.isConnected)
+                IconButton(
+                  icon: Icon(provider.keyChanged(widget.nodeAddress) ? Icons.gpp_maybe : Icons.verified_user),
+                  color: provider.keyChanged(widget.nodeAddress) ? Colors.orange[300] : null,
+                  tooltip: l10n.securityCode,
+                  onPressed: () => showSecurityDialog(context, widget.nodeAddress),
+                ),
+            ],
           ),
           body: Column(
             children: [
+              if (provider.keyChanged(widget.nodeAddress))
+                MaterialBanner(
+                  backgroundColor: Colors.orange[50],
+                  leading: const Icon(Icons.gpp_maybe, color: Colors.orange),
+                  content: Text(l10n.keyChangedWarning),
+                  actions: [
+                    TextButton(
+                      onPressed: () => showSecurityDialog(context, widget.nodeAddress),
+                      child: Text(l10n.checkSecurityCode),
+                    ),
+                  ],
+                )
+              else if (provider.keyNoAnswer(widget.nodeAddress))
+                MaterialBanner(
+                  leading: const Icon(Icons.lock_clock),
+                  content: Text(l10n.keyNoAnswer),
+                  actions: [
+                    TextButton(
+                      onPressed: () => provider.securityInfo(widget.nodeAddress, request: true),
+                      child: Text(l10n.tryAgain),
+                    ),
+                  ],
+                ),
               Expanded(
                 child: messages.isEmpty
                     ? Center(
@@ -630,6 +669,71 @@ class _ConversationScreenState extends State<ConversationScreen> {
       },
     );
   }
+}
+
+/// Shows the security code shared with [address]: both people should see
+/// the same code on their phones. After a key change the old key can be
+/// dropped here, so the node learns the new one.
+Future<void> showSecurityDialog(BuildContext context, String address) async {
+  final l10n = AppLocalizations.of(context)!;
+  final provider = context.read<BluetoothProvider>();
+  var info = await provider.securityInfo(address);
+  if (!context.mounted) return;
+  if (info == null) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(provider.lastError.isEmpty ? l10n.error : provider.lastError)));
+    return;
+  }
+  await showDialog<void>(
+    context: context,
+    builder: (dialogContext) => StatefulBuilder(
+      builder: (dialogContext, setState) {
+        final current = info!;
+        final changed = provider.keyChanged(address);
+        return AlertDialog(
+          title: Text(l10n.securityCode),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (current.haveKey && current.code.isNotEmpty) ...[
+                SelectableText(current.code,
+                    style: Theme.of(dialogContext).textTheme.headlineSmall?.copyWith(letterSpacing: 2)),
+                const SizedBox(height: 8),
+                Text(l10n.securityCodeHelp),
+              ] else
+                Text(l10n.noKeyYet),
+              if (changed) ...[
+                const SizedBox(height: 12),
+                Text(l10n.keyChangedWarning, style: TextStyle(color: Colors.orange[800])),
+              ],
+              const SizedBox(height: 12),
+              Text('${l10n.ownKeyFingerprint}: ${current.ownFingerprint}',
+                  style: Theme.of(dialogContext).textTheme.bodySmall),
+            ],
+          ),
+          actions: [
+            if (!current.haveKey)
+              TextButton(
+                onPressed: () async {
+                  final next = await provider.securityInfo(address, request: true);
+                  if (next != null) setState(() => info = next);
+                },
+                child: Text(l10n.requestKey),
+              ),
+            if (changed || current.haveKey)
+              TextButton(
+                onPressed: () async {
+                  final next = await provider.securityInfo(address, forget: true, request: true);
+                  if (next != null) setState(() => info = next);
+                },
+                child: Text(changed ? l10n.acceptNewKey : l10n.forgetKey),
+              ),
+            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.close)),
+          ],
+        );
+      },
+    ),
+  );
 }
 
 /// Opens a position in the phone's map app (or the browser).

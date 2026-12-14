@@ -748,5 +748,69 @@
     "rangeCsvCopied": "Copied. Paste it into a spreadsheet.",
     "@rangeCsvCopied": {
         "description": "Snackbar"
+    },
+    "close": "Close",
+    "@close": {
+        "description": "Close a dialog"
+    },
+    "tryAgain": "Try again",
+    "@tryAgain": {
+        "description": "Retry button"
+    },
+    "encrypted": "Encrypted",
+    "@encrypted": {
+        "description": "Label for an encrypted message"
+    },
+    "encryptDirect": "Encrypt direct messages",
+    "@encryptDirect": {
+        "description": "Settings switch"
+    },
+    "encryptDirectHint": "Only the other node can read them. Public messages on svet stay open.",
+    "@encryptDirectHint": {
+        "description": "Hint under the encryption switch"
+    },
+    "ownKeyFingerprint": "This node's key",
+    "@ownKeyFingerprint": {
+        "description": "Label before the node's key fingerprint"
+    },
+    "securityCode": "Security code",
+    "@securityCode": {
+        "description": "Title of the security code dialog"
+    },
+    "securityCodeHelp": "Compare this code with the other person, in person or on a call. If both phones show the same code, nobody is reading in between.",
+    "@securityCodeHelp": {
+        "description": "Explains the security code"
+    },
+    "noKeyYet": "The node doesn't have this node's key yet. It asks for it with the first message.",
+    "@noKeyYet": {
+        "description": "Shown when no key is known"
+    },
+    "requestKey": "Ask for key",
+    "@requestKey": {
+        "description": "Button that asks the other node for its key"
+    },
+    "forgetKey": "Forget key",
+    "@forgetKey": {
+        "description": "Button that drops a stored key"
+    },
+    "acceptNewKey": "Accept new key",
+    "@acceptNewKey": {
+        "description": "Button after a key change"
+    },
+    "keyChangedWarning": "This node's key changed. Its messages are blocked until you compare the security code and accept the new key.",
+    "@keyChangedWarning": {
+        "description": "Warning after a key change"
+    },
+    "checkSecurityCode": "Check code",
+    "@checkSecurityCode": {
+        "description": "Button in the key change banner"
+    },
+    "keyNoAnswer": "The other node didn't send its key, so encrypted messages can't go out yet.",
+    "@keyNoAnswer": {
+        "description": "Banner when the key request got no answer"
+    },
+    "waitingForKey": "Encrypted. The first message takes a little longer while the nodes swap keys.",
+    "@waitingForKey": {
+        "description": "Snackbar after sending the first encrypted message"
     }
 }

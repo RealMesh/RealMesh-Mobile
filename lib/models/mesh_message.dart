@@ -28,6 +28,9 @@ class MeshMessage {
   final bool isPublic;
   final bool isOutgoing;
   final bool isEmergency;
+
+  /// Sent or received end-to-end encrypted (direct messages only).
+  final bool isEncrypted;
   final DateTime timestamp;
   MessageStatus status;
 
@@ -46,6 +49,7 @@ class MeshMessage {
     required this.timestamp,
     required this.status,
     this.isEmergency = false,
+    this.isEncrypted = false,
     this.hops,
     this.rssi,
     this.snr,
@@ -66,6 +70,7 @@ class MeshMessage {
       isPublic: channel == 'svet',
       isOutgoing: false,
       isEmergency: json['emergency'] == true,
+      isEncrypted: json['encrypted'] == true,
       timestamp: receivedAt ?? DateTime.now(),
       status: MessageStatus.received,
       hops: _asInt(json['hops']),
@@ -82,6 +87,7 @@ class MeshMessage {
         'public': isPublic,
         'out': isOutgoing,
         'emergency': isEmergency,
+        if (isEncrypted) 'enc': true,
         'ts': timestamp.millisecondsSinceEpoch,
         'status': status.name,
         if (hops != null) 'hops': hops,
@@ -105,6 +111,7 @@ class MeshMessage {
       isPublic: json['public'] == true,
       isOutgoing: json['out'] == true,
       isEmergency: json['emergency'] == true,
+      isEncrypted: json['enc'] == true,
       timestamp: DateTime.fromMillisecondsSinceEpoch(_asInt(json['ts']) ?? 0),
       status: status,
       hops: _asInt(json['hops']),
@@ -122,12 +129,38 @@ class SendResult {
   final int id;
   final String? error;
 
-  const SendResult.ok(this.id)
+  /// The message is encrypted and the node first asks the other node for
+  /// its key, so delivery takes a little longer.
+  final bool waitingForKey;
+
+  const SendResult.ok(this.id, {this.waitingForKey = false})
       : ok = true,
         error = null;
   const SendResult.failed(this.error)
       : ok = false,
-        id = 0;
+        id = 0,
+        waitingForKey = false;
+}
+
+/// Answer of the node's "security" command for one other node.
+class SecurityInfo {
+  final String address;
+  final bool haveKey;
+
+  /// Security code to compare in person, e.g. "1234 5678 9012"; empty
+  /// until the key is known.
+  final String code;
+  final String ownFingerprint;
+
+  const SecurityInfo({required this.address, required this.haveKey, required this.code,
+      required this.ownFingerprint});
+
+  factory SecurityInfo.fromJson(Map<String, dynamic> json) => SecurityInfo(
+        address: json['address']?.toString() ?? '',
+        haveKey: json['haveKey'] == true,
+        code: json['code']?.toString() ?? '',
+        ownFingerprint: json['ownFingerprint']?.toString() ?? '',
+      );
 }
 
 /// What happened to an SOS sent from the app.

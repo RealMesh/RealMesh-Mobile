@@ -574,4 +574,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rangeCsvCopied => 'Copied. Paste it into a spreadsheet.';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get encrypted => 'Encrypted';
+
+  @override
+  String get encryptDirect => 'Encrypt direct messages';
+
+  @override
+  String get encryptDirectHint => 'Only the other node can read them. Public messages on svet stay open.';
+
+  @override
+  String get ownKeyFingerprint => 'This node\'s key';
+
+  @override
+  String get securityCode => 'Security code';
+
+  @override
+  String get securityCodeHelp => 'Compare this code with the other person, in person or on a call. If both phones show the same code, nobody is reading in between.';
+
+  @override
+  String get noKeyYet => 'The node doesn\'t have this node\'s key yet. It asks for it with the first message.';
+
+  @override
+  String get requestKey => 'Ask for key';
+
+  @override
+  String get forgetKey => 'Forget key';
+
+  @override
+  String get acceptNewKey => 'Accept new key';
+
+  @override
+  String get keyChangedWarning => 'This node\'s key changed. Its messages are blocked until you compare the security code and accept the new key.';
+
+  @override
+  String get checkSecurityCode => 'Check code';
+
+  @override
+  String get keyNoAnswer => 'The other node didn\'t send its key, so encrypted messages can\'t go out yet.';
+
+  @override
+  String get waitingForKey => 'Encrypted. The first message takes a little longer while the nodes swap keys.';
 }

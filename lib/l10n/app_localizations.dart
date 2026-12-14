@@ -1213,6 +1213,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copied. Paste it into a spreadsheet.'**
   String get rangeCsvCopied;
+
+  /// Close a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// Retry button
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// Label for an encrypted message
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted'**
+  String get encrypted;
+
+  /// Settings switch
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypt direct messages'**
+  String get encryptDirect;
+
+  /// Hint under the encryption switch
+  ///
+  /// In en, this message translates to:
+  /// **'Only the other node can read them. Public messages on svet stay open.'**
+  String get encryptDirectHint;
+
+  /// Label before the node's key fingerprint
+  ///
+  /// In en, this message translates to:
+  /// **'This node's key'**
+  String get ownKeyFingerprint;
+
+  /// Title of the security code dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Security code'**
+  String get securityCode;
+
+  /// Explains the security code
+  ///
+  /// In en, this message translates to:
+  /// **'Compare this code with the other person, in person or on a call. If both phones show the same code, nobody is reading in between.'**
+  String get securityCodeHelp;
+
+  /// Shown when no key is known
+  ///
+  /// In en, this message translates to:
+  /// **'The node doesn't have this node's key yet. It asks for it with the first message.'**
+  String get noKeyYet;
+
+  /// Button that asks the other node for its key
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for key'**
+  String get requestKey;
+
+  /// Button that drops a stored key
+  ///
+  /// In en, this message translates to:
+  /// **'Forget key'**
+  String get forgetKey;
+
+  /// Button after a key change
+  ///
+  /// In en, this message translates to:
+  /// **'Accept new key'**
+  String get acceptNewKey;
+
+  /// Warning after a key change
+  ///
+  /// In en, this message translates to:
+  /// **'This node's key changed. Its messages are blocked until you compare the security code and accept the new key.'**
+  String get keyChangedWarning;
+
+  /// Button in the key change banner
+  ///
+  /// In en, this message translates to:
+  /// **'Check code'**
+  String get checkSecurityCode;
+
+  /// Banner when the key request got no answer
+  ///
+  /// In en, this message translates to:
+  /// **'The other node didn't send its key, so encrypted messages can't go out yet.'**
+  String get keyNoAnswer;
+
+  /// Snackbar after sending the first encrypted message
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted. The first message takes a little longer while the nodes swap keys.'**
+  String get waitingForKey;
 }
 
 class _AppLocalizationsDelegate

@@ -17,6 +17,17 @@ The owner writes in Serbian Cyrillic; answer in Serbian Cyrillic.
   API.md is the reference for every command and event; its CLAUDE.md
   explains the firmware side.
 
+## Next: 1.0.1
+
+The firmware's next release adds `dutyOverride` (on by default): the node
+stops holding packets for the hourly airtime budget. The app needs a switch
+for it in node settings (sent with `setSettings`, read from `settings`),
+shown only when the node reports the field, with this warning under it: in
+the EU the 869.4-869.65 MHz band allows at most 10% transmit time, so with
+the override on the owner is responsible for staying within local rules.
+While it is on, `duty` and `dutyCycleUsed` read 0; show "off" or hide the
+airtime bar instead of 0%. Details: the firmware's CLAUDE.md and ROADMAP.md.
+
 ## Commands
 
 ```bash

@@ -29,6 +29,8 @@ class NetworkStatsView extends StatelessWidget {
       if (stats.nameConflicts > 0) MapEntry(l10n.statsNameConflicts, '${stats.nameConflicts}'),
       if (stats.routesLostSent > 0 || stats.routesLostHeard > 0)
         MapEntry(l10n.statsRoutesLost, '${stats.routesLostSent} / ${stats.routesLostHeard}'),
+      if (stats.routesBackSent > 0 || stats.routesBackHeard > 0)
+        MapEntry(l10n.statsRoutesBack, '${stats.routesBackSent} / ${stats.routesBackHeard}'),
       if (stats.prioritiesCapped > 0) MapEntry(l10n.statsPrioritiesCapped, '${stats.prioritiesCapped}'),
     ];
     return Column(

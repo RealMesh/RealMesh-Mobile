@@ -1261,4 +1261,88 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get statsPrioritiesCapped => 'Смањен приоритет другим поддоменима';
+
+  @override
+  String get statsRoutesBack => 'Руте враћене (јављено / чуто)';
+
+  @override
+  String get prioritiesTitle => 'Приоритети порука';
+
+  @override
+  String get prioritiesTile => 'Приоритети порука';
+
+  @override
+  String get prioritiesTileHint => 'Које поруке овај чвор шаље прве';
+
+  @override
+  String prioritiesHint(int important) {
+    return 'Већи број иде први. Од $important навише је за важне поруке и СОС.';
+  }
+
+  @override
+  String get priorityPublic => 'Јавне (svet)';
+
+  @override
+  String get priorityChannel => 'Приватни канали';
+
+  @override
+  String get priorityDirect => 'Директне поруке';
+
+  @override
+  String get priorityAnnounce => 'Објаве чворова';
+
+  @override
+  String get priorityGlobalCap => 'Граница за друге подмреже';
+
+  @override
+  String get priorityGlobalCapHint =>
+      'Као магистрални чвор, овај чвор спушта поруке других подмрежа на ову вредност';
+
+  @override
+  String priorityRange(int min, int max) {
+    return 'Између $min и $max';
+  }
+
+  @override
+  String prioritiesCappedCount(int count) {
+    return 'До сада спуштено за друге подмреже: $count';
+  }
+
+  @override
+  String get prioritiesReset => 'Врати подразумеване';
+
+  @override
+  String get prioritiesSaved => 'Приоритети су сачувани на чвору';
+
+  @override
+  String get prioritiesNeedNewFirmware =>
+      'Овај чвор још не може да мења приоритете. Ажурирај га на фирмвер 0.9.0 или новији.';
+
+  @override
+  String reachableAgain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count порука раније није стигло.',
+      few: '$count поруке раније нису стигле.',
+      one: '1 порука раније није стигла.',
+    );
+    return 'Овај чвор је поново доступан. $_temp0';
+  }
+
+  @override
+  String get resendFailed => 'Пошаљи поново';
+
+  @override
+  String get notNow => 'Не сада';
+
+  @override
+  String resentCount(int count) {
+    return 'Поново послато: $count';
+  }
+
+  @override
+  String routeBackNotice(String address) {
+    return '$address је поново доступан';
+  }
 }

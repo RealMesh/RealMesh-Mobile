@@ -20,6 +20,8 @@ class NetworkStats {
   final int prioritiesCapped; // other subdomains' messages lowered by this backbone node
   final int routesLostSent; // notices sent back that a relay vanished
   final int routesLostHeard; // such notices that reached this node
+  final int routesBackSent; // notices sent that a lost destination is reachable again
+  final int routesBackHeard; // such notices that reached this node
 
   const NetworkStats({
     this.sent = 0,
@@ -42,6 +44,8 @@ class NetworkStats {
     this.prioritiesCapped = 0,
     this.routesLostSent = 0,
     this.routesLostHeard = 0,
+    this.routesBackSent = 0,
+    this.routesBackHeard = 0,
   });
 
   factory NetworkStats.fromJson(Map<String, dynamic> json) {
@@ -69,6 +73,8 @@ class NetworkStats {
       prioritiesCapped: n('prioritiesCapped'),
       routesLostSent: n('routesLostSent'),
       routesLostHeard: n('routesLostHeard'),
+      routesBackSent: n('routesBackSent'),
+      routesBackHeard: n('routesBackHeard'),
     );
   }
 

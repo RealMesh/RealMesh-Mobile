@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../models/known_node.dart';
 import '../models/mesh_message.dart';
 import '../providers/bluetooth_provider.dart';
+import '../widgets/route_back_banner.dart';
 import 'channels_view.dart';
 import 'qr_screens.dart';
 
@@ -649,6 +650,17 @@ class _ConversationScreenState extends State<ConversationScreen> {
   /// The next message goes ahead of ordinary traffic. Turns off after one
   /// message, so it isn't left on by mistake.
   bool _important = false;
+  bool _resending = false;
+
+  Future<void> _resendFailed(BluetoothProvider provider) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _resending = true);
+    final sent = await provider.resendFailedTo(widget.nodeAddress);
+    if (!mounted) return;
+    setState(() => _resending = false);
+    messenger.showSnackBar(SnackBar(content: Text(sent > 0 ? l10n.resentCount(sent) : provider.lastError)));
+  }
 
   @override
   void initState() {
@@ -768,6 +780,15 @@ class _ConversationScreenState extends State<ConversationScreen> {
                       child: Text(l10n.tryAgain),
                     ),
                   ],
+                ),
+              if (provider.isConnected &&
+                  provider.reachableAgain(widget.nodeAddress) != null &&
+                  provider.failedTo(widget.nodeAddress).isNotEmpty)
+                RouteBackBanner(
+                  failed: provider.failedTo(widget.nodeAddress).length,
+                  busy: _resending,
+                  onResend: () => _resendFailed(provider),
+                  onDismiss: () => provider.dismissReachableAgain(widget.nodeAddress),
                 ),
               Expanded(
                 child: messages.isEmpty

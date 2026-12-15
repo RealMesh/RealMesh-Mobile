@@ -31,6 +31,7 @@ class RealMeshApp extends StatelessWidget {
           provider.onNewMessage = NotificationService.instance.onMessage;
           provider.onKeyEvent = NotificationService.instance.onKeyEvent;
           provider.onNameTaken = NotificationService.instance.onNameTaken;
+          provider.onRouteBack = NotificationService.instance.onRouteBack;
           return provider;
         }),
       ],

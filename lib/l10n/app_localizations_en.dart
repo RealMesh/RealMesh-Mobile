@@ -1260,4 +1260,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsPrioritiesCapped => 'Other subdomains\' priority lowered';
+
+  @override
+  String get statsRoutesBack => 'Routes back (told / heard)';
+
+  @override
+  String get prioritiesTitle => 'Message priorities';
+
+  @override
+  String get prioritiesTile => 'Message priorities';
+
+  @override
+  String get prioritiesTileHint => 'Which messages this node sends first';
+
+  @override
+  String prioritiesHint(int important) {
+    return 'A higher number goes first. $important and up stay for important messages and SOS.';
+  }
+
+  @override
+  String get priorityPublic => 'Public (svet)';
+
+  @override
+  String get priorityChannel => 'Private channels';
+
+  @override
+  String get priorityDirect => 'Direct messages';
+
+  @override
+  String get priorityAnnounce => 'Node announces';
+
+  @override
+  String get priorityGlobalCap => 'Limit for other subdomains';
+
+  @override
+  String get priorityGlobalCapHint =>
+      'As a backbone node, this node lowers other subdomains\' messages to this';
+
+  @override
+  String priorityRange(int min, int max) {
+    return 'Between $min and $max';
+  }
+
+  @override
+  String prioritiesCappedCount(int count) {
+    return 'Lowered for other subdomains so far: $count';
+  }
+
+  @override
+  String get prioritiesReset => 'Restore defaults';
+
+  @override
+  String get prioritiesSaved => 'Priorities saved on the node';
+
+  @override
+  String get prioritiesNeedNewFirmware =>
+      'This node can\'t change priorities yet. Update it to firmware 0.9.0 or later.';
+
+  @override
+  String reachableAgain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages failed earlier.',
+      one: '1 message failed earlier.',
+    );
+    return 'This node can be reached again. $_temp0';
+  }
+
+  @override
+  String get resendFailed => 'Send again';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String resentCount(int count) {
+    return 'Sent again: $count';
+  }
+
+  @override
+  String routeBackNotice(String address) {
+    return '$address can be reached again';
+  }
 }

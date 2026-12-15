@@ -1646,5 +1646,122 @@
     "statsPrioritiesCapped": "Other subdomains' priority lowered",
     "@statsPrioritiesCapped": {
         "description": "Stats row for capped priorities"
+    },
+    "statsRoutesBack": "Routes back (told / heard)",
+    "@statsRoutesBack": {
+        "description": "Stats row: notices that a lost node is reachable again"
+    },
+    "prioritiesTitle": "Message priorities",
+    "@prioritiesTitle": {
+        "description": "Title of the priorities screen"
+    },
+    "prioritiesTile": "Message priorities",
+    "@prioritiesTile": {
+        "description": "Node settings tile that opens the priorities screen"
+    },
+    "prioritiesTileHint": "Which messages this node sends first",
+    "@prioritiesTileHint": {
+        "description": "Subtitle of the priorities tile"
+    },
+    "prioritiesHint": "A higher number goes first. {important} and up stay for important messages and SOS.",
+    "@prioritiesHint": {
+        "description": "Explanation on the priorities screen",
+        "placeholders": {
+            "important": {
+                "type": "int"
+            }
+        }
+    },
+    "priorityPublic": "Public (svet)",
+    "@priorityPublic": {
+        "description": "Field label"
+    },
+    "priorityChannel": "Private channels",
+    "@priorityChannel": {
+        "description": "Field label"
+    },
+    "priorityDirect": "Direct messages",
+    "@priorityDirect": {
+        "description": "Field label"
+    },
+    "priorityAnnounce": "Node announces",
+    "@priorityAnnounce": {
+        "description": "Field label"
+    },
+    "priorityGlobalCap": "Limit for other subdomains",
+    "@priorityGlobalCap": {
+        "description": "Field label for the backbone cap"
+    },
+    "priorityGlobalCapHint": "As a backbone node, this node lowers other subdomains' messages to this",
+    "@priorityGlobalCapHint": {
+        "description": "Helper text under the cap field"
+    },
+    "priorityRange": "Between {min} and {max}",
+    "@priorityRange": {
+        "description": "Error under a priority field",
+        "placeholders": {
+            "min": {
+                "type": "int"
+            },
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "prioritiesCappedCount": "Lowered for other subdomains so far: {count}",
+    "@prioritiesCappedCount": {
+        "description": "Count shown on the priorities screen",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "prioritiesReset": "Restore defaults",
+    "@prioritiesReset": {
+        "description": "Button"
+    },
+    "prioritiesSaved": "Priorities saved on the node",
+    "@prioritiesSaved": {
+        "description": "Snackbar"
+    },
+    "prioritiesNeedNewFirmware": "This node can't change priorities yet. Update it to firmware 0.9.0 or later.",
+    "@prioritiesNeedNewFirmware": {
+        "description": "Shown when the node does not know the priorities command"
+    },
+    "reachableAgain": "This node can be reached again. {count, plural, =1{1 message failed earlier.} other{{count} messages failed earlier.}}",
+    "@reachableAgain": {
+        "description": "Banner in a conversation after a routeBack event",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "resendFailed": "Send again",
+    "@resendFailed": {
+        "description": "Banner button"
+    },
+    "notNow": "Not now",
+    "@notNow": {
+        "description": "Banner button"
+    },
+    "resentCount": "Sent again: {count}",
+    "@resentCount": {
+        "description": "Snackbar after resending",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "routeBackNotice": "{address} can be reached again",
+    "@routeBackNotice": {
+        "description": "Notification text after a routeBack event",
+        "placeholders": {
+            "address": {
+                "type": "String"
+            }
+        }
     }
 }

@@ -2377,6 +2377,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other subdomains\' priority lowered'**
   String get statsPrioritiesCapped;
+
+  /// Stats row: notices that a lost node is reachable again
+  ///
+  /// In en, this message translates to:
+  /// **'Routes back (told / heard)'**
+  String get statsRoutesBack;
+
+  /// Title of the priorities screen
+  ///
+  /// In en, this message translates to:
+  /// **'Message priorities'**
+  String get prioritiesTitle;
+
+  /// Node settings tile that opens the priorities screen
+  ///
+  /// In en, this message translates to:
+  /// **'Message priorities'**
+  String get prioritiesTile;
+
+  /// Subtitle of the priorities tile
+  ///
+  /// In en, this message translates to:
+  /// **'Which messages this node sends first'**
+  String get prioritiesTileHint;
+
+  /// Explanation on the priorities screen
+  ///
+  /// In en, this message translates to:
+  /// **'A higher number goes first. {important} and up stay for important messages and SOS.'**
+  String prioritiesHint(int important);
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'Public (svet)'**
+  String get priorityPublic;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'Private channels'**
+  String get priorityChannel;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'Direct messages'**
+  String get priorityDirect;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'Node announces'**
+  String get priorityAnnounce;
+
+  /// Field label for the backbone cap
+  ///
+  /// In en, this message translates to:
+  /// **'Limit for other subdomains'**
+  String get priorityGlobalCap;
+
+  /// Helper text under the cap field
+  ///
+  /// In en, this message translates to:
+  /// **'As a backbone node, this node lowers other subdomains\' messages to this'**
+  String get priorityGlobalCapHint;
+
+  /// Error under a priority field
+  ///
+  /// In en, this message translates to:
+  /// **'Between {min} and {max}'**
+  String priorityRange(int min, int max);
+
+  /// Count shown on the priorities screen
+  ///
+  /// In en, this message translates to:
+  /// **'Lowered for other subdomains so far: {count}'**
+  String prioritiesCappedCount(int count);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Restore defaults'**
+  String get prioritiesReset;
+
+  /// Snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Priorities saved on the node'**
+  String get prioritiesSaved;
+
+  /// Shown when the node does not know the priorities command
+  ///
+  /// In en, this message translates to:
+  /// **'This node can\'t change priorities yet. Update it to firmware 0.9.0 or later.'**
+  String get prioritiesNeedNewFirmware;
+
+  /// Banner in a conversation after a routeBack event
+  ///
+  /// In en, this message translates to:
+  /// **'This node can be reached again. {count, plural, =1{1 message failed earlier.} other{{count} messages failed earlier.}}'**
+  String reachableAgain(int count);
+
+  /// Banner button
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get resendFailed;
+
+  /// Banner button
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// Snackbar after resending
+  ///
+  /// In en, this message translates to:
+  /// **'Sent again: {count}'**
+  String resentCount(int count);
+
+  /// Notification text after a routeBack event
+  ///
+  /// In en, this message translates to:
+  /// **'{address} can be reached again'**
+  String routeBackNotice(String address);
 }
 
 class _AppLocalizationsDelegate

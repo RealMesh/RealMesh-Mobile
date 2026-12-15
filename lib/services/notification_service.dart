@@ -37,6 +37,10 @@ class NotificationText {
   /// Another node holds the connected node's name.
   static NotificationText forNameTaken(String address, AppLocalizations l10n) =>
       NotificationText('RealMesh', l10n.nameTakenNotification(address), urgent: true);
+
+  /// A node with failed messages can be reached again.
+  static NotificationText forRouteBack(String address, AppLocalizations l10n) =>
+      NotificationText(address, l10n.routeBackNotice(address));
 }
 
 /// Shows phone notifications for messages that arrive while the app is not
@@ -120,6 +124,8 @@ class NotificationService with WidgetsBindingObserver {
   }
 
   void onNameTaken(String address) => _show(NotificationText.forNameTaken(address, lookupAppLocalizations(locale())));
+
+  void onRouteBack(String address) => _show(NotificationText.forRouteBack(address, lookupAppLocalizations(locale())));
 
   void _show(NotificationText text) {
     // On screen the app shows it already; an SOS always gets through

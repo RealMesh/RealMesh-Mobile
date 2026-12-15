@@ -10,6 +10,7 @@ import '../widgets/static_routes_card.dart';
 import '../services/firmware_image.dart';
 import 'map_screen.dart';
 import 'mqtt_screen.dart';
+import 'priorities_screen.dart';
 
 /// Settings stored on the connected node: name, role, power, radio profile.
 class NodeSettingsScreen extends StatefulWidget {
@@ -636,6 +637,18 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
               used: context.watch<BluetoothProvider>().staticRouted,
               onRemove: (p) => _routeResult(context.read<BluetoothProvider>().removeStaticRoute(p)),
               onAdd: () => _addRoute(context.read<BluetoothProvider>()),
+            ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.low_priority),
+                title: Text(l10n.prioritiesTile),
+                subtitle: Text(l10n.prioritiesTileHint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const PrioritiesScreen()),
+                ),
+              ),
             ),
             Card(
               child: ListTile(

@@ -17,10 +17,12 @@ import '../models/trace_result.dart';
 import '../models/range_test.dart';
 import '../models/map_point.dart';
 import '../models/mqtt_settings.dart';
+import '../models/node_priorities.dart';
 import '../models/node_settings.dart';
 import '../models/network_stats.dart';
 import '../models/node_status.dart';
 import '../models/probe_result.dart';
+import '../models/route_back.dart';
 import '../models/static_route.dart';
 import '../services/firmware_image.dart';
 import '../services/frame_assembler.dart';
@@ -571,6 +573,15 @@ class BluetoothProvider extends ChangeNotifier {
         // Another node holds our name: the status carries the details
         if (receivedAt == null) unawaited(getNodeStatus());
         onNameTaken?.call(json['address']?.toString() ?? '');
+        break;
+      case 'routeBack':
+        // A node the mesh lost can be reached again (firmware 0.9.0)
+        final peer = _routeBack.record(json, now: receivedAt);
+        if (peer != null) {
+          // Only worth a notification when something to it failed
+          if (failedTo(peer).isNotEmpty) onRouteBack?.call(peer);
+          notifyListeners();
+        }
         break;
       case 'sos':
         // The node's button sent an SOS
@@ -1225,6 +1236,63 @@ class BluetoothProvider extends ChangeNotifier {
     _probeUntil = DateTime.now().add(Duration(seconds: seconds + 5));
     notifyListeners();
     return null;
+  }
+
+  // Nodes reachable again after a lost route
+  final RouteBackTracker _routeBack = RouteBackTracker();
+
+  /// Called when the node says [peer] can be reached again and some
+  /// messages to it failed.
+  void Function(String peer)? onRouteBack;
+
+  /// Hops to [peer] if it was reported reachable again in the last 30 minutes.
+  int? reachableAgain(String peer) => _routeBack.hopsTo(peer);
+
+  /// Failed direct messages to [peer] that can be sent again, oldest first.
+  List<MeshMessage> failedTo(String peer) => RouteBackTracker.failedTo(_messages, peer);
+
+  void dismissReachableAgain(String peer) {
+    _routeBack.dismiss(peer);
+    notifyListeners();
+  }
+
+  /// Sends every failed message to [peer] again, oldest first. Returns how
+  /// many the node took; stops at the first refusal.
+  Future<int> resendFailedTo(String peer) async {
+    var sent = 0;
+    for (final message in failedTo(peer)) {
+      final result = await retryMessage(message);
+      if (!result.ok) break;
+      sent++;
+    }
+    _routeBack.dismiss(peer);
+    notifyListeners();
+    return sent;
+  }
+
+  // Priorities by message type (firmware 0.9.0)
+
+  /// The node's priorities, or null when it is older than 0.9.0 or refused.
+  Future<NodePriorities?> getPriorities() async {
+    final response = await sendCommand('priorities');
+    final data = response?['data'];
+    if (response?['success'] == true && data is Map) {
+      return NodePriorities.fromJson(Map<String, dynamic>.from(data));
+    }
+    if (response != null) _lastError = response['error']?.toString() ?? _lastError;
+    return null;
+  }
+
+  /// Stores [changes] (any of public, channel, direct, announce, globalCap),
+  /// or the defaults with [reset]. Returns the new values, or throws the
+  /// node's error.
+  Future<NodePriorities> applyPriorities(Map<String, dynamic> changes, {bool reset = false}) async {
+    final response = await sendCommand('setPriorities', {...changes, if (reset) 'reset': true});
+    final data = response?['data'];
+    if (response?['success'] == true && data is Map) {
+      return NodePriorities.fromJson(Map<String, dynamic>.from(data));
+    }
+    throw response?['error']?.toString() ?? _lastError;
   }
 
   // Static routes on the node

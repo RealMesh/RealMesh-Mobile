@@ -5,7 +5,9 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../models/map_point.dart';
+import '../models/waypoint.dart';
 import '../providers/bluetooth_provider.dart';
+import 'waypoint_sheets.dart';
 
 /// Nodes that share a position, on an OpenStreetMap map, with their battery
 /// and temperature. Nodes hear announces only from a couple of hops away,
@@ -33,13 +35,90 @@ class _MapScreenState extends State<MapScreen> {
 
   Future<void> _load() async {
     setState(() => _loading = true);
-    final map = await context.read<BluetoothProvider>().fetchMap();
+    final provider = context.read<BluetoothProvider>();
+    final map = await provider.fetchMap();
+    // Waypoints and the node's own neighbours need firmware 0.15.0
+    final hasWaypoints = map != null && await provider.loadWaypoints();
+    if (hasWaypoints) await provider.neighbourInfo();
     if (!mounted) return;
     setState(() {
       _map = map;
       _unsupported = map == null;
+      _hasWaypoints = hasWaypoints;
       _loading = false;
     });
+  }
+
+  bool _hasWaypoints = false;
+
+  void _snack(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  Future<void> _addWaypoint(AppLocalizations l10n, LatLng at, {Waypoint? editing}) async {
+    final provider = context.read<BluetoothProvider>();
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (sheet) => Padding(
+        padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(sheet).viewInsets.bottom),
+        child: SingleChildScrollView(
+          child: WaypointForm(
+            latitude: at.latitude,
+            longitude: at.longitude,
+            editing: editing,
+            onSave: (draft) async {
+              final error = await provider.sendWaypoint(
+                latitude: at.latitude,
+                longitude: at.longitude,
+                name: draft.name,
+                note: draft.note,
+                to: editing?.to ?? draft.to,
+                id: editing?.id,
+              );
+              if (sheet.mounted) Navigator.pop(sheet);
+              _snack(error ?? l10n.waypointShared);
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _waypointDetails(AppLocalizations l10n, Waypoint w) {
+    final provider = context.read<BluetoothProvider>();
+    final mine = w.author == (provider.nodeStatus?.address ?? '');
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (sheet) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: WaypointDetails(
+            waypoint: w,
+            mine: mine,
+            onMove: () {
+              Navigator.pop(sheet);
+              setState(() => _moving = w);
+              _snack(l10n.waypointMoveHint);
+            },
+            onDelete: () async {
+              Navigator.pop(sheet);
+              final error = await provider.deleteWaypoint(w.id);
+              _snack(error ?? l10n.waypointDeleted);
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// An own waypoint waiting for a long press on its new place
+  Waypoint? _moving;
+
+  Future<void> _askNeighbours(AppLocalizations l10n, String address) async {
+    final error = await context.read<BluetoothProvider>().askNeighbours(address);
+    _snack(error ?? l10n.neighboursAsked(address));
   }
 
   Future<void> _announce(AppLocalizations l10n) async {
@@ -81,7 +160,14 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   Widget _content(BuildContext context, AppLocalizations l10n, MeshMap map) {
+    final provider = context.watch<BluetoothProvider>();
+    final waypoints = _hasWaypoints ? provider.waypointBook.all : const <Waypoint>[];
     final placed = map.placed;
+    final where = {for (final p in placed) p.address: LatLng(p.latitude!, p.longitude!)};
+    final lines = [
+      for (final l in meshLines(provider.neighbourReports.values))
+        if (where[l.a] != null && where[l.b] != null) l,
+    ];
     final unplaced = map.unplaced;
     final points = [for (final p in placed) LatLng(p.latitude!, p.longitude!)];
     final options = points.length >= 2
@@ -96,16 +182,53 @@ class _MapScreenState extends State<MapScreen> {
             initialCenter: points.isNotEmpty ? points.first : _fallbackCenter,
             initialZoom: points.isNotEmpty ? 13 : 7,
           );
+    final withPress = MapOptions(
+      initialCameraFit: options.initialCameraFit,
+      initialCenter: options.initialCenter,
+      initialZoom: options.initialZoom,
+      onLongPress: _hasWaypoints
+          ? (_, at) {
+              final moving = _moving;
+              setState(() => _moving = null);
+              _addWaypoint(l10n, at, editing: moving);
+            }
+          : null,
+    );
     return Column(
       children: [
         Expanded(
           flex: 3,
           child: FlutterMap(
-            options: options,
+            options: withPress,
             children: [
               TileLayer(
                 urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                 userAgentPackageName: 'com.realmesh.realmesh_mobile',
+              ),
+              PolylineLayer(
+                polylines: [
+                  for (final l in lines)
+                    Polyline(
+                      points: [where[l.a]!, where[l.b]!],
+                      strokeWidth: 3,
+                      color: (l.quality == 2 ? Colors.green : (l.quality == 1 ? Colors.orange : Colors.red))
+                          .withValues(alpha: 0.7),
+                    ),
+                ],
+              ),
+              MarkerLayer(
+                markers: [
+                  for (final w in waypoints)
+                    Marker(
+                      point: LatLng(w.latitude, w.longitude),
+                      width: 40,
+                      height: 40,
+                      child: GestureDetector(
+                        onTap: () => _waypointDetails(l10n, w),
+                        child: const Icon(Icons.flag, size: 32, color: Colors.orange),
+                      ),
+                    ),
+                ],
               ),
               MarkerLayer(
                 markers: [
@@ -142,6 +265,21 @@ class _MapScreenState extends State<MapScreen> {
                   child: Text(l10n.mapNobodyPlaced),
                 ),
               for (final p in [...placed, ...unplaced]) _tile(context, l10n, p),
+              if (_hasWaypoints) ...[
+                ListTile(
+                  dense: true,
+                  title: Text(l10n.waypointsTitle(waypoints.length), style: Theme.of(context).textTheme.titleSmall),
+                  subtitle: Text(_moving != null ? l10n.waypointMoveHint : l10n.waypointAddHint),
+                ),
+                for (final w in waypoints)
+                  ListTile(
+                    dense: true,
+                    leading: const Icon(Icons.flag, color: Colors.orange),
+                    title: Text(w.name),
+                    subtitle: Text(w.note.isNotEmpty ? '${w.author} · ${w.note}' : w.author),
+                    onTap: () => _waypointDetails(l10n, w),
+                  ),
+              ],
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(l10n.mapHint, style: Theme.of(context).textTheme.bodySmall),
@@ -174,7 +312,7 @@ class _MapScreenState extends State<MapScreen> {
     showModalBottomSheet<void>(
       context: context,
       builder: (context) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -186,6 +324,23 @@ class _MapScreenState extends State<MapScreen> {
               if (p.hasPosition)
                 SelectableText('${p.latitude!.toStringAsFixed(5)}, ${p.longitude!.toStringAsFixed(5)}'),
               if (!p.isSelf) Text(l10n.mapHeardAgo(_ago(p.ageSeconds))),
+              if (_hasWaypoints && context.read<BluetoothProvider>().neighbourReports[p.address] != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: NeighbourReportView(report: context.read<BluetoothProvider>().neighbourReports[p.address]!),
+                ),
+              if (_hasWaypoints && !p.isSelf)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.hub_outlined),
+                    label: Text(l10n.neighboursAsk),
+                    onPressed: () {
+                      Navigator.pop(context);
+                      _askNeighbours(l10n, p.address);
+                    },
+                  ),
+                ),
               if (p.temperature != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),

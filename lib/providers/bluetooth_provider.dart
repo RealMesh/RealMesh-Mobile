@@ -23,6 +23,7 @@ import '../models/message_archive.dart';
 import '../models/node_time.dart';
 import '../models/node_priorities.dart';
 import '../models/quick_messages.dart';
+import '../models/waypoint.dart';
 import '../models/node_settings.dart';
 import '../models/network_stats.dart';
 import '../models/node_status.dart';
@@ -597,6 +598,18 @@ class BluetoothProvider extends ChangeNotifier {
         // The node sent one of its quick messages, from its button or for us
         _addQuickSent(json, at: receivedAt);
         break;
+      case 'waypoint':
+        final fresh = waypointBook.apply(json, ownAddress: _nodeStatus?.address ?? '');
+        if (fresh != null) onNewWaypoint?.call(fresh);
+        notifyListeners();
+        break;
+      case 'neighbours':
+        final report = NeighbourReport.fromJson(json, at: receivedAt);
+        if (report != null) {
+          neighbourReports[report.from] = report;
+          notifyListeners();
+        }
+        break;
       case 'sos':
         // The node's button sent an SOS
         _addOwnSos((json['id'] as num?)?.toInt() ?? 0, json['message']?.toString() ?? 'SOS',
@@ -1154,6 +1167,82 @@ class BluetoothProvider extends ChangeNotifier {
 
   /// Asks the node to send its battery and (if shared) position to the
   /// nodes nearby now. Returns the node's error, or null.
+  // ---------------------------------------------------------------------
+  // Waypoints and neighbour info (firmware 0.15.0+)
+
+  /// The waypoints the node knows, kept up to date from its events
+  final WaypointBook waypointBook = WaypointBook();
+
+  /// Neighbour lists other nodes sent back, by their address
+  final Map<String, NeighbourReport> neighbourReports = {};
+
+  /// Called for a waypoint someone else shared that we had not seen
+  void Function(Waypoint waypoint)? onNewWaypoint;
+
+  /// Reloads the node's waypoints. False when the node does not know them
+  /// (firmware before 0.15.0).
+  Future<bool> loadWaypoints() async {
+    final response = await sendCommand('waypoints');
+    final data = response?['data'];
+    if (response?['success'] != true || data is! Map) return false;
+    waypointBook.replaceFrom(Map<String, dynamic>.from(data));
+    notifyListeners();
+    return true;
+  }
+
+  /// Shares a place. [to] is '' for svet, '#name' for a channel or an
+  /// address; [id] moves an own waypoint. Returns the node's error or null.
+  Future<String?> sendWaypoint({
+    required double latitude,
+    required double longitude,
+    required String name,
+    String note = '',
+    String to = '',
+    int? id,
+    int? expiresMinutes,
+  }) async {
+    final response = await sendCommand('sendWaypoint', {
+      'lat': latitude,
+      'lon': longitude,
+      'name': name.trim(),
+      if (note.trim().isNotEmpty) 'note': note.trim(),
+      if (to.isNotEmpty) 'to': to,
+      'id': ?id,
+      'expiresMin': ?expiresMinutes,
+    });
+    if (response?['success'] == true) return null;
+    return response?['error']?.toString() ?? _lastError;
+  }
+
+  /// Deletes an own waypoint everywhere it was sent. Returns the error or null.
+  Future<String?> deleteWaypoint(int id) async {
+    final response = await sendCommand('deleteWaypoint', {'id': id});
+    if (response?['success'] == true) return null;
+    return response?['error']?.toString() ?? _lastError;
+  }
+
+  /// Asks [address] which nodes it hears; the answer comes as a
+  /// "neighbours" event. Returns the error or null.
+  Future<String?> askNeighbours(String address) async {
+    final response = await sendCommand('askNeighbours', {'address': address});
+    if (response?['success'] == true) return null;
+    return response?['error']?.toString() ?? _lastError;
+  }
+
+  /// The node's own neighbours and whether it answers others; [on] changes
+  /// that. Null on firmware before 0.15.0.
+  Future<NeighbourInfoState?> neighbourInfo({bool? on}) async {
+    final response = await sendCommand('neighbourInfo', {'on': ?on});
+    final data = response?['data'];
+    if (response?['success'] != true || data is! Map) return null;
+    final state = NeighbourInfoState.fromJson(Map<String, dynamic>.from(data), ownAddress: _nodeStatus?.address ?? '');
+    if (state != null) {
+      neighbourReports[state.own.from] = state.own;
+      notifyListeners();
+    }
+    return state;
+  }
+
   Future<String?> announceNow() async {
     final response = await sendCommand('announce');
     if (response?['success'] == true) return null;

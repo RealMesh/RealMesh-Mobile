@@ -16,6 +16,7 @@ import '../widgets/node_time_card.dart';
 import 'board_screen.dart';
 import 'priorities_screen.dart';
 import 'quick_messages_screen.dart';
+import 'waypoint_sheets.dart';
 
 /// Settings stored on the connected node: name, role, power, radio profile.
 class NodeSettingsScreen extends StatefulWidget {
@@ -672,6 +673,7 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                 ),
               ),
             ),
+            NeighbourInfoTile(load: context.read<BluetoothProvider>().neighbourInfo),
             Card(
               child: ListTile(
                 leading: const Icon(Icons.bolt),

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/app_localizations.dart';
 import '../models/mesh_message.dart';
+import '../models/waypoint.dart';
 
 /// What a notification should say, decided without any plugin so it can
 /// be tested. Null: no notification.
@@ -41,6 +42,9 @@ class NotificationText {
   /// A node with failed messages can be reached again.
   static NotificationText forRouteBack(String address, AppLocalizations l10n) =>
       NotificationText(address, l10n.routeBackNotice(address));
+
+  static NotificationText forWaypoint(Waypoint w, AppLocalizations l10n) =>
+      NotificationText(l10n.waypointNoticeTitle(w.author), w.note.isEmpty ? w.name : '${w.name}: ${w.note}');
 }
 
 /// Shows phone notifications for messages that arrive while the app is not
@@ -124,6 +128,8 @@ class NotificationService with WidgetsBindingObserver {
   }
 
   void onNameTaken(String address) => _show(NotificationText.forNameTaken(address, lookupAppLocalizations(locale())));
+
+  void onWaypoint(Waypoint w) => _show(NotificationText.forWaypoint(w, lookupAppLocalizations(locale())));
 
   void onRouteBack(String address) => _show(NotificationText.forRouteBack(address, lookupAppLocalizations(locale())));
 

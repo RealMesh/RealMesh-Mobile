@@ -1700,4 +1700,147 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get quickSaved => 'Брзе поруке су сачуване на чвору';
+
+  @override
+  String get waypointNoName => 'Тачка мора да има име';
+
+  @override
+  String waypointNameTooLong(int max) {
+    return 'Име је дуже од $max бајтова';
+  }
+
+  @override
+  String get waypointSemicolon => 'Име не сме да садржи ;';
+
+  @override
+  String waypointNoteTooLong(int max) {
+    return 'Белешка је дужа од $max бајтова';
+  }
+
+  @override
+  String get waypointControlCharacter =>
+      'Нови редови и табулатори нису дозвољени';
+
+  @override
+  String get waypointBadPosition => 'Ово није исправан положај';
+
+  @override
+  String get waypointNewTitle => 'Подели ово место';
+
+  @override
+  String get waypointMoveTitle => 'Помери тачку овде';
+
+  @override
+  String get waypointName => 'Име';
+
+  @override
+  String get waypointNote => 'Белешка (није обавезна)';
+
+  @override
+  String waypointBytesLeft(int left) {
+    return 'Остало још $left бајтова';
+  }
+
+  @override
+  String get waypointOnlyOneNode => 'Само једном чвору';
+
+  @override
+  String get waypointOnlyOneNodeHint => 'Добија је само тај чвор';
+
+  @override
+  String get waypointToEveryone => 'Види је свако на svet';
+
+  @override
+  String get waypointTo => 'Адреса';
+
+  @override
+  String get waypointBadAddress => 'Унеси име@поддомен';
+
+  @override
+  String get waypointShare => 'Подели';
+
+  @override
+  String get waypointMove => 'Помери';
+
+  @override
+  String get waypointDelete => 'Обриши';
+
+  @override
+  String get waypointShared => 'Тачка је послата';
+
+  @override
+  String get waypointDeleted => 'Тачка је обрисана';
+
+  @override
+  String get waypointMoveHint => 'Дуго притисни на мапи где треба да буде';
+
+  @override
+  String get waypointAddHint => 'Дуго притисни на мапи да поделиш место';
+
+  @override
+  String waypointsTitle(int count) {
+    return 'Тачке ($count)';
+  }
+
+  @override
+  String get waypointByYou => 'Поделио си ти';
+
+  @override
+  String waypointBy(String author) {
+    return 'Поделио $author';
+  }
+
+  @override
+  String waypointSentDirect(String address) {
+    return 'Послата само за $address';
+  }
+
+  @override
+  String waypointSentChannel(String name) {
+    return 'Послата на канал $name';
+  }
+
+  @override
+  String get waypointSentSvet => 'Послата на svet';
+
+  @override
+  String waypointUntil(String date) {
+    return 'Видљива до $date';
+  }
+
+  @override
+  String waypointNoticeTitle(String author) {
+    return 'Нова тачка од $author';
+  }
+
+  @override
+  String neighboursNone(String address) {
+    return '$address не чује директно ниједан чвор';
+  }
+
+  @override
+  String neighboursOf(String address) {
+    return 'Чворови које $address чује директно';
+  }
+
+  @override
+  String neighbourSignal(String snr, int rssi, int minutes) {
+    return 'SNR $snr dB · $rssi dBm · пре $minutes мин';
+  }
+
+  @override
+  String get neighboursAsk => 'Питај кога чује';
+
+  @override
+  String neighboursAsked(String address) {
+    return 'Питао сам $address; одговор ће бити овде и као линије на мапи';
+  }
+
+  @override
+  String get neighbourInfoTile => 'Реци другима кога овај чвор чује';
+
+  @override
+  String neighbourInfoTileHint(int count, int answered, int refused) {
+    return 'Директно чује $count чворова · одговорио $answered, одбио $refused';
+  }
 }

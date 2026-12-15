@@ -1700,4 +1700,146 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickSaved => 'Quick messages saved on the node';
+
+  @override
+  String get waypointNoName => 'A waypoint needs a name';
+
+  @override
+  String waypointNameTooLong(int max) {
+    return 'Name longer than $max bytes';
+  }
+
+  @override
+  String get waypointSemicolon => 'The name cannot hold ;';
+
+  @override
+  String waypointNoteTooLong(int max) {
+    return 'Note longer than $max bytes';
+  }
+
+  @override
+  String get waypointControlCharacter => 'Line breaks and tabs are not allowed';
+
+  @override
+  String get waypointBadPosition => 'Not a usable position';
+
+  @override
+  String get waypointNewTitle => 'Share this place';
+
+  @override
+  String get waypointMoveTitle => 'Move the waypoint here';
+
+  @override
+  String get waypointName => 'Name';
+
+  @override
+  String get waypointNote => 'Note (optional)';
+
+  @override
+  String waypointBytesLeft(int left) {
+    return '$left bytes left';
+  }
+
+  @override
+  String get waypointOnlyOneNode => 'Only to one node';
+
+  @override
+  String get waypointOnlyOneNodeHint => 'Only that node gets it';
+
+  @override
+  String get waypointToEveryone => 'Everyone on svet sees it';
+
+  @override
+  String get waypointTo => 'Address';
+
+  @override
+  String get waypointBadAddress => 'Use name@subdomain';
+
+  @override
+  String get waypointShare => 'Share';
+
+  @override
+  String get waypointMove => 'Move';
+
+  @override
+  String get waypointDelete => 'Delete';
+
+  @override
+  String get waypointShared => 'Waypoint sent';
+
+  @override
+  String get waypointDeleted => 'Waypoint deleted';
+
+  @override
+  String get waypointMoveHint => 'Long press on the map where it should go';
+
+  @override
+  String get waypointAddHint => 'Long press on the map to share a place';
+
+  @override
+  String waypointsTitle(int count) {
+    return 'Waypoints ($count)';
+  }
+
+  @override
+  String get waypointByYou => 'Shared by you';
+
+  @override
+  String waypointBy(String author) {
+    return 'Shared by $author';
+  }
+
+  @override
+  String waypointSentDirect(String address) {
+    return 'Sent only to $address';
+  }
+
+  @override
+  String waypointSentChannel(String name) {
+    return 'Sent on channel $name';
+  }
+
+  @override
+  String get waypointSentSvet => 'Sent to svet';
+
+  @override
+  String waypointUntil(String date) {
+    return 'Shown until $date';
+  }
+
+  @override
+  String waypointNoticeTitle(String author) {
+    return 'New waypoint from $author';
+  }
+
+  @override
+  String neighboursNone(String address) {
+    return '$address hears no other node directly';
+  }
+
+  @override
+  String neighboursOf(String address) {
+    return 'Nodes $address hears directly';
+  }
+
+  @override
+  String neighbourSignal(String snr, int rssi, int minutes) {
+    return 'SNR $snr dB · $rssi dBm · $minutes min ago';
+  }
+
+  @override
+  String get neighboursAsk => 'Ask whom it hears';
+
+  @override
+  String neighboursAsked(String address) {
+    return 'Asked $address; the answer shows here and as lines on the map';
+  }
+
+  @override
+  String get neighbourInfoTile => 'Tell others whom this node hears';
+
+  @override
+  String neighbourInfoTileHint(int count, int answered, int refused) {
+    return 'Hears $count nodes directly · answered $answered, refused $refused';
+  }
 }

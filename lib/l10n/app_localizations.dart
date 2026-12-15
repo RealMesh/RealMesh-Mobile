@@ -3085,6 +3085,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quick messages saved on the node'**
   String get quickSaved;
+
+  /// Waypoint form: empty name
+  ///
+  /// In en, this message translates to:
+  /// **'A waypoint needs a name'**
+  String get waypointNoName;
+
+  /// Waypoint form: name too long
+  ///
+  /// In en, this message translates to:
+  /// **'Name longer than {max} bytes'**
+  String waypointNameTooLong(int max);
+
+  /// Waypoint form: semicolon in name
+  ///
+  /// In en, this message translates to:
+  /// **'The name cannot hold ;'**
+  String get waypointSemicolon;
+
+  /// Waypoint form: note too long
+  ///
+  /// In en, this message translates to:
+  /// **'Note longer than {max} bytes'**
+  String waypointNoteTooLong(int max);
+
+  /// Waypoint form: control character
+  ///
+  /// In en, this message translates to:
+  /// **'Line breaks and tabs are not allowed'**
+  String get waypointControlCharacter;
+
+  /// Waypoint form: bad position
+  ///
+  /// In en, this message translates to:
+  /// **'Not a usable position'**
+  String get waypointBadPosition;
+
+  /// Waypoint form title for a new point
+  ///
+  /// In en, this message translates to:
+  /// **'Share this place'**
+  String get waypointNewTitle;
+
+  /// Waypoint form title when moving
+  ///
+  /// In en, this message translates to:
+  /// **'Move the waypoint here'**
+  String get waypointMoveTitle;
+
+  /// Waypoint name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get waypointName;
+
+  /// Waypoint note field
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get waypointNote;
+
+  /// Bytes left in a waypoint field
+  ///
+  /// In en, this message translates to:
+  /// **'{left} bytes left'**
+  String waypointBytesLeft(int left);
+
+  /// Switch: send the waypoint directly
+  ///
+  /// In en, this message translates to:
+  /// **'Only to one node'**
+  String get waypointOnlyOneNode;
+
+  /// Subtitle when sending directly
+  ///
+  /// In en, this message translates to:
+  /// **'Only that node gets it'**
+  String get waypointOnlyOneNodeHint;
+
+  /// Subtitle when sending to svet
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone on svet sees it'**
+  String get waypointToEveryone;
+
+  /// Waypoint direct address field
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get waypointTo;
+
+  /// Bad address for a waypoint
+  ///
+  /// In en, this message translates to:
+  /// **'Use name@subdomain'**
+  String get waypointBadAddress;
+
+  /// Button: share a waypoint
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get waypointShare;
+
+  /// Button: move a waypoint
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get waypointMove;
+
+  /// Button: delete a waypoint
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get waypointDelete;
+
+  /// Snackbar after sending a waypoint
+  ///
+  /// In en, this message translates to:
+  /// **'Waypoint sent'**
+  String get waypointShared;
+
+  /// Snackbar after deleting a waypoint
+  ///
+  /// In en, this message translates to:
+  /// **'Waypoint deleted'**
+  String get waypointDeleted;
+
+  /// Hint when moving a waypoint
+  ///
+  /// In en, this message translates to:
+  /// **'Long press on the map where it should go'**
+  String get waypointMoveHint;
+
+  /// Hint for adding waypoints
+  ///
+  /// In en, this message translates to:
+  /// **'Long press on the map to share a place'**
+  String get waypointAddHint;
+
+  /// Waypoint list header
+  ///
+  /// In en, this message translates to:
+  /// **'Waypoints ({count})'**
+  String waypointsTitle(int count);
+
+  /// Waypoint details: own point
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by you'**
+  String get waypointByYou;
+
+  /// Waypoint details: author
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by {author}'**
+  String waypointBy(String author);
+
+  /// Waypoint details: direct
+  ///
+  /// In en, this message translates to:
+  /// **'Sent only to {address}'**
+  String waypointSentDirect(String address);
+
+  /// Waypoint details: channel
+  ///
+  /// In en, this message translates to:
+  /// **'Sent on channel {name}'**
+  String waypointSentChannel(String name);
+
+  /// Waypoint details: public
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to svet'**
+  String get waypointSentSvet;
+
+  /// Waypoint details: expiry
+  ///
+  /// In en, this message translates to:
+  /// **'Shown until {date}'**
+  String waypointUntil(String date);
+
+  /// Notification title for a waypoint
+  ///
+  /// In en, this message translates to:
+  /// **'New waypoint from {author}'**
+  String waypointNoticeTitle(String author);
+
+  /// Neighbour report: empty
+  ///
+  /// In en, this message translates to:
+  /// **'{address} hears no other node directly'**
+  String neighboursNone(String address);
+
+  /// Neighbour report header
+  ///
+  /// In en, this message translates to:
+  /// **'Nodes {address} hears directly'**
+  String neighboursOf(String address);
+
+  /// Neighbour line
+  ///
+  /// In en, this message translates to:
+  /// **'SNR {snr} dB · {rssi} dBm · {minutes} min ago'**
+  String neighbourSignal(String snr, int rssi, int minutes);
+
+  /// Button: ask a node for its neighbours
+  ///
+  /// In en, this message translates to:
+  /// **'Ask whom it hears'**
+  String get neighboursAsk;
+
+  /// Snackbar after asking for neighbours
+  ///
+  /// In en, this message translates to:
+  /// **'Asked {address}; the answer shows here and as lines on the map'**
+  String neighboursAsked(String address);
+
+  /// Node settings: neighbour info switch
+  ///
+  /// In en, this message translates to:
+  /// **'Tell others whom this node hears'**
+  String get neighbourInfoTile;
+
+  /// Node settings: neighbour info subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Hears {count} nodes directly · answered {answered}, refused {refused}'**
+  String neighbourInfoTileHint(int count, int answered, int refused);
 }
 
 class _AppLocalizationsDelegate

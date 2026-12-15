@@ -1246,4 +1246,19 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get remoteRoutes => 'Руте';
+
+  @override
+  String get importantLabel => 'Важно';
+
+  @override
+  String get importantOn => 'Важно: укључено (иде испред других порука)';
+
+  @override
+  String get importantOff => 'Означи као важно';
+
+  @override
+  String get statsRoutesLost => 'Пријављени нестали релеји (послато / чуто)';
+
+  @override
+  String get statsPrioritiesCapped => 'Смањен приоритет другим поддоменима';
 }

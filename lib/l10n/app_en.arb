@@ -1626,5 +1626,25 @@
     "remoteRoutes": "Routes",
     "@remoteRoutes": {
         "description": "Remote admin button"
+    },
+    "importantLabel": "Important",
+    "@importantLabel": {
+        "description": "Label on an important direct message"
+    },
+    "importantOn": "Important: on (goes ahead of other messages)",
+    "@importantOn": {
+        "description": "Tooltip of the important toggle when on"
+    },
+    "importantOff": "Mark as important",
+    "@importantOff": {
+        "description": "Tooltip of the important toggle when off"
+    },
+    "statsRoutesLost": "Vanished relays reported (sent / heard)",
+    "@statsRoutesLost": {
+        "description": "Stats row for route-lost notices"
+    },
+    "statsPrioritiesCapped": "Other subdomains' priority lowered",
+    "@statsPrioritiesCapped": {
+        "description": "Stats row for capped priorities"
     }
 }

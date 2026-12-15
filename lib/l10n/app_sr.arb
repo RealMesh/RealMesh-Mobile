@@ -374,5 +374,10 @@
     "statsNameConflicts": "Обавештено да им је име заузето",
     "remoteProbe": "Ко га чује?",
     "remoteHeard": "Одговори",
-    "remoteRoutes": "Руте"
+    "remoteRoutes": "Руте",
+    "importantLabel": "Важно",
+    "importantOn": "Важно: укључено (иде испред других порука)",
+    "importantOff": "Означи као важно",
+    "statsRoutesLost": "Пријављени нестали релеји (послато / чуто)",
+    "statsPrioritiesCapped": "Смањен приоритет другим поддоменима"
 }

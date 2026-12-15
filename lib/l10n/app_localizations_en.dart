@@ -1245,4 +1245,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remoteRoutes => 'Routes';
+
+  @override
+  String get importantLabel => 'Important';
+
+  @override
+  String get importantOn => 'Important: on (goes ahead of other messages)';
+
+  @override
+  String get importantOff => 'Mark as important';
+
+  @override
+  String get statsRoutesLost => 'Vanished relays reported (sent / heard)';
+
+  @override
+  String get statsPrioritiesCapped => 'Other subdomains\' priority lowered';
 }

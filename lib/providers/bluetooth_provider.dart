@@ -906,7 +906,7 @@ class BluetoothProvider extends ChangeNotifier {
   /// Sends a failed direct message again. The new copy takes the old one's
   /// place at the end of the conversation.
   Future<SendResult> retryMessage(MeshMessage failed) async {
-    final result = await sendMessage(failed.to, failed.text);
+    final result = await sendMessage(failed.to, failed.text, important: failed.isImportant);
     if (result.ok) {
       _messages.remove(failed);
       _saveMessages();
@@ -919,10 +919,18 @@ class BluetoothProvider extends ChangeNotifier {
   ///
   /// The node only queues it; for direct messages a delivery notification
   /// later turns the message's status into delivered or failed.
-  Future<SendResult> sendMessage(String targetAddress, String message) async {
+  ///
+  /// [important] asks the mesh to send a direct message ahead of ordinary
+  /// traffic; it is ignored for svet and channels.
+  Future<SendResult> sendMessage(String targetAddress, String message,
+      {bool important = false}) async {
+    final isEveryone =
+        targetAddress == 'svet' || targetAddress == '@' || targetAddress.startsWith('#');
+    final markImportant = important && !isEveryone;
     final response = await sendCommand('send', {
       'address': targetAddress,
       'message': message,
+      if (markImportant) 'important': true,
     });
     if (response == null) {
       return SendResult.failed(_lastError);
@@ -946,6 +954,8 @@ class BluetoothProvider extends ChangeNotifier {
       isOutgoing: true,
       isEncrypted: encrypted,
       channel: channel,
+      // A node older than 0.8.0 ignores the flag and doesn't echo it
+      isImportant: markImportant && data is Map && data['important'] == true,
       timestamp: DateTime.now(),
       // Messages to everyone (svet or a channel) have no receipt
       status: isPublic || channel != null ? MessageStatus.broadcast : MessageStatus.queued,

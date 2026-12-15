@@ -17,6 +17,9 @@ class NetworkStats {
   final int channelBusy;
   final int staticRouted; // messages sent along a static route
   final int nameConflicts; // nodes told their name is taken
+  final int prioritiesCapped; // other subdomains' messages lowered by this backbone node
+  final int routesLostSent; // notices sent back that a relay vanished
+  final int routesLostHeard; // such notices that reached this node
 
   const NetworkStats({
     this.sent = 0,
@@ -36,6 +39,9 @@ class NetworkStats {
     this.channelBusy = 0,
     this.staticRouted = 0,
     this.nameConflicts = 0,
+    this.prioritiesCapped = 0,
+    this.routesLostSent = 0,
+    this.routesLostHeard = 0,
   });
 
   factory NetworkStats.fromJson(Map<String, dynamic> json) {
@@ -60,6 +66,9 @@ class NetworkStats {
       channelBusy: n('channelBusy'),
       staticRouted: n('staticRouted'),
       nameConflicts: n('nameConflicts'),
+      prioritiesCapped: n('prioritiesCapped'),
+      routesLostSent: n('routesLostSent'),
+      routesLostHeard: n('routesLostHeard'),
     );
   }
 

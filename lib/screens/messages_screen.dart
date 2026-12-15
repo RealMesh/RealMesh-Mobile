@@ -377,6 +377,22 @@ class MessageBubble extends StatelessWidget {
                         color: Colors.red[800],
                       ),
                     ),
+                  if (message.isImportant && !message.isEmergency)
+                    Row(
+                      key: const ValueKey('important-label'),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.priority_high, size: 13, color: isOwn ? Colors.amber[200] : Colors.orange[800]),
+                        Text(
+                          l10n.importantLabel,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: isOwn ? Colors.amber[200] : Colors.orange[800],
+                          ),
+                        ),
+                      ],
+                    ),
                   if (showSender && !isOwn)
                     Text(
                       message.from,
@@ -528,6 +544,11 @@ class MessageInput extends StatelessWidget {
   final bool sending;
   final void Function(String) onSend;
 
+  /// When set, a button before the text field marks the next message as
+  /// important; [important] is its current state.
+  final VoidCallback? onToggleImportant;
+  final bool important;
+
   const MessageInput({
     super.key,
     required this.controller,
@@ -535,6 +556,8 @@ class MessageInput extends StatelessWidget {
     required this.onSend,
     this.maxLength,
     this.sending = false,
+    this.onToggleImportant,
+    this.important = false,
   });
 
   @override
@@ -554,6 +577,16 @@ class MessageInput extends StatelessWidget {
       child: SafeArea(
         child: Row(
           children: [
+            if (onToggleImportant != null)
+              IconButton(
+                key: const ValueKey('important-toggle'),
+                icon: Icon(important ? Icons.priority_high : Icons.low_priority),
+                color: important ? Colors.orange[800] : Colors.grey[500],
+                tooltip: important
+                    ? AppLocalizations.of(context)!.importantOn
+                    : AppLocalizations.of(context)!.importantOff,
+                onPressed: onToggleImportant,
+              ),
             Expanded(
               child: TextField(
                 controller: controller,
@@ -613,6 +646,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
   final TextEditingController _messageController = TextEditingController();
   bool _sending = false;
 
+  /// The next message goes ahead of ordinary traffic. Turns off after one
+  /// message, so it isn't left on by mistake.
+  bool _important = false;
+
   @override
   void initState() {
     super.initState();
@@ -656,12 +693,13 @@ class _ConversationScreenState extends State<ConversationScreen> {
     if (text.trim().isEmpty || _sending) return;
 
     setState(() => _sending = true);
-    final result = await provider.sendMessage(widget.nodeAddress, text.trim());
+    final result = await provider.sendMessage(widget.nodeAddress, text.trim(), important: _important);
     if (!mounted) return;
     setState(() => _sending = false);
 
     if (result.ok) {
       _messageController.clear();
+      if (_important) setState(() => _important = false);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('${l10n.failedToSendMessage}: ${result.error ?? ''}')),
@@ -765,6 +803,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   maxLength: provider.nodeStatus?.maxPublicLength,
                   sending: _sending,
                   onSend: (text) => _send(provider, text),
+                  important: _important,
+                  onToggleImportant: () => setState(() => _important = !_important),
                 )
               else
                 Container(

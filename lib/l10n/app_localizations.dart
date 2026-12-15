@@ -2347,6 +2347,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Routes'**
   String get remoteRoutes;
+
+  /// Label on an important direct message
+  ///
+  /// In en, this message translates to:
+  /// **'Important'**
+  String get importantLabel;
+
+  /// Tooltip of the important toggle when on
+  ///
+  /// In en, this message translates to:
+  /// **'Important: on (goes ahead of other messages)'**
+  String get importantOn;
+
+  /// Tooltip of the important toggle when off
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as important'**
+  String get importantOff;
+
+  /// Stats row for route-lost notices
+  ///
+  /// In en, this message translates to:
+  /// **'Vanished relays reported (sent / heard)'**
+  String get statsRoutesLost;
+
+  /// Stats row for capped priorities
+  ///
+  /// In en, this message translates to:
+  /// **'Other subdomains\' priority lowered'**
+  String get statsPrioritiesCapped;
 }
 
 class _AppLocalizationsDelegate

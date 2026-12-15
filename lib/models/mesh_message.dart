@@ -49,6 +49,10 @@ class MeshMessage {
   /// backbone node: roughly how many minutes before it arrived it was sent.
   final int? lateMinutes;
 
+  /// Sent or received as an important direct message, which the mesh
+  /// sends ahead of ordinary traffic (firmware 0.8.0 and later).
+  final bool isImportant;
+
   MeshMessage({
     required this.id,
     required this.from,
@@ -65,6 +69,7 @@ class MeshMessage {
     this.rssi,
     this.snr,
     this.lateMinutes,
+    this.isImportant = false,
   });
 
   /// Got later from a backbone node instead of live
@@ -97,8 +102,13 @@ class MeshMessage {
       rssi: _asInt(json['rssi']),
       snr: (json['snr'] as num?)?.toDouble(),
       lateMinutes: late,
+      isImportant: json['emergency'] != true &&
+          (json['important'] == true || (_asInt(json['priority']) ?? 0) >= importantPriority),
     );
   }
+
+  /// Lowest priority the firmware calls important.
+  static const int importantPriority = 200;
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -116,6 +126,7 @@ class MeshMessage {
         if (rssi != null) 'rssi': rssi,
         if (snr != null) 'snr': snr,
         if (lateMinutes != null) 'late': lateMinutes,
+        if (isImportant) 'imp': true,
       };
 
   factory MeshMessage.fromJson(Map<String, dynamic> json) {
@@ -144,6 +155,7 @@ class MeshMessage {
       rssi: _asInt(json['rssi']),
       snr: (json['snr'] as num?)?.toDouble(),
       lateMinutes: _asInt(json['late']),
+      isImportant: json['imp'] == true,
     );
   }
 

@@ -7,9 +7,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/app_localizations.dart';
 import '../models/bulletin_board.dart';
+import '../models/message_archive.dart';
 import '../models/known_node.dart';
 import '../models/mesh_message.dart';
 import '../providers/bluetooth_provider.dart';
+import '../widgets/archive_command_bar.dart';
 import '../widgets/board_command_bar.dart';
 import '../widgets/route_back_banner.dart';
 import 'channels_view.dart';
@@ -827,6 +829,16 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   enabled: !_sending,
                   onSend: (command) => _send(provider, command, fromInput: false),
                   onStartPost: (start) {
+                    _messageController.text = start;
+                    _messageController.selection = TextSelection.collapsed(offset: start.length);
+                  },
+                ),
+              if (provider.isConnected && provider.hostsArchive(widget.nodeAddress))
+                ArchiveCommandBar(
+                  commands: ArchiveCommands.forLanguage(Localizations.localeOf(context).languageCode),
+                  enabled: !_sending,
+                  onSend: (command) => _send(provider, command, fromInput: false),
+                  onStart: (start) {
                     _messageController.text = start;
                     _messageController.selection = TextSelection.collapsed(offset: start.length);
                   },

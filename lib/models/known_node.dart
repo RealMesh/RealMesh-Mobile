@@ -20,6 +20,9 @@ class KnownNode {
   /// The node hosts a bulletin board (firmware 0.11.0 announces it).
   final bool hostsBoard;
 
+  /// The node keeps an archive of the public channel (firmware 0.12.0).
+  final bool hostsArchive;
+
   const KnownNode({
     required this.address,
     required this.hops,
@@ -32,6 +35,7 @@ class KnownNode {
     this.latitude,
     this.longitude,
     this.hostsBoard = false,
+    this.hostsArchive = false,
   });
 
   factory KnownNode.fromJson(Map<String, dynamic> json) => KnownNode(
@@ -46,6 +50,7 @@ class KnownNode {
         latitude: (json['lat'] as num?)?.toDouble(),
         longitude: (json['lon'] as num?)?.toDouble(),
     hostsBoard: json['bbs'] == true,
+    hostsArchive: json['archive'] == true,
       );
 
   bool get hasPosition => latitude != null && longitude != null;

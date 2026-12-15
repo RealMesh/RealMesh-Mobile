@@ -1499,4 +1499,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boardHostedHere => 'This node hosts a bulletin board';
+
+  @override
+  String get archiveTitle => 'Archive';
+
+  @override
+  String get archiveTile => 'Archive of svet';
+
+  @override
+  String get archiveTileHint =>
+      'Keeps the public channel; anyone can search it';
+
+  @override
+  String get archiveNeedNewFirmware =>
+      'This node needs firmware 0.12.0 or newer for the archive.';
+
+  @override
+  String get archiveEnabled => 'Keep an archive of svet';
+
+  @override
+  String get archiveHint =>
+      'Messages on the public channel are kept in the node\'s flash, and anyone can ask for them with a direct message.';
+
+  @override
+  String get archiveKeeps => 'Keep messages from';
+
+  @override
+  String get archiveOwnSubdomain => 'Own subdomain';
+
+  @override
+  String get archiveEverything => 'Everything heard';
+
+  @override
+  String archiveHowTo(String archive, String find, String from) {
+    return 'People send \"$archive\", \"$find words\" or \"$from name\".';
+  }
+
+  @override
+  String archiveUsage(int count, String used, String max) {
+    return '$count messages, $used of $max';
+  }
+
+  @override
+  String archiveWriteErrors(int count) {
+    return '$count messages could not be written to flash.';
+  }
+
+  @override
+  String get archiveSearchWords => 'Search words';
+
+  @override
+  String get archiveSearchSender => 'Sender (name or name@subdomain)';
+
+  @override
+  String get archiveBySender => 'Search by sender';
+
+  @override
+  String archiveFound(int count) {
+    return 'Found: $count';
+  }
+
+  @override
+  String get archiveNewest => 'Newest messages';
+
+  @override
+  String get archiveEmpty => 'The archive is empty.';
+
+  @override
+  String get archiveNothingFound => 'Nothing found.';
+
+  @override
+  String get archiveOwn => 'sent from here';
+
+  @override
+  String archiveMore(int shown, int total) {
+    return 'Load more ($shown of $total)';
+  }
+
+  @override
+  String get archiveClear => 'Delete the whole archive';
+
+  @override
+  String archiveClearConfirm(int count) {
+    return 'Delete all $count messages from the archive?';
+  }
+
+  @override
+  String get archiveBadge => 'archive';
+
+  @override
+  String get archiveHostedHere => 'This node keeps an archive of svet';
 }

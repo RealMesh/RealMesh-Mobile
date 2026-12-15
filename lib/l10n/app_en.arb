@@ -2001,5 +2001,150 @@
     "boardHostedHere": "This node hosts a bulletin board",
     "@boardHostedHere": {
         "description": "Tooltip in the conversation command bar"
+    },
+    "archiveTitle": "Archive",
+    "@archiveTitle": {
+        "description": "Title of the archive screen"
+    },
+    "archiveTile": "Archive of svet",
+    "@archiveTile": {
+        "description": "Node settings tile for the archive"
+    },
+    "archiveTileHint": "Keeps the public channel; anyone can search it",
+    "@archiveTileHint": {
+        "description": "Subtitle of the archive tile"
+    },
+    "archiveNeedNewFirmware": "This node needs firmware 0.12.0 or newer for the archive.",
+    "@archiveNeedNewFirmware": {
+        "description": "Shown when the node has no archive"
+    },
+    "archiveEnabled": "Keep an archive of svet",
+    "@archiveEnabled": {
+        "description": "Switch that turns the archive on"
+    },
+    "archiveHint": "Messages on the public channel are kept in the node's flash, and anyone can ask for them with a direct message.",
+    "@archiveHint": {
+        "description": "Explains the archive"
+    },
+    "archiveKeeps": "Keep messages from",
+    "@archiveKeeps": {
+        "description": "Label for the scope choice"
+    },
+    "archiveOwnSubdomain": "Own subdomain",
+    "@archiveOwnSubdomain": {
+        "description": "Scope: own subdomain"
+    },
+    "archiveEverything": "Everything heard",
+    "@archiveEverything": {
+        "description": "Scope: everything"
+    },
+    "archiveHowTo": "People send \"{archive}\", \"{find} words\" or \"{from} name\".",
+    "@archiveHowTo": {
+        "description": "How to ask the archive",
+        "placeholders": {
+            "archive": {
+                "type": "String"
+            },
+            "find": {
+                "type": "String"
+            },
+            "from": {
+                "type": "String"
+            }
+        }
+    },
+    "archiveUsage": "{count} messages, {used} of {max}",
+    "@archiveUsage": {
+        "description": "Archive size",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "used": {
+                "type": "String"
+            },
+            "max": {
+                "type": "String"
+            }
+        }
+    },
+    "archiveWriteErrors": "{count} messages could not be written to flash.",
+    "@archiveWriteErrors": {
+        "description": "Write errors",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "archiveSearchWords": "Search words",
+    "@archiveSearchWords": {
+        "description": "Search field label"
+    },
+    "archiveSearchSender": "Sender (name or name@subdomain)",
+    "@archiveSearchSender": {
+        "description": "Search field label in sender mode"
+    },
+    "archiveBySender": "Search by sender",
+    "@archiveBySender": {
+        "description": "Checkbox for sender search"
+    },
+    "archiveFound": "Found: {count}",
+    "@archiveFound": {
+        "description": "Search result count",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "archiveNewest": "Newest messages",
+    "@archiveNewest": {
+        "description": "List title without a search"
+    },
+    "archiveEmpty": "The archive is empty.",
+    "@archiveEmpty": {
+        "description": "Empty archive"
+    },
+    "archiveNothingFound": "Nothing found.",
+    "@archiveNothingFound": {
+        "description": "Empty search"
+    },
+    "archiveOwn": "sent from here",
+    "@archiveOwn": {
+        "description": "Marks this node's own message"
+    },
+    "archiveMore": "Load more ({shown} of {total})",
+    "@archiveMore": {
+        "description": "Load more button",
+        "placeholders": {
+            "shown": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "archiveClear": "Delete the whole archive",
+    "@archiveClear": {
+        "description": "Clear button"
+    },
+    "archiveClearConfirm": "Delete all {count} messages from the archive?",
+    "@archiveClearConfirm": {
+        "description": "Confirm clearing",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "archiveBadge": "archive",
+    "@archiveBadge": {
+        "description": "Badge on a node in the network list"
+    },
+    "archiveHostedHere": "This node keeps an archive of svet",
+    "@archiveHostedHere": {
+        "description": "Tooltip in the conversation command bar"
     }
 }

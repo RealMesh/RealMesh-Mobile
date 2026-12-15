@@ -142,7 +142,8 @@ class _NetworkScreenState extends State<NetworkScreen> {
         title: Text(node.address),
         subtitle: Text('${node.rssi} dBm · SNR ${node.snr.toStringAsFixed(1)} dB$hops · '
             '${l10n.heardAgo} ${_ago(node.lastHeardSeconds)}$battery'
-            '${node.hostsBoard ? ' · ${l10n.boardBadge}' : ''}'),
+            '${node.hostsBoard ? ' · ${l10n.boardBadge}' : ''}'
+            '${node.hostsArchive ? ' · ${l10n.archiveBadge}' : ''}'),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

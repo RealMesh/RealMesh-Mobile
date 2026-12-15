@@ -2755,6 +2755,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This node hosts a bulletin board'**
   String get boardHostedHere;
+
+  /// Title of the archive screen
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archiveTitle;
+
+  /// Node settings tile for the archive
+  ///
+  /// In en, this message translates to:
+  /// **'Archive of svet'**
+  String get archiveTile;
+
+  /// Subtitle of the archive tile
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps the public channel; anyone can search it'**
+  String get archiveTileHint;
+
+  /// Shown when the node has no archive
+  ///
+  /// In en, this message translates to:
+  /// **'This node needs firmware 0.12.0 or newer for the archive.'**
+  String get archiveNeedNewFirmware;
+
+  /// Switch that turns the archive on
+  ///
+  /// In en, this message translates to:
+  /// **'Keep an archive of svet'**
+  String get archiveEnabled;
+
+  /// Explains the archive
+  ///
+  /// In en, this message translates to:
+  /// **'Messages on the public channel are kept in the node\'s flash, and anyone can ask for them with a direct message.'**
+  String get archiveHint;
+
+  /// Label for the scope choice
+  ///
+  /// In en, this message translates to:
+  /// **'Keep messages from'**
+  String get archiveKeeps;
+
+  /// Scope: own subdomain
+  ///
+  /// In en, this message translates to:
+  /// **'Own subdomain'**
+  String get archiveOwnSubdomain;
+
+  /// Scope: everything
+  ///
+  /// In en, this message translates to:
+  /// **'Everything heard'**
+  String get archiveEverything;
+
+  /// How to ask the archive
+  ///
+  /// In en, this message translates to:
+  /// **'People send \"{archive}\", \"{find} words\" or \"{from} name\".'**
+  String archiveHowTo(String archive, String find, String from);
+
+  /// Archive size
+  ///
+  /// In en, this message translates to:
+  /// **'{count} messages, {used} of {max}'**
+  String archiveUsage(int count, String used, String max);
+
+  /// Write errors
+  ///
+  /// In en, this message translates to:
+  /// **'{count} messages could not be written to flash.'**
+  String archiveWriteErrors(int count);
+
+  /// Search field label
+  ///
+  /// In en, this message translates to:
+  /// **'Search words'**
+  String get archiveSearchWords;
+
+  /// Search field label in sender mode
+  ///
+  /// In en, this message translates to:
+  /// **'Sender (name or name@subdomain)'**
+  String get archiveSearchSender;
+
+  /// Checkbox for sender search
+  ///
+  /// In en, this message translates to:
+  /// **'Search by sender'**
+  String get archiveBySender;
+
+  /// Search result count
+  ///
+  /// In en, this message translates to:
+  /// **'Found: {count}'**
+  String archiveFound(int count);
+
+  /// List title without a search
+  ///
+  /// In en, this message translates to:
+  /// **'Newest messages'**
+  String get archiveNewest;
+
+  /// Empty archive
+  ///
+  /// In en, this message translates to:
+  /// **'The archive is empty.'**
+  String get archiveEmpty;
+
+  /// Empty search
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found.'**
+  String get archiveNothingFound;
+
+  /// Marks this node's own message
+  ///
+  /// In en, this message translates to:
+  /// **'sent from here'**
+  String get archiveOwn;
+
+  /// Load more button
+  ///
+  /// In en, this message translates to:
+  /// **'Load more ({shown} of {total})'**
+  String archiveMore(int shown, int total);
+
+  /// Clear button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the whole archive'**
+  String get archiveClear;
+
+  /// Confirm clearing
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all {count} messages from the archive?'**
+  String archiveClearConfirm(int count);
+
+  /// Badge on a node in the network list
+  ///
+  /// In en, this message translates to:
+  /// **'archive'**
+  String get archiveBadge;
+
+  /// Tooltip in the conversation command bar
+  ///
+  /// In en, this message translates to:
+  /// **'This node keeps an archive of svet'**
+  String get archiveHostedHere;
 }
 
 class _AppLocalizationsDelegate

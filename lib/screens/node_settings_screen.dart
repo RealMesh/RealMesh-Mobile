@@ -11,6 +11,7 @@ import '../services/firmware_image.dart';
 import 'map_screen.dart';
 import 'mqtt_screen.dart';
 import 'backbone_filter_screen.dart';
+import 'archive_screen.dart';
 import 'board_screen.dart';
 import 'priorities_screen.dart';
 
@@ -661,6 +662,18 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const BoardScreen()),
+                ),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.inventory_2_outlined),
+                title: Text(l10n.archiveTile),
+                subtitle: Text(l10n.archiveTileHint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ArchiveScreen()),
                 ),
               ),
             ),

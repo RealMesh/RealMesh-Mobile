@@ -19,6 +19,7 @@ import '../models/map_point.dart';
 import '../models/mqtt_settings.dart';
 import '../models/backbone_filter.dart';
 import '../models/bulletin_board.dart';
+import '../models/message_archive.dart';
 import '../models/node_priorities.dart';
 import '../models/node_settings.dart';
 import '../models/network_stats.dart';
@@ -1330,6 +1331,37 @@ class BluetoothProvider extends ChangeNotifier {
 
   /// Whether a node we heard announces a bulletin board.
   bool hostsBoard(String address) => knownNodes.any((n) => n.address == address && n.hostsBoard);
+
+  // Archive of the public channel the node keeps (firmware 0.12.0)
+
+  /// One page of the archive (newest first), searched by [find] words or
+  /// sender [from]; null when the node is older than 0.12.0 or refused.
+  Future<MessageArchive?> getArchivePage({int offset = 0, String? find, String? from}) async {
+    final response = await sendCommand('archive', {
+      'offset': offset,
+      if (find != null && find.trim().isNotEmpty) 'find': find.trim(),
+      if (from != null && from.trim().isNotEmpty) 'from': from.trim(),
+    });
+    final data = response?['data'];
+    if (response?['success'] == true && data is Map) {
+      return MessageArchive.fromJson(Map<String, dynamic>.from(data));
+    }
+    if (response != null) _lastError = response['error']?.toString() ?? _lastError;
+    return null;
+  }
+
+  /// Applies [changes] (enabled, scope, language, clear) and returns the
+  /// first page again, or throws the node's error.
+  Future<MessageArchive> applyArchive(Map<String, dynamic> changes) async {
+    final response = await sendCommand('setArchive', changes);
+    if (response?['success'] != true) throw response?['error']?.toString() ?? _lastError;
+    final archive = await getArchivePage();
+    if (archive == null) throw _lastError;
+    return archive;
+  }
+
+  /// Whether a node we heard announces an archive.
+  bool hostsArchive(String address) => knownNodes.any((n) => n.address == address && n.hostsArchive);
 
   // Backbone filter (firmware 0.10.0)
 

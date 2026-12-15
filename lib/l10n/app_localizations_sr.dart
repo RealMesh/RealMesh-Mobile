@@ -1500,4 +1500,93 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get boardHostedHere => 'Овај чвор има огласну таблу';
+
+  @override
+  String get archiveTitle => 'Архива';
+
+  @override
+  String get archiveTile => 'Архива јавног канала';
+
+  @override
+  String get archiveTileHint => 'Чува јавни канал; свако може да га претражује';
+
+  @override
+  String get archiveNeedNewFirmware =>
+      'За архиву чвору треба фирмвер 0.12.0 или новији.';
+
+  @override
+  String get archiveEnabled => 'Чувај архиву јавног канала';
+
+  @override
+  String get archiveHint =>
+      'Поруке са јавног канала чувају се у флешу чвора, и свако може да их тражи директном поруком.';
+
+  @override
+  String get archiveKeeps => 'Чувај поруке';
+
+  @override
+  String get archiveOwnSubdomain => 'Своје подмреже';
+
+  @override
+  String get archiveEverything => 'Све што чује';
+
+  @override
+  String archiveHowTo(String archive, String find, String from) {
+    return 'Људи шаљу „$archive“, „$find речи“ или „$from име“.';
+  }
+
+  @override
+  String archiveUsage(int count, String used, String max) {
+    return '$count порука, $used од $max';
+  }
+
+  @override
+  String archiveWriteErrors(int count) {
+    return '$count порука није могло да се упише у флеш.';
+  }
+
+  @override
+  String get archiveSearchWords => 'Тражи речи';
+
+  @override
+  String get archiveSearchSender => 'Пошиљалац (име или име@подмрежа)';
+
+  @override
+  String get archiveBySender => 'Тражи по пошиљаоцу';
+
+  @override
+  String archiveFound(int count) {
+    return 'Нађено: $count';
+  }
+
+  @override
+  String get archiveNewest => 'Најновије поруке';
+
+  @override
+  String get archiveEmpty => 'Архива је празна.';
+
+  @override
+  String get archiveNothingFound => 'Ништа није нађено.';
+
+  @override
+  String get archiveOwn => 'послато одавде';
+
+  @override
+  String archiveMore(int shown, int total) {
+    return 'Учитај још ($shown од $total)';
+  }
+
+  @override
+  String get archiveClear => 'Обриши целу архиву';
+
+  @override
+  String archiveClearConfirm(int count) {
+    return 'Обрисати свих $count порука из архиве?';
+  }
+
+  @override
+  String get archiveBadge => 'архива';
+
+  @override
+  String get archiveHostedHere => 'Овај чвор чува архиву јавног канала';
 }

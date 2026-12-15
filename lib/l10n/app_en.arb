@@ -1852,5 +1852,154 @@
     "filterClear": "Remove all filtering",
     "@filterClear": {
         "description": "Button"
+    },
+    "boardTitle": "Bulletin board",
+    "@boardTitle": {
+        "description": "Title of the bulletin board screen"
+    },
+    "boardTile": "Bulletin board",
+    "@boardTile": {
+        "description": "Node settings tile for the bulletin board"
+    },
+    "boardTileHint": "Posts others read with short messages",
+    "@boardTileHint": {
+        "description": "Subtitle of the board tile"
+    },
+    "boardNeedNewFirmware": "This node needs firmware 0.11.0 or newer for the bulletin board.",
+    "@boardNeedNewFirmware": {
+        "description": "Shown when the node has no board"
+    },
+    "boardEnabled": "Host a bulletin board",
+    "@boardEnabled": {
+        "description": "Switch that turns the board on"
+    },
+    "boardHint": "Anyone can send this node a command such as list or post, and the node answers.",
+    "@boardHint": {
+        "description": "Explains how the board works"
+    },
+    "boardLanguage": "Language of the answers",
+    "@boardLanguage": {
+        "description": "Label for the language choice"
+    },
+    "boardKeepPosts": "Keep posts",
+    "@boardKeepPosts": {
+        "description": "Label for how long posts stay"
+    },
+    "boardKeepUntilFull": "Until the board is full",
+    "@boardKeepUntilFull": {
+        "description": "Max age 0"
+    },
+    "boardKeepDays": "{days} days",
+    "@boardKeepDays": {
+        "description": "Max age in days",
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
+    "boardHowTo": "People send \"{list}\" to read and \"{post} text\" to post.",
+    "@boardHowTo": {
+        "description": "Short how-to for the board",
+        "placeholders": {
+            "list": {
+                "type": "String"
+            },
+            "post": {
+                "type": "String"
+            }
+        }
+    },
+    "boardAnswered": "Answered {answered} commands, held back {refused} over the limit.",
+    "@boardAnswered": {
+        "description": "Board counters",
+        "placeholders": {
+            "answered": {
+                "type": "int"
+            },
+            "refused": {
+                "type": "int"
+            }
+        }
+    },
+    "boardPosts": "Posts: {count} of {max}",
+    "@boardPosts": {
+        "description": "Post count",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "boardEmpty": "No posts yet.",
+    "@boardEmpty": {
+        "description": "Empty board"
+    },
+    "boardPartly": "Showing {shown} of {count} posts.",
+    "@boardPartly": {
+        "description": "Not all posts loaded",
+        "placeholders": {
+            "shown": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "boardDelete": "Delete post",
+    "@boardDelete": {
+        "description": "Delete button tooltip"
+    },
+    "boardClear": "Delete all posts",
+    "@boardClear": {
+        "description": "Clear button"
+    },
+    "boardClearConfirm": "Delete all {count} posts from the board?",
+    "@boardClearConfirm": {
+        "description": "Confirm clearing",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "boardAgeMinutes": "{n} min ago",
+    "@boardAgeMinutes": {
+        "description": "Post age in minutes",
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "boardAgeHours": "{n} h ago",
+    "@boardAgeHours": {
+        "description": "Post age in hours",
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "boardAgeDays": "{n} days ago",
+    "@boardAgeDays": {
+        "description": "Post age in days",
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "boardBadge": "bulletin board",
+    "@boardBadge": {
+        "description": "Badge on a node in the network list"
+    },
+    "boardHostedHere": "This node hosts a bulletin board",
+    "@boardHostedHere": {
+        "description": "Tooltip in the conversation command bar"
     }
 }

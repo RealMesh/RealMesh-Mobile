@@ -2617,6 +2617,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove all filtering'**
   String get filterClear;
+
+  /// Title of the bulletin board screen
+  ///
+  /// In en, this message translates to:
+  /// **'Bulletin board'**
+  String get boardTitle;
+
+  /// Node settings tile for the bulletin board
+  ///
+  /// In en, this message translates to:
+  /// **'Bulletin board'**
+  String get boardTile;
+
+  /// Subtitle of the board tile
+  ///
+  /// In en, this message translates to:
+  /// **'Posts others read with short messages'**
+  String get boardTileHint;
+
+  /// Shown when the node has no board
+  ///
+  /// In en, this message translates to:
+  /// **'This node needs firmware 0.11.0 or newer for the bulletin board.'**
+  String get boardNeedNewFirmware;
+
+  /// Switch that turns the board on
+  ///
+  /// In en, this message translates to:
+  /// **'Host a bulletin board'**
+  String get boardEnabled;
+
+  /// Explains how the board works
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone can send this node a command such as list or post, and the node answers.'**
+  String get boardHint;
+
+  /// Label for the language choice
+  ///
+  /// In en, this message translates to:
+  /// **'Language of the answers'**
+  String get boardLanguage;
+
+  /// Label for how long posts stay
+  ///
+  /// In en, this message translates to:
+  /// **'Keep posts'**
+  String get boardKeepPosts;
+
+  /// Max age 0
+  ///
+  /// In en, this message translates to:
+  /// **'Until the board is full'**
+  String get boardKeepUntilFull;
+
+  /// Max age in days
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String boardKeepDays(int days);
+
+  /// Short how-to for the board
+  ///
+  /// In en, this message translates to:
+  /// **'People send \"{list}\" to read and \"{post} text\" to post.'**
+  String boardHowTo(String list, String post);
+
+  /// Board counters
+  ///
+  /// In en, this message translates to:
+  /// **'Answered {answered} commands, held back {refused} over the limit.'**
+  String boardAnswered(int answered, int refused);
+
+  /// Post count
+  ///
+  /// In en, this message translates to:
+  /// **'Posts: {count} of {max}'**
+  String boardPosts(int count, int max);
+
+  /// Empty board
+  ///
+  /// In en, this message translates to:
+  /// **'No posts yet.'**
+  String get boardEmpty;
+
+  /// Not all posts loaded
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {count} posts.'**
+  String boardPartly(int shown, int count);
+
+  /// Delete button tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Delete post'**
+  String get boardDelete;
+
+  /// Clear button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all posts'**
+  String get boardClear;
+
+  /// Confirm clearing
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all {count} posts from the board?'**
+  String boardClearConfirm(int count);
+
+  /// Post age in minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min ago'**
+  String boardAgeMinutes(int n);
+
+  /// Post age in hours
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h ago'**
+  String boardAgeHours(int n);
+
+  /// Post age in days
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days ago'**
+  String boardAgeDays(int n);
+
+  /// Badge on a node in the network list
+  ///
+  /// In en, this message translates to:
+  /// **'bulletin board'**
+  String get boardBadge;
+
+  /// Tooltip in the conversation command bar
+  ///
+  /// In en, this message translates to:
+  /// **'This node hosts a bulletin board'**
+  String get boardHostedHere;
 }
 
 class _AppLocalizationsDelegate

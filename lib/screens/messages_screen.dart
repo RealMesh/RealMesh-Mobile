@@ -6,9 +6,11 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/app_localizations.dart';
+import '../models/bulletin_board.dart';
 import '../models/known_node.dart';
 import '../models/mesh_message.dart';
 import '../providers/bluetooth_provider.dart';
+import '../widgets/board_command_bar.dart';
 import '../widgets/route_back_banner.dart';
 import 'channels_view.dart';
 import 'qr_screens.dart';
@@ -700,22 +702,25 @@ class _ConversationScreenState extends State<ConversationScreen> {
     super.dispose();
   }
 
-  Future<void> _send(BluetoothProvider provider, String text) async {
+  /// [fromInput] is false for a board command sent from a chip, which
+  /// leaves whatever the person was typing in place.
+  Future<void> _send(BluetoothProvider provider, String text, {bool fromInput = true}) async {
     final l10n = AppLocalizations.of(context)!;
     if (text.trim().isEmpty || _sending) return;
 
     setState(() => _sending = true);
-    final result = await provider.sendMessage(widget.nodeAddress, text.trim(), important: _important);
+    final result =
+        await provider.sendMessage(widget.nodeAddress, text.trim(), important: fromInput && _important);
     if (!mounted) return;
     setState(() => _sending = false);
 
-    if (result.ok) {
-      _messageController.clear();
-      if (_important) setState(() => _important = false);
-    } else {
+    if (!result.ok) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('${l10n.failedToSendMessage}: ${result.error ?? ''}')),
       );
+    } else if (fromInput) {
+      _messageController.clear();
+      if (_important) setState(() => _important = false);
     }
   }
 
@@ -816,6 +821,16 @@ class _ConversationScreenState extends State<ConversationScreen> {
                             MessageBubble(message: messages[messages.length - 1 - index]),
                       ),
               ),
+              if (provider.isConnected && provider.hostsBoard(widget.nodeAddress))
+                BoardCommandBar(
+                  commands: BoardCommands.forLanguage(Localizations.localeOf(context).languageCode),
+                  enabled: !_sending,
+                  onSend: (command) => _send(provider, command, fromInput: false),
+                  onStartPost: (start) {
+                    _messageController.text = start;
+                    _messageController.selection = TextSelection.collapsed(offset: start.length);
+                  },
+                ),
               if (provider.isConnected)
                 MessageInput(
                   controller: _messageController,

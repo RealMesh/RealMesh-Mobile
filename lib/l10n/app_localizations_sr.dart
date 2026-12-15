@@ -1411,4 +1411,93 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get filterClear => 'Уклони сво филтрирање';
+
+  @override
+  String get boardTitle => 'Огласна табла';
+
+  @override
+  String get boardTile => 'Огласна табла';
+
+  @override
+  String get boardTileHint => 'Објаве које други читају кратким порукама';
+
+  @override
+  String get boardNeedNewFirmware =>
+      'За огласну таблу чвору треба фирмвер 0.11.0 или новији.';
+
+  @override
+  String get boardEnabled => 'Огласна табла на овом чвору';
+
+  @override
+  String get boardHint =>
+      'Свако може да пошаље овом чвору команду, на пример листа или објави, и чвор одговара.';
+
+  @override
+  String get boardLanguage => 'Језик одговора';
+
+  @override
+  String get boardKeepPosts => 'Чувај објаве';
+
+  @override
+  String get boardKeepUntilFull => 'Док се табла не напуни';
+
+  @override
+  String boardKeepDays(int days) {
+    return '$days дана';
+  }
+
+  @override
+  String boardHowTo(String list, String post) {
+    return 'Људи шаљу „$list“ за читање и „$post текст“ за објаву.';
+  }
+
+  @override
+  String boardAnswered(int answered, int refused) {
+    return 'Одговорено на $answered команди, задржано $refused преко ограничења.';
+  }
+
+  @override
+  String boardPosts(int count, int max) {
+    return 'Објаве: $count од $max';
+  }
+
+  @override
+  String get boardEmpty => 'Још нема објава.';
+
+  @override
+  String boardPartly(int shown, int count) {
+    return 'Приказано $shown од $count објава.';
+  }
+
+  @override
+  String get boardDelete => 'Обриши објаву';
+
+  @override
+  String get boardClear => 'Обриши све објаве';
+
+  @override
+  String boardClearConfirm(int count) {
+    return 'Обрисати свих $count објава са табле?';
+  }
+
+  @override
+  String boardAgeMinutes(int n) {
+    return 'пре $n мин';
+  }
+
+  @override
+  String boardAgeHours(int n) {
+    return 'пре $n ч';
+  }
+
+  @override
+  String boardAgeDays(int n) {
+    return 'пре $n дана';
+  }
+
+  @override
+  String get boardBadge => 'огласна табла';
+
+  @override
+  String get boardHostedHere => 'Овај чвор има огласну таблу';
 }

@@ -1410,4 +1410,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filterClear => 'Remove all filtering';
+
+  @override
+  String get boardTitle => 'Bulletin board';
+
+  @override
+  String get boardTile => 'Bulletin board';
+
+  @override
+  String get boardTileHint => 'Posts others read with short messages';
+
+  @override
+  String get boardNeedNewFirmware =>
+      'This node needs firmware 0.11.0 or newer for the bulletin board.';
+
+  @override
+  String get boardEnabled => 'Host a bulletin board';
+
+  @override
+  String get boardHint =>
+      'Anyone can send this node a command such as list or post, and the node answers.';
+
+  @override
+  String get boardLanguage => 'Language of the answers';
+
+  @override
+  String get boardKeepPosts => 'Keep posts';
+
+  @override
+  String get boardKeepUntilFull => 'Until the board is full';
+
+  @override
+  String boardKeepDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String boardHowTo(String list, String post) {
+    return 'People send \"$list\" to read and \"$post text\" to post.';
+  }
+
+  @override
+  String boardAnswered(int answered, int refused) {
+    return 'Answered $answered commands, held back $refused over the limit.';
+  }
+
+  @override
+  String boardPosts(int count, int max) {
+    return 'Posts: $count of $max';
+  }
+
+  @override
+  String get boardEmpty => 'No posts yet.';
+
+  @override
+  String boardPartly(int shown, int count) {
+    return 'Showing $shown of $count posts.';
+  }
+
+  @override
+  String get boardDelete => 'Delete post';
+
+  @override
+  String get boardClear => 'Delete all posts';
+
+  @override
+  String boardClearConfirm(int count) {
+    return 'Delete all $count posts from the board?';
+  }
+
+  @override
+  String boardAgeMinutes(int n) {
+    return '$n min ago';
+  }
+
+  @override
+  String boardAgeHours(int n) {
+    return '$n h ago';
+  }
+
+  @override
+  String boardAgeDays(int n) {
+    return '$n days ago';
+  }
+
+  @override
+  String get boardBadge => 'bulletin board';
+
+  @override
+  String get boardHostedHere => 'This node hosts a bulletin board';
 }

@@ -18,6 +18,7 @@ import '../models/range_test.dart';
 import '../models/map_point.dart';
 import '../models/mqtt_settings.dart';
 import '../models/backbone_filter.dart';
+import '../models/bulletin_board.dart';
 import '../models/node_priorities.dart';
 import '../models/node_settings.dart';
 import '../models/network_stats.dart';
@@ -1295,6 +1296,40 @@ class BluetoothProvider extends ChangeNotifier {
     }
     throw response?['error']?.toString() ?? _lastError;
   }
+
+  // Bulletin board the node hosts (firmware 0.11.0)
+
+  /// The board with all its posts (fetched a few at a time), or null when
+  /// the node is older than 0.11.0 or refused.
+  Future<BulletinBoard?> getBoard() async {
+    BulletinBoard? board;
+    for (var page = 0; page < 30; page++) {
+      final response = await sendCommand('board', {'offset': board?.posts.length ?? 0});
+      final data = response?['data'];
+      if (response?['success'] != true || data is! Map) {
+        if (response != null) _lastError = response['error']?.toString() ?? _lastError;
+        return board;
+      }
+      final next = BulletinBoard.fromJson(Map<String, dynamic>.from(data));
+      final before = board?.posts.length ?? 0;
+      board = board == null ? next : board.withMore(next);
+      if (board.complete || board.posts.length == before) break;
+    }
+    return board;
+  }
+
+  /// Applies [changes] (enabled, language, maxAgeDays, delete, clear) and
+  /// returns the whole board again, or throws the node's error.
+  Future<BulletinBoard> applyBoard(Map<String, dynamic> changes) async {
+    final response = await sendCommand('setBoard', changes);
+    if (response?['success'] != true) throw response?['error']?.toString() ?? _lastError;
+    final board = await getBoard();
+    if (board == null) throw _lastError;
+    return board;
+  }
+
+  /// Whether a node we heard announces a bulletin board.
+  bool hostsBoard(String address) => knownNodes.any((n) => n.address == address && n.hostsBoard);
 
   // Backbone filter (firmware 0.10.0)
 

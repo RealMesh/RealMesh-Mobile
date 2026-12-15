@@ -1,6 +1,7 @@
 /// A node the connected node has heard on the mesh ("nodes" command).
 class KnownNode {
   final String address;
+
   /// Distance in radio hops: 1 means the node is heard directly.
   final int hops;
   final int rssi;
@@ -16,6 +17,9 @@ class KnownNode {
   final double? latitude;
   final double? longitude;
 
+  /// The node hosts a bulletin board (firmware 0.11.0 announces it).
+  final bool hostsBoard;
+
   const KnownNode({
     required this.address,
     required this.hops,
@@ -27,6 +31,7 @@ class KnownNode {
     this.temperature,
     this.latitude,
     this.longitude,
+    this.hostsBoard = false,
   });
 
   factory KnownNode.fromJson(Map<String, dynamic> json) => KnownNode(
@@ -40,6 +45,7 @@ class KnownNode {
         temperature: (json['temp'] as num?)?.toDouble(),
         latitude: (json['lat'] as num?)?.toDouble(),
         longitude: (json['lon'] as num?)?.toDouble(),
+    hostsBoard: json['bbs'] == true,
       );
 
   bool get hasPosition => latitude != null && longitude != null;

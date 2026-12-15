@@ -141,7 +141,8 @@ class _NetworkScreenState extends State<NetworkScreen> {
         leading: Icon(node.stationary ? Icons.cell_tower : Icons.smartphone, color: _signalColor(node.snr)),
         title: Text(node.address),
         subtitle: Text('${node.rssi} dBm · SNR ${node.snr.toStringAsFixed(1)} dB$hops · '
-            '${l10n.heardAgo} ${_ago(node.lastHeardSeconds)}$battery'),
+            '${l10n.heardAgo} ${_ago(node.lastHeardSeconds)}$battery'
+            '${node.hostsBoard ? ' · ${l10n.boardBadge}' : ''}'),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

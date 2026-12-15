@@ -15,6 +15,7 @@ import 'archive_screen.dart';
 import '../widgets/node_time_card.dart';
 import 'board_screen.dart';
 import 'priorities_screen.dart';
+import 'quick_messages_screen.dart';
 
 /// Settings stored on the connected node: name, role, power, radio profile.
 class NodeSettingsScreen extends StatefulWidget {
@@ -668,6 +669,18 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const PrioritiesScreen()),
+                ),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.bolt),
+                title: Text(l10n.quickTile),
+                subtitle: Text(l10n.quickTileHint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const QuickMessagesScreen()),
                 ),
               ),
             ),

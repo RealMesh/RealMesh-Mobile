@@ -22,6 +22,7 @@ import '../models/bulletin_board.dart';
 import '../models/message_archive.dart';
 import '../models/node_time.dart';
 import '../models/node_priorities.dart';
+import '../models/quick_messages.dart';
 import '../models/node_settings.dart';
 import '../models/network_stats.dart';
 import '../models/node_status.dart';
@@ -592,6 +593,10 @@ class BluetoothProvider extends ChangeNotifier {
           notifyListeners();
         }
         break;
+      case 'quickSent':
+        // The node sent one of its quick messages, from its button or for us
+        _addQuickSent(json, at: receivedAt);
+        break;
       case 'sos':
         // The node's button sent an SOS
         _addOwnSos((json['id'] as num?)?.toInt() ?? 0, json['message']?.toString() ?? 'SOS',
@@ -654,6 +659,55 @@ class BluetoothProvider extends ChangeNotifier {
     }
     if (request) _noKeyAnswer.remove(address);
     return SecurityInfo.fromJson(Map<String, dynamic>.from(data));
+  }
+
+  void _addQuickSent(Map<String, dynamic> json, {DateTime? at}) {
+    final message = quickSentMessage(json, ownAddress: _nodeStatus?.address ?? '', at: at);
+    // The answer to sendQuick and the event both carry the same id
+    if (message.id != 0 &&
+        _messages.any((m) => m.isOutgoing && m.id == message.id && m.text == message.text)) {
+      return;
+    }
+    _messages.add(message);
+    _trimAndSaveMessages();
+    notifyListeners();
+  }
+
+  // ---------------------------------------------------------------------
+  // Quick messages (firmware 0.14.0)
+
+  /// The texts the node's button sends, or null when the node is older
+  /// than 0.14.0 or refused.
+  Future<QuickMessages?> getQuickMessages() async {
+    final response = await sendCommand('quickMessages');
+    final data = response?['data'];
+    if (response?['success'] != true || data is! Map) return null;
+    return QuickMessages.fromJson(Map<String, dynamic>.from(data));
+  }
+
+  /// Saves [texts] on the node, or its own texts with [reset]. Throws with
+  /// the node's reason when it refuses.
+  Future<QuickMessages> saveQuickMessages(List<String> texts, {bool reset = false}) async {
+    final response =
+        await sendCommand('setQuickMessages', reset ? {'reset': true} : {'texts': texts});
+    final data = response?['data'];
+    if (response?['success'] != true || data is! Map) {
+      throw Exception(response?['error']?.toString() ?? _lastError);
+    }
+    return QuickMessages.fromJson(Map<String, dynamic>.from(data));
+  }
+
+  /// Has the node send its quick message number [index] to [to] (empty for
+  /// svet). The message shows in the history like any other.
+  Future<SendResult> sendQuick(int index, {String to = ''}) async {
+    final response = await sendCommand('sendQuick', {'index': index, if (to.isNotEmpty) 'to': to});
+    final data = response?['data'];
+    if (response?['success'] != true || data is! Map) {
+      return SendResult.failed(response?['error']?.toString() ?? _lastError);
+    }
+    final map = Map<String, dynamic>.from(data);
+    _addQuickSent(map);
+    return SendResult.ok((map['id'] as num?)?.toInt() ?? 0);
   }
 
   void _addOwnSos(int id, String text, {DateTime? at}) {

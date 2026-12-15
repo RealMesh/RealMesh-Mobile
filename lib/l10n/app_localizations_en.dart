@@ -1641,4 +1641,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String timeBadge(int stratum) {
     return 'time (stratum $stratum)';
   }
+
+  @override
+  String get quickTile => 'Quick messages';
+
+  @override
+  String get quickTileHint =>
+      'Ready texts the node\'s button sends without a phone';
+
+  @override
+  String get quickTitle => 'Quick messages';
+
+  @override
+  String get quickNeedNewFirmware =>
+      'Quick messages need firmware 0.14.0 or newer on the node.';
+
+  @override
+  String get quickHint =>
+      'On the node\'s quick message screen, a short press of the button shows the next text and a long press sends it to everyone. The screen shows letters without marks, so Đorđe shows as Djordje.';
+
+  @override
+  String quickTextLabel(int number) {
+    return 'Text $number';
+  }
+
+  @override
+  String quickBytesLeft(int count) {
+    return '$count bytes left';
+  }
+
+  @override
+  String quickTooLong(int max) {
+    return 'At most $max bytes (Cyrillic letters take two)';
+  }
+
+  @override
+  String get quickEmpty => 'Write something or remove this text';
+
+  @override
+  String get quickLineBreak => 'One line only, without tabs';
+
+  @override
+  String get quickMoveUp => 'Move up';
+
+  @override
+  String get quickRemove => 'Remove';
+
+  @override
+  String get quickAdd => 'Add a text';
+
+  @override
+  String quickFull(int max) {
+    return 'At most $max texts';
+  }
+
+  @override
+  String get quickReset => 'Back to the node\'s own texts';
+
+  @override
+  String get quickSaved => 'Quick messages saved on the node';
 }

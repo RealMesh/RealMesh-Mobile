@@ -1641,4 +1641,63 @@ class AppLocalizationsSr extends AppLocalizations {
   String timeBadge(int stratum) {
     return 'време (стратум $stratum)';
   }
+
+  @override
+  String get quickTile => 'Брзе поруке';
+
+  @override
+  String get quickTileHint =>
+      'Готови текстови које чвор шаље дугметом, без телефона';
+
+  @override
+  String get quickTitle => 'Брзе поруке';
+
+  @override
+  String get quickNeedNewFirmware =>
+      'За брзе поруке чвор треба да има фирмвер 0.14.0 или новији.';
+
+  @override
+  String get quickHint =>
+      'На екрану брзе поруке на чвору кратак притисак дугмета показује следећи текст, а дуг притисак га шаље свима. Екран пише латиницом без квачица, па Ђорђе пише као Djordje.';
+
+  @override
+  String quickTextLabel(int number) {
+    return 'Текст $number';
+  }
+
+  @override
+  String quickBytesLeft(int count) {
+    return 'Још $count бајтова';
+  }
+
+  @override
+  String quickTooLong(int max) {
+    return 'Највише $max бајтова (ћирилично слово заузима два)';
+  }
+
+  @override
+  String get quickEmpty => 'Упиши нешто или уклони овај текст';
+
+  @override
+  String get quickLineBreak => 'Само један ред, без табулатора';
+
+  @override
+  String get quickMoveUp => 'Помери горе';
+
+  @override
+  String get quickRemove => 'Уклони';
+
+  @override
+  String get quickAdd => 'Додај текст';
+
+  @override
+  String quickFull(int max) {
+    return 'Највише $max текстова';
+  }
+
+  @override
+  String get quickReset => 'Врати текстове чвора';
+
+  @override
+  String get quickSaved => 'Брзе поруке су сачуване на чвору';
 }

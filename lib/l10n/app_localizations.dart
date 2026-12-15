@@ -2989,6 +2989,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'time (stratum {stratum})'**
   String timeBadge(int stratum);
+
+  /// Node settings tile for the quick message editor
+  ///
+  /// In en, this message translates to:
+  /// **'Quick messages'**
+  String get quickTile;
+
+  /// Subtitle of the quick messages tile
+  ///
+  /// In en, this message translates to:
+  /// **'Ready texts the node\'s button sends without a phone'**
+  String get quickTileHint;
+
+  /// Quick messages screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Quick messages'**
+  String get quickTitle;
+
+  /// Shown when the node is too old
+  ///
+  /// In en, this message translates to:
+  /// **'Quick messages need firmware 0.14.0 or newer on the node.'**
+  String get quickNeedNewFirmware;
+
+  /// Explains how the button uses the texts
+  ///
+  /// In en, this message translates to:
+  /// **'On the node\'s quick message screen, a short press of the button shows the next text and a long press sends it to everyone. The screen shows letters without marks, so Đorđe shows as Djordje.'**
+  String get quickHint;
+
+  /// Label of one quick text field
+  ///
+  /// In en, this message translates to:
+  /// **'Text {number}'**
+  String quickTextLabel(int number);
+
+  /// Counter under a quick text
+  ///
+  /// In en, this message translates to:
+  /// **'{count} bytes left'**
+  String quickBytesLeft(int count);
+
+  /// Error for a too long text
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} bytes (Cyrillic letters take two)'**
+  String quickTooLong(int max);
+
+  /// Error for an empty text
+  ///
+  /// In en, this message translates to:
+  /// **'Write something or remove this text'**
+  String get quickEmpty;
+
+  /// Error for a text with control characters
+  ///
+  /// In en, this message translates to:
+  /// **'One line only, without tabs'**
+  String get quickLineBreak;
+
+  /// Tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get quickMoveUp;
+
+  /// Tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get quickRemove;
+
+  /// Button that adds a text
+  ///
+  /// In en, this message translates to:
+  /// **'Add a text'**
+  String get quickAdd;
+
+  /// Shown instead of Add when the list is full
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} texts'**
+  String quickFull(int max);
+
+  /// Resets the list
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the node\'s own texts'**
+  String get quickReset;
+
+  /// Snackbar after saving
+  ///
+  /// In en, this message translates to:
+  /// **'Quick messages saved on the node'**
+  String get quickSaved;
 }
 
 class _AppLocalizationsDelegate

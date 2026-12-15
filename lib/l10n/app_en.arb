@@ -2242,5 +2242,89 @@
                 "type": "int"
             }
         }
+    },
+    "quickTile": "Quick messages",
+    "@quickTile": {
+        "description": "Node settings tile for the quick message editor"
+    },
+    "quickTileHint": "Ready texts the node's button sends without a phone",
+    "@quickTileHint": {
+        "description": "Subtitle of the quick messages tile"
+    },
+    "quickTitle": "Quick messages",
+    "@quickTitle": {
+        "description": "Quick messages screen title"
+    },
+    "quickNeedNewFirmware": "Quick messages need firmware 0.14.0 or newer on the node.",
+    "@quickNeedNewFirmware": {
+        "description": "Shown when the node is too old"
+    },
+    "quickHint": "On the node's quick message screen, a short press of the button shows the next text and a long press sends it to everyone. The screen shows letters without marks, so Đorđe shows as Djordje.",
+    "@quickHint": {
+        "description": "Explains how the button uses the texts"
+    },
+    "quickTextLabel": "Text {number}",
+    "@quickTextLabel": {
+        "description": "Label of one quick text field",
+        "placeholders": {
+            "number": {
+                "type": "int"
+            }
+        }
+    },
+    "quickBytesLeft": "{count} bytes left",
+    "@quickBytesLeft": {
+        "description": "Counter under a quick text",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "quickTooLong": "At most {max} bytes (Cyrillic letters take two)",
+    "@quickTooLong": {
+        "description": "Error for a too long text",
+        "placeholders": {
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "quickEmpty": "Write something or remove this text",
+    "@quickEmpty": {
+        "description": "Error for an empty text"
+    },
+    "quickLineBreak": "One line only, without tabs",
+    "@quickLineBreak": {
+        "description": "Error for a text with control characters"
+    },
+    "quickMoveUp": "Move up",
+    "@quickMoveUp": {
+        "description": "Tooltip"
+    },
+    "quickRemove": "Remove",
+    "@quickRemove": {
+        "description": "Tooltip"
+    },
+    "quickAdd": "Add a text",
+    "@quickAdd": {
+        "description": "Button that adds a text"
+    },
+    "quickFull": "At most {max} texts",
+    "@quickFull": {
+        "description": "Shown instead of Add when the list is full",
+        "placeholders": {
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "quickReset": "Back to the node's own texts",
+    "@quickReset": {
+        "description": "Resets the list"
+    },
+    "quickSaved": "Quick messages saved on the node",
+    "@quickSaved": {
+        "description": "Snackbar after saving"
     }
 }

@@ -20,6 +20,7 @@ import '../models/mqtt_settings.dart';
 import '../models/backbone_filter.dart';
 import '../models/bulletin_board.dart';
 import '../models/message_archive.dart';
+import '../models/node_time.dart';
 import '../models/node_priorities.dart';
 import '../models/node_settings.dart';
 import '../models/network_stats.dart';
@@ -376,6 +377,10 @@ class BluetoothProvider extends ChangeNotifier {
               // Older firmware has no channels and just says so
               await refreshChannels();
 
+              // Give the node the phone's time (firmware 0.13.0; older
+              // firmware says it doesn't know the command)
+              unawaited(setNodeTimeFromPhone());
+
               // Keep the node's idea of where we are fresh (only if location
               // permission was already given; SOS asks for it)
               unawaited(sharePosition());
@@ -413,6 +418,7 @@ class BluetoothProvider extends ChangeNotifier {
   }
 
   void _clearConnection() {
+    _nodeTime = null;
     for (final entry in _traces.entries) {
       if (!entry.value.isCompleted) {
         entry.value.complete(TraceResult(id: entry.key, target: '', success: false));
@@ -1362,6 +1368,31 @@ class BluetoothProvider extends ChangeNotifier {
 
   /// Whether a node we heard announces an archive.
   bool hostsArchive(String address) => knownNodes.any((n) => n.address == address && n.hostsArchive);
+
+  // The node's clock (firmware 0.13.0)
+
+  NodeTime? _nodeTime;
+
+  /// The node's clock as last read, or null before the first answer.
+  NodeTime? get nodeTime => _nodeTime;
+
+  NodeTime? _readTime(Map<String, dynamic>? response) {
+    final data = response?['data'];
+    if (response?['success'] == true && data is Map) {
+      _nodeTime = NodeTime.fromJson(Map<String, dynamic>.from(data));
+      notifyListeners();
+      return _nodeTime;
+    }
+    if (response != null) _lastError = response['error']?.toString() ?? _lastError;
+    return null;
+  }
+
+  /// The node's time, or null when the node is older than 0.13.0.
+  Future<NodeTime?> getNodeTime() async => _readTime(await sendCommand('time'));
+
+  /// Sets the node's time and offset from this phone ([now] for tests).
+  Future<NodeTime?> setNodeTimeFromPhone({DateTime? now}) async =>
+      _readTime(await sendCommand('setTime', NodeTime.setTimeArgs(now ?? DateTime.now())));
 
   // Backbone filter (firmware 0.10.0)
 

@@ -1589,4 +1589,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get archiveHostedHere => 'This node keeps an archive of svet';
+
+  @override
+  String get timeTitle => 'Node time';
+
+  @override
+  String get timeUnsupported => 'This firmware has no clock (needs 0.13.0)';
+
+  @override
+  String get timeUnknown => 'The node doesn\'t know the time yet';
+
+  @override
+  String get timeSourcePhone => 'phone';
+
+  @override
+  String get timeSourceMesh => 'mesh';
+
+  @override
+  String get timeSourceManual => 'console';
+
+  @override
+  String get timeSourceNone => 'unknown';
+
+  @override
+  String timeSourceLine(String source, int stratum, int age) {
+    return 'From: $source · stratum $stratum · set $age min ago';
+  }
+
+  @override
+  String timeOffBy(int minutes) {
+    return '$minutes min away from this phone';
+  }
+
+  @override
+  String timeCounters(int phone, int mesh, int refused, int answers) {
+    return 'Set from phone $phone, from mesh $mesh, refused $refused, answered $answers';
+  }
+
+  @override
+  String timeCaughtUp(int minutes) {
+    return 'Board and archive caught up $minutes min after the restart';
+  }
+
+  @override
+  String get timeSetFromPhone => 'Set from phone';
+
+  @override
+  String get timeSetDone => 'Node time set';
+
+  @override
+  String timeBadge(int stratum) {
+    return 'time (stratum $stratum)';
+  }
 }

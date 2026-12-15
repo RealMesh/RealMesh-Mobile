@@ -12,6 +12,7 @@ import 'map_screen.dart';
 import 'mqtt_screen.dart';
 import 'backbone_filter_screen.dart';
 import 'archive_screen.dart';
+import '../widgets/node_time_card.dart';
 import 'board_screen.dart';
 import 'priorities_screen.dart';
 
@@ -46,6 +47,16 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
     super.dispose();
   }
 
+  Future<void> _setTimeFromPhone(BluetoothProvider provider) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    final time = await provider.setNodeTimeFromPhone();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    messenger.showSnackBar(SnackBar(content: Text(time != null ? l10n.timeSetDone : provider.lastError)));
+  }
+
   Future<void> _load() async {
     final provider = context.read<BluetoothProvider>();
     if (!provider.isConnected) {
@@ -56,6 +67,7 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
     await provider.refreshAdmins();
     await provider.refreshBlocked();
     await provider.refreshStaticRoutes();
+    await provider.getNodeTime();
     if (!mounted) return;
     setState(() {
       _settings = settings;
@@ -640,6 +652,12 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
               used: context.watch<BluetoothProvider>().staticRouted,
               onRemove: (p) => _routeResult(context.read<BluetoothProvider>().removeStaticRoute(p)),
               onAdd: () => _addRoute(context.read<BluetoothProvider>()),
+            ),
+            NodeTimeCard(
+              time: context.watch<BluetoothProvider>().nodeTime,
+              now: DateTime.now(),
+              busy: _busy,
+              onSetFromPhone: () => _setTimeFromPhone(context.read<BluetoothProvider>()),
             ),
             Card(
               child: ListTile(

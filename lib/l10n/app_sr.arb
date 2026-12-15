@@ -467,5 +467,19 @@
     "archiveClear": "Обриши целу архиву",
     "archiveClearConfirm": "Обрисати свих {count} порука из архиве?",
     "archiveBadge": "архива",
-    "archiveHostedHere": "Овај чвор чува архиву јавног канала"
+    "archiveHostedHere": "Овај чвор чува архиву јавног канала",
+    "timeTitle": "Време чвора",
+    "timeUnsupported": "Овај фирмвер нема сат (треба 0.13.0)",
+    "timeUnknown": "Чвор још не зна време",
+    "timeSourcePhone": "телефон",
+    "timeSourceMesh": "мрежа",
+    "timeSourceManual": "конзола",
+    "timeSourceNone": "непознато",
+    "timeSourceLine": "Извор: {source} · стратум {stratum} · подешено пре {age} мин",
+    "timeOffBy": "{minutes} мин разлике од телефона",
+    "timeCounters": "Са телефона {phone}, из мреже {mesh}, одбијено {refused}, одговорио {answers}",
+    "timeCaughtUp": "Табла и архива надокнадиле {minutes} мин после рестарта",
+    "timeSetFromPhone": "Подеси са телефона",
+    "timeSetDone": "Време чвора подешено",
+    "timeBadge": "време (стратум {stratum})"
 }

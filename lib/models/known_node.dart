@@ -23,6 +23,10 @@ class KnownNode {
   /// The node keeps an archive of the public channel (firmware 0.12.0).
   final bool hostsArchive;
 
+  /// How far the node's time is from a phone (firmware 0.13.0 announces
+  /// it); null when it didn't send its time.
+  final int? timeStratum;
+
   const KnownNode({
     required this.address,
     required this.hops,
@@ -36,6 +40,7 @@ class KnownNode {
     this.longitude,
     this.hostsBoard = false,
     this.hostsArchive = false,
+    this.timeStratum,
   });
 
   factory KnownNode.fromJson(Map<String, dynamic> json) => KnownNode(
@@ -51,7 +56,11 @@ class KnownNode {
         longitude: (json['lon'] as num?)?.toDouble(),
     hostsBoard: json['bbs'] == true,
     hostsArchive: json['archive'] == true,
+    timeStratum: (json['stratum'] as num?)?.toInt(),
       );
+
+  /// The node announced that it knows the time.
+  bool get knowsTime => timeStratum != null && timeStratum! < 16;
 
   bool get hasPosition => latitude != null && longitude != null;
 

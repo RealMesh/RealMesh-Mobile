@@ -1589,4 +1589,56 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get archiveHostedHere => 'Овај чвор чува архиву јавног канала';
+
+  @override
+  String get timeTitle => 'Време чвора';
+
+  @override
+  String get timeUnsupported => 'Овај фирмвер нема сат (треба 0.13.0)';
+
+  @override
+  String get timeUnknown => 'Чвор још не зна време';
+
+  @override
+  String get timeSourcePhone => 'телефон';
+
+  @override
+  String get timeSourceMesh => 'мрежа';
+
+  @override
+  String get timeSourceManual => 'конзола';
+
+  @override
+  String get timeSourceNone => 'непознато';
+
+  @override
+  String timeSourceLine(String source, int stratum, int age) {
+    return 'Извор: $source · стратум $stratum · подешено пре $age мин';
+  }
+
+  @override
+  String timeOffBy(int minutes) {
+    return '$minutes мин разлике од телефона';
+  }
+
+  @override
+  String timeCounters(int phone, int mesh, int refused, int answers) {
+    return 'Са телефона $phone, из мреже $mesh, одбијено $refused, одговорио $answers';
+  }
+
+  @override
+  String timeCaughtUp(int minutes) {
+    return 'Табла и архива надокнадиле $minutes мин после рестарта';
+  }
+
+  @override
+  String get timeSetFromPhone => 'Подеси са телефона';
+
+  @override
+  String get timeSetDone => 'Време чвора подешено';
+
+  @override
+  String timeBadge(int stratum) {
+    return 'време (стратум $stratum)';
+  }
 }

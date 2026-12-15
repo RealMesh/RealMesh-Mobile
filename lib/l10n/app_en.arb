@@ -2146,5 +2146,101 @@
     "archiveHostedHere": "This node keeps an archive of svet",
     "@archiveHostedHere": {
         "description": "Tooltip in the conversation command bar"
+    },
+    "timeTitle": "Node time",
+    "@timeTitle": {
+        "description": "Title of the node clock card"
+    },
+    "timeUnsupported": "This firmware has no clock (needs 0.13.0)",
+    "@timeUnsupported": {
+        "description": "Node too old for time"
+    },
+    "timeUnknown": "The node doesn't know the time yet",
+    "@timeUnknown": {
+        "description": "Node has no time"
+    },
+    "timeSourcePhone": "phone",
+    "@timeSourcePhone": {
+        "description": "Time source"
+    },
+    "timeSourceMesh": "mesh",
+    "@timeSourceMesh": {
+        "description": "Time source"
+    },
+    "timeSourceManual": "console",
+    "@timeSourceManual": {
+        "description": "Time source"
+    },
+    "timeSourceNone": "unknown",
+    "@timeSourceNone": {
+        "description": "Time source"
+    },
+    "timeSourceLine": "From: {source} · stratum {stratum} · set {age} min ago",
+    "@timeSourceLine": {
+        "description": "Where the node's time came from",
+        "placeholders": {
+            "source": {
+                "type": "String"
+            },
+            "stratum": {
+                "type": "int"
+            },
+            "age": {
+                "type": "int"
+            }
+        }
+    },
+    "timeOffBy": "{minutes} min away from this phone",
+    "@timeOffBy": {
+        "description": "Node time differs from phone",
+        "placeholders": {
+            "minutes": {
+                "type": "int"
+            }
+        }
+    },
+    "timeCounters": "Set from phone {phone}, from mesh {mesh}, refused {refused}, answered {answers}",
+    "@timeCounters": {
+        "description": "Clock counters",
+        "placeholders": {
+            "phone": {
+                "type": "int"
+            },
+            "mesh": {
+                "type": "int"
+            },
+            "refused": {
+                "type": "int"
+            },
+            "answers": {
+                "type": "int"
+            }
+        }
+    },
+    "timeCaughtUp": "Board and archive caught up {minutes} min after the restart",
+    "@timeCaughtUp": {
+        "description": "Catch-up after restart",
+        "placeholders": {
+            "minutes": {
+                "type": "int"
+            }
+        }
+    },
+    "timeSetFromPhone": "Set from phone",
+    "@timeSetFromPhone": {
+        "description": "Button that gives the node the phone's time"
+    },
+    "timeSetDone": "Node time set",
+    "@timeSetDone": {
+        "description": "Snackbar after setting time"
+    },
+    "timeBadge": "time (stratum {stratum})",
+    "@timeBadge": {
+        "description": "Network list: the node knows the time",
+        "placeholders": {
+            "stratum": {
+                "type": "int"
+            }
+        }
     }
 }

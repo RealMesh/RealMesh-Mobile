@@ -2905,6 +2905,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This node keeps an archive of svet'**
   String get archiveHostedHere;
+
+  /// Title of the node clock card
+  ///
+  /// In en, this message translates to:
+  /// **'Node time'**
+  String get timeTitle;
+
+  /// Node too old for time
+  ///
+  /// In en, this message translates to:
+  /// **'This firmware has no clock (needs 0.13.0)'**
+  String get timeUnsupported;
+
+  /// Node has no time
+  ///
+  /// In en, this message translates to:
+  /// **'The node doesn\'t know the time yet'**
+  String get timeUnknown;
+
+  /// Time source
+  ///
+  /// In en, this message translates to:
+  /// **'phone'**
+  String get timeSourcePhone;
+
+  /// Time source
+  ///
+  /// In en, this message translates to:
+  /// **'mesh'**
+  String get timeSourceMesh;
+
+  /// Time source
+  ///
+  /// In en, this message translates to:
+  /// **'console'**
+  String get timeSourceManual;
+
+  /// Time source
+  ///
+  /// In en, this message translates to:
+  /// **'unknown'**
+  String get timeSourceNone;
+
+  /// Where the node's time came from
+  ///
+  /// In en, this message translates to:
+  /// **'From: {source} · stratum {stratum} · set {age} min ago'**
+  String timeSourceLine(String source, int stratum, int age);
+
+  /// Node time differs from phone
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min away from this phone'**
+  String timeOffBy(int minutes);
+
+  /// Clock counters
+  ///
+  /// In en, this message translates to:
+  /// **'Set from phone {phone}, from mesh {mesh}, refused {refused}, answered {answers}'**
+  String timeCounters(int phone, int mesh, int refused, int answers);
+
+  /// Catch-up after restart
+  ///
+  /// In en, this message translates to:
+  /// **'Board and archive caught up {minutes} min after the restart'**
+  String timeCaughtUp(int minutes);
+
+  /// Button that gives the node the phone's time
+  ///
+  /// In en, this message translates to:
+  /// **'Set from phone'**
+  String get timeSetFromPhone;
+
+  /// Snackbar after setting time
+  ///
+  /// In en, this message translates to:
+  /// **'Node time set'**
+  String get timeSetDone;
+
+  /// Network list: the node knows the time
+  ///
+  /// In en, this message translates to:
+  /// **'time (stratum {stratum})'**
+  String timeBadge(int stratum);
 }
 
 class _AppLocalizationsDelegate

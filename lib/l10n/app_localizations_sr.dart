@@ -1843,4 +1843,112 @@ class AppLocalizationsSr extends AppLocalizations {
   String neighbourInfoTileHint(int count, int answered, int refused) {
     return 'Директно чује $count чворова · одговорио $answered, одбио $refused';
   }
+
+  @override
+  String get packetLogTile => 'Дневник пакета';
+
+  @override
+  String get packetLogTileHint => 'Шта је чвор чуо, послао и одбацио';
+
+  @override
+  String get packetLogTitle => 'Дневник пакета';
+
+  @override
+  String get packetLogUnsupported =>
+      'Фирмвер овог чвора нема дневник пакета (треба 0.16.0).';
+
+  @override
+  String get packetLogOn => 'Води дневник';
+
+  @override
+  String packetLogOnHint(int capacity) {
+    return 'Последњих $capacity пакета, у меморији чвора до рестарта';
+  }
+
+  @override
+  String packetLogCounters(int received, int sent, int dropped) {
+    return 'Примљено $received · послато $sent · одбачено $dropped';
+  }
+
+  @override
+  String packetLogLost(int count) {
+    return '$count уноса је преписано пре него што их је телефон прочитао';
+  }
+
+  @override
+  String get packetLogAll => 'Сви';
+
+  @override
+  String get packetLogReceived => 'Примљени';
+
+  @override
+  String get packetLogSent => 'Послати';
+
+  @override
+  String get packetLogDropped => 'Одбачени';
+
+  @override
+  String get packetLogHideControl => 'Сакриј ACK и контролне';
+
+  @override
+  String get packetLogEmpty => 'Још ништа није забележено';
+
+  @override
+  String get packetLogPause => 'Паузирај';
+
+  @override
+  String get packetLogResume => 'Настави';
+
+  @override
+  String get packetLogClear => 'Обриши дневник';
+
+  @override
+  String get packetLogClearConfirm =>
+      'Да обришем дневник пакета на чвору? Бројачи остају.';
+
+  @override
+  String packetLogHops(int hops, int max) {
+    return 'скок $hops/$max';
+  }
+
+  @override
+  String packetLogPart(int part) {
+    return 'део $part';
+  }
+
+  @override
+  String packetLogAgeSeconds(int n) {
+    return 'пре $n s';
+  }
+
+  @override
+  String packetLogAgeMinutes(int n) {
+    return 'пре $n min';
+  }
+
+  @override
+  String packetLogAgeHours(int n) {
+    return 'пре $n h';
+  }
+
+  @override
+  String get packetLogDropDuplicate => 'дупликат';
+
+  @override
+  String get packetLogDropOwnEcho => 'сопствени одјек';
+
+  @override
+  String get packetLogDropInvalid => 'неисправан';
+
+  @override
+  String get packetLogDropBlocked => 'блокиран пошиљалац';
+
+  @override
+  String get packetLogDropFiltered => 'филтриран';
+
+  @override
+  String get packetLogDropQueueFull => 'пун ред';
+
+  @override
+  String get packetLogDropSendFailed => 'није послат';
 }

@@ -3313,6 +3313,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hears {count} nodes directly · answered {answered}, refused {refused}'**
   String neighbourInfoTileHint(int count, int answered, int refused);
+
+  /// Node settings tile opening the packet log
+  ///
+  /// In en, this message translates to:
+  /// **'Packet log'**
+  String get packetLogTile;
+
+  /// Subtitle of the packet log tile
+  ///
+  /// In en, this message translates to:
+  /// **'What the node heard, sent and dropped'**
+  String get packetLogTileHint;
+
+  /// Packet log screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Packet log'**
+  String get packetLogTitle;
+
+  /// Shown when the node does not answer packetLog
+  ///
+  /// In en, this message translates to:
+  /// **'This node\'s firmware has no packet log (it needs 0.16.0).'**
+  String get packetLogUnsupported;
+
+  /// Switch that turns the node's packet log on or off
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a log'**
+  String get packetLogOn;
+
+  /// Under the log switch
+  ///
+  /// In en, this message translates to:
+  /// **'The last {capacity} packets, kept in the node\'s memory until it restarts'**
+  String packetLogOnHint(int capacity);
+
+  /// Packet counters since the node started
+  ///
+  /// In en, this message translates to:
+  /// **'Received {received} · sent {sent} · dropped {dropped}'**
+  String packetLogCounters(int received, int sent, int dropped);
+
+  /// Warning about entries the phone missed
+  ///
+  /// In en, this message translates to:
+  /// **'{count} entries were overwritten before the phone read them'**
+  String packetLogLost(int count);
+
+  /// Filter: every entry
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get packetLogAll;
+
+  /// Filter: received packets
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get packetLogReceived;
+
+  /// Filter: sent packets
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get packetLogSent;
+
+  /// Filter: dropped packets
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped'**
+  String get packetLogDropped;
+
+  /// Filter chip hiding non-message packets
+  ///
+  /// In en, this message translates to:
+  /// **'Hide ACKs and control'**
+  String get packetLogHideControl;
+
+  /// Empty packet log
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged yet'**
+  String get packetLogEmpty;
+
+  /// Stop reading new entries
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get packetLogPause;
+
+  /// Start reading new entries again
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get packetLogResume;
+
+  /// Action that empties the node's packet log
+  ///
+  /// In en, this message translates to:
+  /// **'Clear log'**
+  String get packetLogClear;
+
+  /// Confirmation before clearing
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the node\'s packet log? The counters stay.'**
+  String get packetLogClearConfirm;
+
+  /// Hop count of a packet
+  ///
+  /// In en, this message translates to:
+  /// **'hop {hops}/{max}'**
+  String packetLogHops(int hops, int max);
+
+  /// Segment number of a long message
+  ///
+  /// In en, this message translates to:
+  /// **'part {part}'**
+  String packetLogPart(int part);
+
+  /// Age of an entry in seconds
+  ///
+  /// In en, this message translates to:
+  /// **'{n} s ago'**
+  String packetLogAgeSeconds(int n);
+
+  /// Age of an entry in minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min ago'**
+  String packetLogAgeMinutes(int n);
+
+  /// Age of an entry in hours
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h ago'**
+  String packetLogAgeHours(int n);
+
+  /// Drop reason
+  ///
+  /// In en, this message translates to:
+  /// **'duplicate'**
+  String get packetLogDropDuplicate;
+
+  /// Drop reason: our own packet relayed back
+  ///
+  /// In en, this message translates to:
+  /// **'own echo'**
+  String get packetLogDropOwnEcho;
+
+  /// Drop reason
+  ///
+  /// In en, this message translates to:
+  /// **'invalid'**
+  String get packetLogDropInvalid;
+
+  /// Drop reason
+  ///
+  /// In en, this message translates to:
+  /// **'blocked sender'**
+  String get packetLogDropBlocked;
+
+  /// Drop reason: backbone filter
+  ///
+  /// In en, this message translates to:
+  /// **'filtered'**
+  String get packetLogDropFiltered;
+
+  /// Drop reason: send queue full
+  ///
+  /// In en, this message translates to:
+  /// **'queue full'**
+  String get packetLogDropQueueFull;
+
+  /// Drop reason: gave up sending
+  ///
+  /// In en, this message translates to:
+  /// **'not sent'**
+  String get packetLogDropSendFailed;
 }
 
 class _AppLocalizationsDelegate

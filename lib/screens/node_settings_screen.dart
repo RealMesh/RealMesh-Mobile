@@ -11,6 +11,7 @@ import '../services/firmware_image.dart';
 import 'map_screen.dart';
 import 'mqtt_screen.dart';
 import 'backbone_filter_screen.dart';
+import 'packet_log_screen.dart';
 import 'archive_screen.dart';
 import '../widgets/node_time_card.dart';
 import 'board_screen.dart';
@@ -674,6 +675,19 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
               ),
             ),
             NeighbourInfoTile(load: context.read<BluetoothProvider>().neighbourInfo),
+            Card(
+              child: ListTile(
+                key: const Key('packet-log-tile'),
+                leading: const Icon(Icons.list_alt),
+                title: Text(l10n.packetLogTile),
+                subtitle: Text(l10n.packetLogTileHint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const PacketLogScreen()),
+                ),
+              ),
+            ),
             Card(
               child: ListTile(
                 leading: const Icon(Icons.bolt),

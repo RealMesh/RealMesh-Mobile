@@ -23,6 +23,7 @@ import '../models/message_archive.dart';
 import '../models/node_time.dart';
 import '../models/node_priorities.dart';
 import '../models/quick_messages.dart';
+import '../models/packet_log.dart';
 import '../models/waypoint.dart';
 import '../models/node_settings.dart';
 import '../models/network_stats.dart';
@@ -1241,6 +1242,21 @@ class BluetoothProvider extends ChangeNotifier {
       notifyListeners();
     }
     return state;
+  }
+
+  /// Reads the node's packet log (firmware 0.16.0): entries after [since]
+  /// (oldest first), or the newest ones without it. [on] switches logging,
+  /// [clear] empties it. Null on older firmware or when the read failed.
+  Future<PacketLogPage?> packetLog({int? since, int limit = 20, bool? on, bool clear = false}) async {
+    final response = await sendCommand('packetLog', {
+      'since': ?since,
+      'limit': limit,
+      'on': ?on,
+      if (clear) 'clear': true,
+    });
+    final data = response?['data'];
+    if (response?['success'] != true || data is! Map) return null;
+    return PacketLogPage.fromJson(Map<String, dynamic>.from(data));
   }
 
   Future<String?> announceNow() async {

@@ -1842,4 +1842,112 @@ class AppLocalizationsEn extends AppLocalizations {
   String neighbourInfoTileHint(int count, int answered, int refused) {
     return 'Hears $count nodes directly · answered $answered, refused $refused';
   }
+
+  @override
+  String get packetLogTile => 'Packet log';
+
+  @override
+  String get packetLogTileHint => 'What the node heard, sent and dropped';
+
+  @override
+  String get packetLogTitle => 'Packet log';
+
+  @override
+  String get packetLogUnsupported =>
+      'This node\'s firmware has no packet log (it needs 0.16.0).';
+
+  @override
+  String get packetLogOn => 'Keep a log';
+
+  @override
+  String packetLogOnHint(int capacity) {
+    return 'The last $capacity packets, kept in the node\'s memory until it restarts';
+  }
+
+  @override
+  String packetLogCounters(int received, int sent, int dropped) {
+    return 'Received $received · sent $sent · dropped $dropped';
+  }
+
+  @override
+  String packetLogLost(int count) {
+    return '$count entries were overwritten before the phone read them';
+  }
+
+  @override
+  String get packetLogAll => 'All';
+
+  @override
+  String get packetLogReceived => 'Received';
+
+  @override
+  String get packetLogSent => 'Sent';
+
+  @override
+  String get packetLogDropped => 'Dropped';
+
+  @override
+  String get packetLogHideControl => 'Hide ACKs and control';
+
+  @override
+  String get packetLogEmpty => 'Nothing logged yet';
+
+  @override
+  String get packetLogPause => 'Pause';
+
+  @override
+  String get packetLogResume => 'Resume';
+
+  @override
+  String get packetLogClear => 'Clear log';
+
+  @override
+  String get packetLogClearConfirm =>
+      'Clear the node\'s packet log? The counters stay.';
+
+  @override
+  String packetLogHops(int hops, int max) {
+    return 'hop $hops/$max';
+  }
+
+  @override
+  String packetLogPart(int part) {
+    return 'part $part';
+  }
+
+  @override
+  String packetLogAgeSeconds(int n) {
+    return '$n s ago';
+  }
+
+  @override
+  String packetLogAgeMinutes(int n) {
+    return '$n min ago';
+  }
+
+  @override
+  String packetLogAgeHours(int n) {
+    return '$n h ago';
+  }
+
+  @override
+  String get packetLogDropDuplicate => 'duplicate';
+
+  @override
+  String get packetLogDropOwnEcho => 'own echo';
+
+  @override
+  String get packetLogDropInvalid => 'invalid';
+
+  @override
+  String get packetLogDropBlocked => 'blocked sender';
+
+  @override
+  String get packetLogDropFiltered => 'filtered';
+
+  @override
+  String get packetLogDropQueueFull => 'queue full';
+
+  @override
+  String get packetLogDropSendFailed => 'not sent';
 }

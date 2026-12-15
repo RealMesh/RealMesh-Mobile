@@ -2560,5 +2560,174 @@
                 "type": "int"
             }
         }
+    },
+    "packetLogTile": "Packet log",
+    "@packetLogTile": {
+        "description": "Node settings tile opening the packet log"
+    },
+    "packetLogTileHint": "What the node heard, sent and dropped",
+    "@packetLogTileHint": {
+        "description": "Subtitle of the packet log tile"
+    },
+    "packetLogTitle": "Packet log",
+    "@packetLogTitle": {
+        "description": "Packet log screen title"
+    },
+    "packetLogUnsupported": "This node's firmware has no packet log (it needs 0.16.0).",
+    "@packetLogUnsupported": {
+        "description": "Shown when the node does not answer packetLog"
+    },
+    "packetLogOn": "Keep a log",
+    "@packetLogOn": {
+        "description": "Switch that turns the node's packet log on or off"
+    },
+    "packetLogOnHint": "The last {capacity} packets, kept in the node's memory until it restarts",
+    "@packetLogOnHint": {
+        "description": "Under the log switch",
+        "placeholders": {
+            "capacity": {
+                "type": "int"
+            }
+        }
+    },
+    "packetLogCounters": "Received {received} · sent {sent} · dropped {dropped}",
+    "@packetLogCounters": {
+        "description": "Packet counters since the node started",
+        "placeholders": {
+            "received": {
+                "type": "int"
+            },
+            "sent": {
+                "type": "int"
+            },
+            "dropped": {
+                "type": "int"
+            }
+        }
+    },
+    "packetLogLost": "{count} entries were overwritten before the phone read them",
+    "@packetLogLost": {
+        "description": "Warning about entries the phone missed",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "packetLogAll": "All",
+    "@packetLogAll": {
+        "description": "Filter: every entry"
+    },
+    "packetLogReceived": "Received",
+    "@packetLogReceived": {
+        "description": "Filter: received packets"
+    },
+    "packetLogSent": "Sent",
+    "@packetLogSent": {
+        "description": "Filter: sent packets"
+    },
+    "packetLogDropped": "Dropped",
+    "@packetLogDropped": {
+        "description": "Filter: dropped packets"
+    },
+    "packetLogHideControl": "Hide ACKs and control",
+    "@packetLogHideControl": {
+        "description": "Filter chip hiding non-message packets"
+    },
+    "packetLogEmpty": "Nothing logged yet",
+    "@packetLogEmpty": {
+        "description": "Empty packet log"
+    },
+    "packetLogPause": "Pause",
+    "@packetLogPause": {
+        "description": "Stop reading new entries"
+    },
+    "packetLogResume": "Resume",
+    "@packetLogResume": {
+        "description": "Start reading new entries again"
+    },
+    "packetLogClear": "Clear log",
+    "@packetLogClear": {
+        "description": "Action that empties the node's packet log"
+    },
+    "packetLogClearConfirm": "Clear the node's packet log? The counters stay.",
+    "@packetLogClearConfirm": {
+        "description": "Confirmation before clearing"
+    },
+    "packetLogHops": "hop {hops}/{max}",
+    "@packetLogHops": {
+        "description": "Hop count of a packet",
+        "placeholders": {
+            "hops": {
+                "type": "int"
+            },
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "packetLogPart": "part {part}",
+    "@packetLogPart": {
+        "description": "Segment number of a long message",
+        "placeholders": {
+            "part": {
+                "type": "int"
+            }
+        }
+    },
+    "packetLogAgeSeconds": "{n} s ago",
+    "@packetLogAgeSeconds": {
+        "description": "Age of an entry in seconds",
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "packetLogAgeMinutes": "{n} min ago",
+    "@packetLogAgeMinutes": {
+        "description": "Age of an entry in minutes",
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "packetLogAgeHours": "{n} h ago",
+    "@packetLogAgeHours": {
+        "description": "Age of an entry in hours",
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "packetLogDropDuplicate": "duplicate",
+    "@packetLogDropDuplicate": {
+        "description": "Drop reason"
+    },
+    "packetLogDropOwnEcho": "own echo",
+    "@packetLogDropOwnEcho": {
+        "description": "Drop reason: our own packet relayed back"
+    },
+    "packetLogDropInvalid": "invalid",
+    "@packetLogDropInvalid": {
+        "description": "Drop reason"
+    },
+    "packetLogDropBlocked": "blocked sender",
+    "@packetLogDropBlocked": {
+        "description": "Drop reason"
+    },
+    "packetLogDropFiltered": "filtered",
+    "@packetLogDropFiltered": {
+        "description": "Drop reason: backbone filter"
+    },
+    "packetLogDropQueueFull": "queue full",
+    "@packetLogDropQueueFull": {
+        "description": "Drop reason: send queue full"
+    },
+    "packetLogDropSendFailed": "not sent",
+    "@packetLogDropSendFailed": {
+        "description": "Drop reason: gave up sending"
     }
 }

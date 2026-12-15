@@ -10,6 +10,7 @@ import '../widgets/static_routes_card.dart';
 import '../services/firmware_image.dart';
 import 'map_screen.dart';
 import 'mqtt_screen.dart';
+import 'backbone_filter_screen.dart';
 import 'priorities_screen.dart';
 
 /// Settings stored on the connected node: name, role, power, radio profile.
@@ -647,6 +648,18 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const PrioritiesScreen()),
+                ),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.filter_alt_outlined),
+                title: Text(l10n.filterTile),
+                subtitle: Text(l10n.filterTileHint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const BackboneFilterScreen()),
                 ),
               ),
             ),

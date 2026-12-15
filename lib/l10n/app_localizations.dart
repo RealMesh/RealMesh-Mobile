@@ -2503,6 +2503,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{address} can be reached again'**
   String routeBackNotice(String address);
+
+  /// Stats row: packets a backbone node kept back
+  ///
+  /// In en, this message translates to:
+  /// **'Filtered (blocked senders / types)'**
+  String get statsFiltered;
+
+  /// Node settings tile
+  ///
+  /// In en, this message translates to:
+  /// **'Backbone filter'**
+  String get filterTile;
+
+  /// Node settings tile subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'What this node won\'t pass on between subdomains'**
+  String get filterTileHint;
+
+  /// Backbone filter screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Backbone filter'**
+  String get filterTitle;
+
+  /// Shown when the node does not know the filter command
+  ///
+  /// In en, this message translates to:
+  /// **'This node needs firmware 0.10.0 or later for the backbone filter.'**
+  String get filterNeedNewFirmware;
+
+  /// Shown when the node is not a backbone node
+  ///
+  /// In en, this message translates to:
+  /// **'This node is a client, so it keeps these settings but uses them only once it becomes a backbone node.'**
+  String get filterInactive;
+
+  /// Explains the filter switches
+  ///
+  /// In en, this message translates to:
+  /// **'Messages inside your own subdomain and SOS always pass. These switches stop other subdomains\' traffic from going through this node.'**
+  String get filterHint;
+
+  /// Filter switch
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the public channel from other subdomains'**
+  String get filterPublic;
+
+  /// Filter switch
+  ///
+  /// In en, this message translates to:
+  /// **'Stop private channels from other subdomains'**
+  String get filterChannels;
+
+  /// Filter switch
+  ///
+  /// In en, this message translates to:
+  /// **'Stop route tests from other subdomains'**
+  String get filterTraces;
+
+  /// Filter switch
+  ///
+  /// In en, this message translates to:
+  /// **'Stop announces from other subdomains'**
+  String get filterAnnounces;
+
+  /// Section title
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked senders'**
+  String get filterBlockedTitle;
+
+  /// Section hint
+  ///
+  /// In en, this message translates to:
+  /// **'This node won\'t pass on anything they send to other subdomains or to everyone.'**
+  String get filterBlockedHint;
+
+  /// Text field label
+  ///
+  /// In en, this message translates to:
+  /// **'Node or subdomain'**
+  String get filterPatternLabel;
+
+  /// Validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Use name@subdomain or @subdomain, with a-z, 0-9, _ and -'**
+  String get filterBadPattern;
+
+  /// Validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Already on the list'**
+  String get filterAlreadyBlocked;
+
+  /// Validation error
+  ///
+  /// In en, this message translates to:
+  /// **'The list is full ({max} at most)'**
+  String filterListFull(int max);
+
+  /// Counts of filtered packets
+  ///
+  /// In en, this message translates to:
+  /// **'Kept back so far: {senders} from blocked senders, {types} by type'**
+  String filterKept(int senders, int types);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all filtering'**
+  String get filterClear;
 }
 
 class _AppLocalizationsDelegate

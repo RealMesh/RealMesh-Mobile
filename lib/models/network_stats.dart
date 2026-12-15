@@ -22,6 +22,8 @@ class NetworkStats {
   final int routesLostHeard; // such notices that reached this node
   final int routesBackSent; // notices sent that a lost destination is reachable again
   final int routesBackHeard; // such notices that reached this node
+  final int filteredSenders; // backbone: blocked senders' packets kept here
+  final int filteredTypes; // backbone: other subdomains' filtered types kept here
 
   const NetworkStats({
     this.sent = 0,
@@ -46,6 +48,8 @@ class NetworkStats {
     this.routesLostHeard = 0,
     this.routesBackSent = 0,
     this.routesBackHeard = 0,
+    this.filteredSenders = 0,
+    this.filteredTypes = 0,
   });
 
   factory NetworkStats.fromJson(Map<String, dynamic> json) {
@@ -75,6 +79,8 @@ class NetworkStats {
       routesLostHeard: n('routesLostHeard'),
       routesBackSent: n('routesBackSent'),
       routesBackHeard: n('routesBackHeard'),
+      filteredSenders: n('filteredSenders'),
+      filteredTypes: n('filteredTypes'),
     );
   }
 

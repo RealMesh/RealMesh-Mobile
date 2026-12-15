@@ -1345,4 +1345,70 @@ class AppLocalizationsSr extends AppLocalizations {
   String routeBackNotice(String address) {
     return '$address је поново доступан';
   }
+
+  @override
+  String get statsFiltered => 'Филтрирано (блокирани / врсте)';
+
+  @override
+  String get filterTile => 'Магистрални филтер';
+
+  @override
+  String get filterTileHint => 'Шта овај чвор не преноси између поддомена';
+
+  @override
+  String get filterTitle => 'Магистрални филтер';
+
+  @override
+  String get filterNeedNewFirmware =>
+      'За магистрални филтер чвору треба фирмвер 0.10.0 или новији.';
+
+  @override
+  String get filterInactive =>
+      'Овај чвор је клијент, па чува ова подешавања али их користи тек кад постане магистрални.';
+
+  @override
+  String get filterHint =>
+      'Поруке унутар твог поддомена и SOS увек пролазе. Ови прекидачи заустављају саобраћај других поддомена кроз овај чвор.';
+
+  @override
+  String get filterPublic => 'Заустави јавни канал из других поддомена';
+
+  @override
+  String get filterChannels => 'Заустави приватне канале из других поддомена';
+
+  @override
+  String get filterTraces => 'Заустави тестове руте из других поддомена';
+
+  @override
+  String get filterAnnounces => 'Заустави објаве из других поддомена';
+
+  @override
+  String get filterBlockedTitle => 'Блокирани пошиљаоци';
+
+  @override
+  String get filterBlockedHint =>
+      'Овај чвор неће преносити ништа што они шаљу другим поддоменима или свима.';
+
+  @override
+  String get filterPatternLabel => 'Чвор или поддомен';
+
+  @override
+  String get filterBadPattern =>
+      'Упиши име@поддомен или @поддомен, са a-z, 0-9, _ и -';
+
+  @override
+  String get filterAlreadyBlocked => 'Већ је на листи';
+
+  @override
+  String filterListFull(int max) {
+    return 'Листа је пуна (највише $max)';
+  }
+
+  @override
+  String filterKept(int senders, int types) {
+    return 'Задржано до сада: $senders од блокираних, $types по врсти';
+  }
+
+  @override
+  String get filterClear => 'Уклони сво филтрирање';
 }

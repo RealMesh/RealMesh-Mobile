@@ -1763,5 +1763,94 @@
                 "type": "String"
             }
         }
+    },
+    "statsFiltered": "Filtered (blocked senders / types)",
+    "@statsFiltered": {
+        "description": "Stats row: packets a backbone node kept back"
+    },
+    "filterTile": "Backbone filter",
+    "@filterTile": {
+        "description": "Node settings tile"
+    },
+    "filterTileHint": "What this node won't pass on between subdomains",
+    "@filterTileHint": {
+        "description": "Node settings tile subtitle"
+    },
+    "filterTitle": "Backbone filter",
+    "@filterTitle": {
+        "description": "Backbone filter screen title"
+    },
+    "filterNeedNewFirmware": "This node needs firmware 0.10.0 or later for the backbone filter.",
+    "@filterNeedNewFirmware": {
+        "description": "Shown when the node does not know the filter command"
+    },
+    "filterInactive": "This node is a client, so it keeps these settings but uses them only once it becomes a backbone node.",
+    "@filterInactive": {
+        "description": "Shown when the node is not a backbone node"
+    },
+    "filterHint": "Messages inside your own subdomain and SOS always pass. These switches stop other subdomains' traffic from going through this node.",
+    "@filterHint": {
+        "description": "Explains the filter switches"
+    },
+    "filterPublic": "Stop the public channel from other subdomains",
+    "@filterPublic": {
+        "description": "Filter switch"
+    },
+    "filterChannels": "Stop private channels from other subdomains",
+    "@filterChannels": {
+        "description": "Filter switch"
+    },
+    "filterTraces": "Stop route tests from other subdomains",
+    "@filterTraces": {
+        "description": "Filter switch"
+    },
+    "filterAnnounces": "Stop announces from other subdomains",
+    "@filterAnnounces": {
+        "description": "Filter switch"
+    },
+    "filterBlockedTitle": "Blocked senders",
+    "@filterBlockedTitle": {
+        "description": "Section title"
+    },
+    "filterBlockedHint": "This node won't pass on anything they send to other subdomains or to everyone.",
+    "@filterBlockedHint": {
+        "description": "Section hint"
+    },
+    "filterPatternLabel": "Node or subdomain",
+    "@filterPatternLabel": {
+        "description": "Text field label"
+    },
+    "filterBadPattern": "Use name@subdomain or @subdomain, with a-z, 0-9, _ and -",
+    "@filterBadPattern": {
+        "description": "Validation error"
+    },
+    "filterAlreadyBlocked": "Already on the list",
+    "@filterAlreadyBlocked": {
+        "description": "Validation error"
+    },
+    "filterListFull": "The list is full ({max} at most)",
+    "@filterListFull": {
+        "description": "Validation error",
+        "placeholders": {
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "filterKept": "Kept back so far: {senders} from blocked senders, {types} by type",
+    "@filterKept": {
+        "description": "Counts of filtered packets",
+        "placeholders": {
+            "senders": {
+                "type": "int"
+            },
+            "types": {
+                "type": "int"
+            }
+        }
+    },
+    "filterClear": "Remove all filtering",
+    "@filterClear": {
+        "description": "Button"
     }
 }

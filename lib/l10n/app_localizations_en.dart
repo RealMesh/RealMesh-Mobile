@@ -1343,4 +1343,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String routeBackNotice(String address) {
     return '$address can be reached again';
   }
+
+  @override
+  String get statsFiltered => 'Filtered (blocked senders / types)';
+
+  @override
+  String get filterTile => 'Backbone filter';
+
+  @override
+  String get filterTileHint =>
+      'What this node won\'t pass on between subdomains';
+
+  @override
+  String get filterTitle => 'Backbone filter';
+
+  @override
+  String get filterNeedNewFirmware =>
+      'This node needs firmware 0.10.0 or later for the backbone filter.';
+
+  @override
+  String get filterInactive =>
+      'This node is a client, so it keeps these settings but uses them only once it becomes a backbone node.';
+
+  @override
+  String get filterHint =>
+      'Messages inside your own subdomain and SOS always pass. These switches stop other subdomains\' traffic from going through this node.';
+
+  @override
+  String get filterPublic => 'Stop the public channel from other subdomains';
+
+  @override
+  String get filterChannels => 'Stop private channels from other subdomains';
+
+  @override
+  String get filterTraces => 'Stop route tests from other subdomains';
+
+  @override
+  String get filterAnnounces => 'Stop announces from other subdomains';
+
+  @override
+  String get filterBlockedTitle => 'Blocked senders';
+
+  @override
+  String get filterBlockedHint =>
+      'This node won\'t pass on anything they send to other subdomains or to everyone.';
+
+  @override
+  String get filterPatternLabel => 'Node or subdomain';
+
+  @override
+  String get filterBadPattern =>
+      'Use name@subdomain or @subdomain, with a-z, 0-9, _ and -';
+
+  @override
+  String get filterAlreadyBlocked => 'Already on the list';
+
+  @override
+  String filterListFull(int max) {
+    return 'The list is full ($max at most)';
+  }
+
+  @override
+  String filterKept(int senders, int types) {
+    return 'Kept back so far: $senders from blocked senders, $types by type';
+  }
+
+  @override
+  String get filterClear => 'Remove all filtering';
 }

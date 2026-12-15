@@ -17,6 +17,7 @@ import '../models/trace_result.dart';
 import '../models/range_test.dart';
 import '../models/map_point.dart';
 import '../models/mqtt_settings.dart';
+import '../models/backbone_filter.dart';
 import '../models/node_priorities.dart';
 import '../models/node_settings.dart';
 import '../models/network_stats.dart';
@@ -1291,6 +1292,35 @@ class BluetoothProvider extends ChangeNotifier {
     final data = response?['data'];
     if (response?['success'] == true && data is Map) {
       return NodePriorities.fromJson(Map<String, dynamic>.from(data));
+    }
+    throw response?['error']?.toString() ?? _lastError;
+  }
+
+  // Backbone filter (firmware 0.10.0)
+
+  /// The backbone filter, or null when the node is older than 0.10.0 or refused.
+  Future<BackboneFilter?> getFilter() async {
+    final response = await sendCommand('filter');
+    final data = response?['data'];
+    if (response?['success'] == true && data is Map) {
+      return BackboneFilter.fromJson(Map<String, dynamic>.from(data));
+    }
+    if (response != null) _lastError = response['error']?.toString() ?? _lastError;
+    return null;
+  }
+
+  /// Applies [changes] (public, channels, traces, announces as bools, block
+  /// or unblock as a pattern), or removes everything with [clear]. Returns
+  /// the new filter, or throws the node's error.
+  Future<BackboneFilter> applyFilter(Map<String, dynamic> changes, {bool clear = false}) async {
+    final params = {...changes, if (clear) 'clear': true};
+    for (final key in const ['block', 'unblock']) {
+      if (params[key] is String) params[key] = BackboneFilter.clean(params[key] as String);
+    }
+    final response = await sendCommand('setFilter', params);
+    final data = response?['data'];
+    if (response?['success'] == true && data is Map) {
+      return BackboneFilter.fromJson(Map<String, dynamic>.from(data));
     }
     throw response?['error']?.toString() ?? _lastError;
   }
